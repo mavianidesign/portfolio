@@ -1,5 +1,63 @@
 /* Composição visual exclusiva da página inicial. */
+.home-intro-locked {
+    overflow: hidden;
+}
+
+.education-school {
+    position: relative;
+    display: inline-block;
+}
+
+.education-list {
+    position: relative;
+    z-index: 2;
+}
+
+/* SETAS DA FORMAÇÃO: posição e escala no desktop; a curva é definida pelo
+   bend em js/education-arrows.js e não por esta transformação. */
+.education-arrow {
+    position: absolute;
+    left: calc(100% + 8px);
+    top: 50%;
+    width: 220px;
+    max-width: none;
+    height: auto;
+    transform: translateY(-50%) rotate(180deg);
+    pointer-events: none;
+    overflow: visible;
+    fill: none;
+    stroke: var(--color-text);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.education-arrow path {
+    vector-effect: non-scaling-stroke;
+}
+
+@media (max-width: 40rem) {
+    .education-list h3 {
+        font-size: clamp(1.3rem, 4.7vw, 1.9375rem);
+    }
+
+    .education-list article {
+        padding-bottom: 48px;
+    }
+
+    /* SETAS DA FORMAÇÃO NO MOBILE: ajuste posição, escala e orientação aqui. */
+    .education-arrow {
+        left: auto;
+        right: 8px;
+        top: calc(100% + 4px);
+        width: 92px;
+        transform: rotate(90deg);
+        transform-origin: center;
+    }
+}
+
 .project-card {
+    --project-parallax-y: 0%;
     position: relative;
     isolation: isolate;
     overflow: hidden;
@@ -10,7 +68,7 @@
     z-index: -1;
     inset: 0;
     content: "";
-    background: var(--project-card-image) center / cover no-repeat;
+    background: var(--project-card-image) center calc(50% + var(--project-parallax-y)) / cover no-repeat;
     opacity: 0;
     transition: opacity var(--duration-fast) ease;
 }
@@ -31,6 +89,8 @@
     --project-card-image: url("../assets/images/inovacoes-disruptivas/hero-event-background.jpg");
 }
 
+/* EVENTO HOVER/FOCO: capas dos outros projetos mostram o fundo no ponteiro
+   ou ao focar um elemento interno; nao depende do scroll. */
 @media (any-hover: hover) {
     .project-card:hover::before {
         opacity: 1;
@@ -39,6 +99,34 @@
 
 .project-card:focus-within::before {
     opacity: 1;
+}
+
+.timeline-dot::after {
+    transform: scaleY(var(--timeline-line-scale, 1));
+    transform-origin: center top;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .gsap-ready .timeline-item {
+        --timeline-line-scale: 0;
+    }
+}
+
+@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
+    .gsap-ready .timeline-item {
+        position: relative;
+        border-left-color: transparent;
+    }
+
+    .gsap-ready .timeline-item:not(:last-child)::before {
+        position: absolute;
+        inset: 0 auto 0 0;
+        width: 2px;
+        background: rgb(169 153 133/.25);
+        content: "";
+        transform: scaleY(var(--timeline-line-scale));
+        transform-origin: center top;
+    }
 }
 
 /* Geometria e composição exclusivas das seções iniciais da home. */
@@ -103,6 +191,11 @@
     letter-spacing: -0.01875em;
 }
 
+.home-designologist__copy h2 {
+    font-size: clamp(2rem, 16cqi, 8rem);
+    white-space: nowrap;
+}
+
 .home-hero__title {
     white-space: nowrap;
 }
@@ -122,30 +215,6 @@
     height: auto;
     pointer-events: none;
     user-select: none;
-}
-
-/* Com JavaScript ativo, as rasuras começam ocultas pela direita e a seta pela base.
-   Altere as durações abaixo; mantenha os tempos totais sincronizados em js/main.js. */
-.js .home-hero__scratch {
-    clip-path: inset(0 100% 0 0);
-}
-
-.js .home-hero__arrow {
-    clip-path: inset(0 0 0 100%);
-}
-
-.home-hero__scratch,
-.home-hero__arrow {
-    transition: clip-path 160ms ease-out;
-}
-
-.home-hero__arrow {
-    transition-duration: 200ms;
-}
-
-.home-hero__scratch.is-visible,
-.home-hero__arrow.is-visible {
-    clip-path: inset(0);
 }
 
 .home-hero__copy {
@@ -202,6 +271,7 @@
 }
 
 .home-designologist__copy {
+    container-type: inline-size;
     min-width: 0;
     font-size: .8125rem;
     line-height: var(--leading-body);
@@ -217,6 +287,17 @@
     margin: var(--space-6) 0 0;
     padding-left: 26px;
     overflow-wrap: anywhere;
+}
+
+.home-designologist__highlight-line {
+    /* Mantém a faixa atrás das letras e fora das máscaras de linha do SplitText. */
+    position: relative;
+    isolation: isolate;
+}
+
+.home-designologist__highlight-line [data-designologist-highlight] {
+    /* COR DAS LETRAS sobre a faixa: use um token claro ao alterar o amarelo. */
+    color: var(--color-text);
 }
 
 .home-hero__mobile-break {
@@ -292,8 +373,7 @@
 }
 
 @media (max-width: 64rem) {
-    .home-hero__title,
-    .home-designologist__copy h2 {
+    .home-hero__title {
         font-size: clamp(4rem, 9vw, 6.8125rem);
     }
 
@@ -305,6 +385,12 @@
 
     .home-designologist__definition {
         gap: var(--space-8);
+    }
+}
+
+@media (min-width: 80rem) {
+    .home-designologist__copy h2 {
+        font-size: 8rem;
     }
 }
 
@@ -347,13 +433,16 @@
         padding-block: 80px;
     }
 
-    .home-hero__title,
-    .home-designologist__copy h2 {
+    .home-hero__title {
         font-size: 2.5rem;
         line-height: 1.2;
         overflow-wrap: anywhere;
     }
 
+    .home-designologist__copy h2 {
+        font-size: clamp(2rem, 11vw, 2.5rem);
+        line-height: 1.2;
+    }
 
     .home-hero__title {
         white-space: normal;

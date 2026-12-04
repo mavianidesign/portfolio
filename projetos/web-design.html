@@ -24,6 +24,7 @@
   <link rel="preload" as="image" href="../assets/images/web-design/hero-collage.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -36,14 +37,25 @@
 </head>
 
 <body class="case-study web-design-page">
+  <nav class="case-pin-indicator" aria-label="Navegação pelos projetos de web design">
+    <a href="#project-title" aria-label="Introdução" aria-current="location"><span>Introdução</span></a>
+    <a href="#spaces-title" aria-label="Spaces | Talent Hack"><span>Spaces | Talent Hack</span></a>
+    <a href="#meira-title" aria-label="Meira Morais Advogados"><span>Meira Morais</span></a>
+    <a href="#websellers-title" aria-label="Websellers"><span>Websellers</span></a>
+    <a href="#time-title" aria-label="TI:ME"><span>TI:ME</span></a>
+    <a href="#born-title" aria-label="Born"><span>Born</span></a>
+    <a href="#center-air-title" aria-label="Center Air"><span>Center Air</span></a>
+    <a href="#clients-title" aria-label="Clientes atendidos"><span>Clientes</span></a>
+  </nav>
   <main>
-    <section class="case-cover web-design-hero" aria-labelledby="project-title">
+    <section class="case-cover web-design-hero" aria-labelledby="project-title" data-motion-section="case-intro">
+      <div class="case-cover__background" data-motion="intro-background" aria-hidden="true"></div>
       <div class="container case-cover__layout">
         <div class="case-cover__intro">
-          <h1 id="project-title" class="case-title case-title--hero">WEB<br>DESIGN</h1>
+          <h1 id="project-title" class="case-title case-title--hero" data-motion="intro-title">WEB<br>DESIGN</h1>
           <div class="case-cover__context">
-            <p class="eyebrow">CONTEXTO</p>
-            <div class="case-cover__copy">
+            <p class="eyebrow" data-motion="intro-eyebrow">CONTEXTO</p>
+            <div class="case-cover__copy" data-motion="intro-copy">
               <p>Seleção de interfaces desenvolvidas a partir de objetivos de negócio, posicionamento de marca e
                 entendimento do usuário.</p>
               <p>Atuei em mais de 50 projetos para diferentes segmentos. Esta seleção reúne seis casos representativos nos
@@ -52,20 +64,20 @@
             </div>
           </div>
         </div>
-        <dl class="case-cover__meta" aria-label="Informações do projeto">
-          <div>
+        <dl class="case-cover__meta" aria-label="Informações do projeto" data-motion-group="intro-meta">
+          <div data-motion-item>
             <dt>CLIENTE</dt>
             <dd>Diversos</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>DURAÇÃO</dt>
             <dd>8 meses</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATUAÇÃO</dt>
             <dd>Web Designer e UI/UX Designer</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATIVIDADES</dt>
             <dd>Prototipação, front-end e geração de leads</dd>
           </div>
@@ -77,9 +89,9 @@
       <div class="container">
         <div class="web-design-projects__list">
           <article class="web-design-project web-design-project--spaces">
-            <h2 class="case-title web-design-project__title">SPACES | TALENT HACK</h2>
+            <h2 id="spaces-title" class="case-title web-design-project__title" data-motion="section-title">SPACES | TALENT HACK</h2>
             <div class="web-design-project__body">
-              <div class="web-design-project__visual">
+              <div class="web-design-project__visual" data-motion="media">
                 <figure class="media-frame web-design-project__preview">
                   <div class="web-design-project__scroller" role="group" tabindex="0"
                     aria-label="Prévia rolável do site Spaces | Talent Hack; use as setas para navegar verticalmente">
@@ -91,7 +103,7 @@
                 </figure>
               </div>
               <div class="web-design-project__details">
-                <dl class="web-design-project__meta">
+                <dl class="web-design-project__meta" data-motion-group="project-meta">
                   <div>
                     <dt>CLIENTE</dt>
                     <dd>Spaces | Talent Hack</dd>
@@ -115,12 +127,12 @@
                     </dd>
                   </div>
                 </dl>
-                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Spaces | Talent Hack">
+                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Spaces | Talent Hack" data-motion="project-palette">
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #010101"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #AFE910"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #EFEFEF"></span>
                 </div>
-                <figure class="web-design-project__device">
+                <figure class="web-design-project__device" data-motion="project-mockup">
                   <img src="../assets/images/web-design/spaces-device.png" width="750" height="686"
                     alt="Mockup da interface Spaces | Talent Hack" loading="lazy">
                 </figure>
@@ -129,9 +141,9 @@
           </article>
 
           <article class="web-design-project web-design-project--meira-moraes">
-            <h2 class="case-title web-design-project__title">MEIRA MORAIS ADVOGADOS</h2>
+            <h2 id="meira-title" class="case-title web-design-project__title" data-motion="section-title">MEIRA MORAIS ADVOGADOS</h2>
             <div class="web-design-project__body">
-              <div class="web-design-project__visual">
+              <div class="web-design-project__visual" data-motion="media">
                 <figure class="media-frame web-design-project__preview">
                   <div class="web-design-project__scroller" role="group" tabindex="0"
                     aria-label="Prévia rolável do site Meira Moraes Advogados; use as setas para navegar verticalmente">
@@ -143,7 +155,7 @@
                 </figure>
               </div>
               <div class="web-design-project__details">
-                <dl class="web-design-project__meta">
+                <dl class="web-design-project__meta" data-motion-group="project-meta">
                   <div>
                     <dt>SEGMENTO</dt>
                     <dd>Advocacia Empresarial e Cível</dd>
@@ -163,12 +175,12 @@
                       atrai clientes corporativos.</dd>
                   </div>
                 </dl>
-                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Meira Moraes Advogados">
+                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Meira Moraes Advogados" data-motion="project-palette">
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #232323"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #DE9C66"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #C0C3CA"></span>
                 </div>
-                <figure class="web-design-project__device">
+                <figure class="web-design-project__device" data-motion="project-mockup">
                   <img src="../assets/images/web-design/meira-moraes-device.png" width="460" height="785"
                     alt="Mockup da interface Meira Moraes Advogados" loading="lazy">
                 </figure>
@@ -177,9 +189,9 @@
           </article>
 
           <article class="web-design-project web-design-project--websellers">
-            <h2 class="case-title web-design-project__title">WEBSELLERS</h2>
+            <h2 id="websellers-title" class="case-title web-design-project__title" data-motion="section-title">WEBSELLERS</h2>
             <div class="web-design-project__body">
-              <div class="web-design-project__visual">
+              <div class="web-design-project__visual" data-motion="media">
                 <figure class="media-frame web-design-project__preview">
                   <div class="web-design-project__scroller" role="group" tabindex="0"
                     aria-label="Prévia rolável do site Websellers; use as setas para navegar verticalmente">
@@ -191,7 +203,7 @@
                 </figure>
               </div>
               <div class="web-design-project__details">
-                <dl class="web-design-project__meta">
+                <dl class="web-design-project__meta" data-motion-group="project-meta">
                   <div>
                     <dt>SEGMENTO</dt>
                     <dd>Consultoria de E-commerce · Parceiro Amazon SPN</dd>
@@ -210,12 +222,12 @@
                       diferenciais competitivos e orienta vendedores para a contratação do serviço especializado.</dd>
                   </div>
                 </dl>
-                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Websellers">
+                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Websellers" data-motion="project-palette">
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #97C93D"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #F3A712"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #F7F7F7"></span>
                 </div>
-                <figure class="web-design-project__device">
+                <figure class="web-design-project__device" data-motion="project-mockup">
                   <img src="../assets/images/web-design/websellers-device.png" width="337" height="322"
                     alt="Mockup da interface Websellers" loading="lazy">
                 </figure>
@@ -224,9 +236,9 @@
           </article>
 
           <article class="web-design-project web-design-project--time">
-            <h2 class="case-title web-design-project__title">TI:ME</h2>
+            <h2 id="time-title" class="case-title web-design-project__title" data-motion="section-title">TI:ME</h2>
             <div class="web-design-project__body">
-              <div class="web-design-project__visual">
+              <div class="web-design-project__visual" data-motion="media">
                 <figure class="media-frame web-design-project__preview">
                   <div class="web-design-project__scroller" role="group" tabindex="0"
                     aria-label="Prévia rolável do site TI:ME; use as setas para navegar verticalmente">
@@ -238,7 +250,7 @@
                 </figure>
               </div>
               <div class="web-design-project__details">
-                <dl class="web-design-project__meta">
+                <dl class="web-design-project__meta" data-motion-group="project-meta">
                   <div>
                     <dt>SEGMENTO</dt>
                     <dd>Tecnologia da Informação · B2B</dd>
@@ -257,12 +269,12 @@
                       tornar soluções complexas mais acessíveis para o público B2B.</dd>
                   </div>
                 </dl>
-                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto TI:ME">
+                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto TI:ME" data-motion="project-palette">
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #2F5FDA"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #F81"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #F5F5F5"></span>
                 </div>
-                <figure class="web-design-project__device">
+                <figure class="web-design-project__device" data-motion="project-mockup">
                   <img src="../assets/images/web-design/time-device.png" width="337" height="322"
                     alt="Mockup da interface TI:ME" loading="lazy">
                 </figure>
@@ -271,9 +283,9 @@
           </article>
 
           <article class="web-design-project web-design-project--born">
-            <h2 class="case-title web-design-project__title">BORN</h2>
+            <h2 id="born-title" class="case-title web-design-project__title" data-motion="section-title">BORN</h2>
             <div class="web-design-project__body">
-              <div class="web-design-project__visual">
+              <div class="web-design-project__visual" data-motion="media">
                 <figure class="media-frame web-design-project__preview">
                   <div class="web-design-project__scroller" role="group" tabindex="0"
                     aria-label="Prévia rolável do site Born; use as setas para navegar verticalmente">
@@ -285,7 +297,7 @@
                 </figure>
               </div>
               <div class="web-design-project__details">
-                <dl class="web-design-project__meta">
+                <dl class="web-design-project__meta" data-motion-group="project-meta">
                   <div>
                     <dt>CLIENTE</dt>
                     <dd>Born</dd>
@@ -309,12 +321,12 @@
                       memorável.</dd>
                   </div>
                 </dl>
-                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Born">
+                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Born" data-motion="project-palette">
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #111"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #0C141F"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #D7D8D5"></span>
                 </div>
-                <figure class="web-design-project__device">
+                <figure class="web-design-project__device" data-motion="project-mockup">
                   <img src="../assets/images/web-design/born-device.png" width="363" height="325"
                     alt="Mockup da interface Born" loading="lazy">
                 </figure>
@@ -323,9 +335,9 @@
           </article>
 
           <article class="web-design-project web-design-project--center-air">
-            <h2 class="case-title web-design-project__title">CENTER AIR</h2>
+            <h2 id="center-air-title" class="case-title web-design-project__title" data-motion="section-title">CENTER AIR</h2>
             <div class="web-design-project__body">
-              <div class="web-design-project__visual">
+              <div class="web-design-project__visual" data-motion="media">
                 <figure class="media-frame web-design-project__preview">
                   <div class="web-design-project__scroller" role="group" tabindex="0"
                     aria-label="Prévia rolável do site Center Air; use as setas para navegar verticalmente">
@@ -337,7 +349,7 @@
                 </figure>
               </div>
               <div class="web-design-project__details">
-                <dl class="web-design-project__meta">
+                <dl class="web-design-project__meta" data-motion-group="project-meta">
                   <div>
                     <dt>CLIENTE</dt>
                     <dd>Center Air</dd>
@@ -361,12 +373,12 @@
                       atender tanto instaladores quanto o público final.</dd>
                   </div>
                 </dl>
-                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Center Air">
+                <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Center Air" data-motion="project-palette">
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #EA4740"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #063D66"></span>
                   <span class="web-design-project__swatch" role="img" aria-label="Cor #FEFEFE"></span>
                 </div>
-                <figure class="web-design-project__device">
+                <figure class="web-design-project__device" data-motion="project-mockup">
                   <img src="../assets/images/web-design/center-air-device.png" width="359" height="305"
                     alt="Mockup da interface Center Air" loading="lazy">
                 </figure>
@@ -379,8 +391,8 @@
 
     <section class="web-design-clients section" aria-labelledby="clients-title">
       <div class="container">
-        <h2 id="clients-title" class="case-title case-title--section web-design-clients__title">CLIENTES ATENDIDOS</h2>
-        <ul class="web-design-clients__client-list">
+        <h2 id="clients-title" class="case-title case-title--section web-design-clients__title" data-motion="section-title">CLIENTES ATENDIDOS</h2>
+        <ul class="web-design-clients__client-list" data-motion-group="logo-grid">
           <li class="web-design-clients__client"><img src="../assets/images/web-design/client-born.png" width="160"
               height="42" alt="Logo Born" loading="lazy"></li>
           <li class="web-design-clients__client"><img src="../assets/images/web-design/client-marvin-burger.png"
@@ -452,7 +464,7 @@
     </section>
 
     <a class="back-link" href="../index.html#projetos" aria-label="Voltar para projetos"><img
-        src="../assets/icons/chevron-left.svg" width="24" height="24" alt="" loading="lazy"></a>
+        src="../assets/icons/chevron-left.svg" width="24" height="24" alt="" loading="lazy"><span class="back-link__label" aria-hidden="true">RETORNAR</span></a>
   </main>
 
   <footer class="contact">
@@ -473,7 +485,17 @@
       </div>
     </div>
   </footer>
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script src="../js/motion/motion-core.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/smooth-scroll.js"></script>
+  <script src="../js/case-pin-indicator.js"></script>
+  <script src="../js/motion/motion-intros.js"></script>
+  <script src="../js/motion/motion-reveals.js"></script>
+  <script src="../js/motion/motion-case-text.js"></script>
+  <script src="../js/motion/motion-ready.js"></script>
 </body>
 
 </html>

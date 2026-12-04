@@ -3,6 +3,7 @@ node_modules/
 dist/
 .cache/
 docs/
+.codex-backups/
 
 # Arquivos gerados pelo sistema/editor
 .DS_Store

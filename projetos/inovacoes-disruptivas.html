@@ -26,6 +26,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="../assets/images/inovacoes-disruptivas/hero-event-background.jpg"
     fetchpriority="high">
+  <script src="../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -38,14 +39,22 @@
 </head>
 
 <body class="case-study inovacoes-page">
+  <nav class="case-pin-indicator" aria-label="Navegação pelas seções e projetos">
+    <a href="#project-title" aria-label="Introdução" aria-current="location"><span>Introdução</span></a>
+    <a href="#lti-title" aria-label="Sobre a equipe"><span>Sobre</span></a>
+    <a href="#financas-title" aria-label="Minhas Finanças XR"><span>Minhas Finanças XR</span></a>
+    <a href="#role-title" aria-label="Rolê que Rende BB"><span>Rolê que Rende BB</span></a>
+    <a href="#dungeons-title" aria-label="Dungeons &amp; Data"><span>Dungeons &amp; Data</span></a>
+  </nav>
   <main>
-    <section class="case-cover inovacoes-hero" aria-labelledby="project-title">
+    <section class="case-cover inovacoes-hero" aria-labelledby="project-title" data-motion-section="case-intro">
+      <div class="case-cover__background" data-motion="intro-background" aria-hidden="true"></div>
       <div class="container case-cover__layout">
         <div class="case-cover__intro">
-          <h1 id="project-title" class="case-title case-title--hero">INOVAÇÕES<br>DISRUPTIVAS</h1>
+          <h1 id="project-title" class="case-title case-title--hero" data-motion="intro-title">INOVAÇÕES<br>DISRUPTIVAS</h1>
           <div class="case-cover__context">
-            <p class="eyebrow">CONTEXTO</p>
-            <div class="case-cover__copy">
+            <p class="eyebrow" data-motion="intro-eyebrow">CONTEXTO</p>
+            <div class="case-cover__copy" data-motion="intro-copy">
               <p>Criação de experiências imersivas e produtos digitais para o Laboratório de Tecnologias Imersivas do
                 Banco do Brasil.</p>
               <p>O trabalho buscou desenvolver soluções interativas para promoção da marca, educação financeira e
@@ -53,20 +62,20 @@
             </div>
           </div>
         </div>
-        <dl class="case-cover__meta" aria-label="Informações do projeto">
-          <div>
+        <dl class="case-cover__meta" aria-label="Informações do projeto" data-motion-group="intro-meta">
+          <div data-motion-item>
             <dt>CLIENTE</dt>
             <dd>Banco do Brasil</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>DURAÇÃO</dt>
             <dd>8 meses</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATUAÇÃO</dt>
             <dd>UI/UX Designer</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATIVIDADES</dt>
             <dd>Prototipação, gamificação, game design, GUI, pesquisa e testes</dd>
           </div>
@@ -74,41 +83,46 @@
       </div>
     </section>
 
-    <section class="inovacoes-lab section" aria-labelledby="lti-title">
+    <section class="inovacoes-lab section" aria-labelledby="lti-title" data-motion-section="inovacoes-lab-intro">
       <div class="container inovacoes-lab__grid">
         <div class="inovacoes-lab__intro">
           <img class="inovacoes-lab__mark" src="../assets/images/inovacoes-disruptivas/lti-xr-mark.png" width="167"
-            height="170" alt="" aria-hidden="true" loading="lazy">
+            height="170" alt="" aria-hidden="true" loading="lazy" data-motion="inovacoes-lab-mark">
           <div>
-            <h2 id="lti-title" class="case-title case-title--subsection">LABORATÓRIO DE TECNOLOGIAS IMERSIVAS</h2>
+            <h2 id="lti-title" class="case-title case-title--subsection" data-motion="inovacoes-lab-title">LABORATÓRIO DE TECNOLOGIAS IMERSIVAS</h2>
           </div>
         </div>
         <div>
-          <p>O Laboratório de Tecnologias Imersivas atua na inovação e experimentação de soluções para promoção da marca,
+          <p data-motion="section-copy">O Laboratório de Tecnologias Imersivas atua na inovação e experimentação de soluções para promoção da marca,
             democratização do acesso à cultura e relacionamento com clientes. A equipe desenvolve jogos e experiências de
             realidade virtual, aumentada e mista.</p>
         </div>
       </div>
     </section>
 
-    <section class="inovacoes-events" aria-label="Presença do laboratório em eventos de tecnologia">
-      <p class="inovacoes-events__statement">Os projetos desenvolvidos pela equipe já estiveram presentes em mais de 90
+    <section class="inovacoes-events" aria-label="Presença do laboratório em eventos de tecnologia"
+      data-motion-section="inovacoes-events-parallax">
+      <p class="inovacoes-events__statement" data-motion="events-statement">Os projetos desenvolvidos pela equipe já estiveram presentes em mais de 90
         eventos de tecnologia.</p>
       <img class="inovacoes-events__arrow" src="../assets/images/inovacoes-disruptivas/events-arrow-202.png"
-        width="202" height="285" alt="" aria-hidden="true" loading="lazy">
-      <figure class="inovacoes-events__photo inovacoes-events__photo--left-top" aria-hidden="true">
+        width="202" height="285" alt="" aria-hidden="true" loading="lazy" data-motion="events-arrow">
+      <figure class="inovacoes-events__photo inovacoes-events__photo--left-top" aria-hidden="true"
+        data-motion="events-photo-left-top">
         <img src="../assets/images/inovacoes-disruptivas/events-photo-left-top.jpg" width="335" height="192" alt=""
           loading="lazy">
       </figure>
-      <figure class="inovacoes-events__photo inovacoes-events__photo--left-bottom" aria-hidden="true">
+      <figure class="inovacoes-events__photo inovacoes-events__photo--left-bottom" aria-hidden="true"
+        data-motion="events-photo-left-bottom">
         <img src="../assets/images/inovacoes-disruptivas/events-photo-left-bottom.jpg" width="297" height="198" alt=""
           loading="lazy">
       </figure>
-      <figure class="inovacoes-events__photo inovacoes-events__photo--right" aria-hidden="true">
+      <figure class="inovacoes-events__photo inovacoes-events__photo--right" aria-hidden="true"
+        data-motion="events-photo-right">
         <img src="../assets/images/inovacoes-disruptivas/events-photo-right.jpg" width="317" height="197" alt=""
           loading="lazy">
       </figure>
-      <figure class="inovacoes-events__photo inovacoes-events__photo--right-bottom" aria-hidden="true">
+      <figure class="inovacoes-events__photo inovacoes-events__photo--right-bottom" aria-hidden="true"
+        data-motion="events-photo-right-bottom">
         <img src="../assets/images/inovacoes-disruptivas/events-photo-right-bottom.jpg" width="363" height="204" alt=""
           loading="lazy">
       </figure>
@@ -117,6 +131,15 @@
           <img class="inovacoes-lab__logos" src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png"
             width="1126" height="116" alt="Logotipos de eventos e parceiros do Laboratório de Tecnologias Imersivas"
             loading="lazy">
+          <div class="inovacoes-lab__logos-reveal" aria-hidden="true" data-motion="events-logos">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 86% 0 0)">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 68% 0 14%)">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 52% 0 32%)">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 41% 0 48%)">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 26% 0 59%)">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 18% 0 74%)">
+            <img src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt="" loading="lazy" style="--logo-clip: inset(0 0 0 82%)">
+          </div>
           <img class="inovacoes-lab__logos inovacoes-lab__logos--duplicate"
             src="../assets/images/inovacoes-disruptivas/lti-partner-logos.png" width="1126" height="116" alt=""
             aria-hidden="true" loading="lazy">
@@ -126,7 +149,7 @@
 
     <section class="inovacoes-results section" aria-labelledby="results-2025-title">
       <div class="container">
-        <h2 id="results-2025-title" class="inovacoes-results__title">
+        <h2 id="results-2025-title" class="inovacoes-results__title" data-motion="section-title">
           <img class="inovacoes-results__star inovacoes-results__star--left"
             src="../assets/images/inovacoes-disruptivas/results-star.png" width="45" height="39" alt=""
             aria-hidden="true" loading="lazy">
@@ -135,20 +158,20 @@
             src="../assets/images/inovacoes-disruptivas/results-star.png" width="53" height="52" alt=""
             aria-hidden="true" loading="lazy">
         </h2>
-        <dl class="inovacoes-results__grid" aria-label="Resultados do laboratório em 2025">
-          <div class="surface-card inovacoes-results__card">
+        <dl class="inovacoes-results__grid" aria-label="Resultados do laboratório em 2025" data-motion-group="metrics">
+          <div class="surface-card inovacoes-results__card" data-motion-item>
             <dt><span class="icon-badge inovacoes-results__icon"><img src="../assets/icons/inovacoes-results-task.svg"
                   width="32" height="32" alt="" aria-hidden="true"></span><span
                 class="inovacoes-results__value">13</span></dt>
             <dd>Soluções criadas</dd>
           </div>
-          <div class="surface-card inovacoes-results__card">
+          <div class="surface-card inovacoes-results__card" data-motion-item>
             <dt><span class="icon-badge inovacoes-results__icon"><img src="../assets/icons/inovacoes-results-events.svg"
                   width="32" height="32" alt="" aria-hidden="true"></span><span
                 class="inovacoes-results__value">36</span></dt>
             <dd>Participações em eventos</dd>
           </div>
-          <div class="surface-card inovacoes-results__card">
+          <div class="surface-card inovacoes-results__card" data-motion-item>
             <dt><span class="icon-badge inovacoes-results__icon"><img src="../assets/icons/inovacoes-results-users.svg"
                   width="32" height="32" alt="" aria-hidden="true"></span><span class="inovacoes-results__value">30<span
                   class="number-text">mil</span></span></dt>
@@ -159,34 +182,34 @@
     </section>
 
     <article class="inovacoes-project inovacoes-project--financas" aria-labelledby="financas-title">
-      <section class="inovacoes-project__opening section">
+      <section class="inovacoes-project__opening section" data-motion-section="financas-opening">
         <div class="container financas-opening">
           <div class="financas-opening__copy">
-            <h2 id="financas-title" class="case-title inovacoes-project__title">MINHAS<br>FINANÇAS XR</h2>
-            <div class="tag-list" role="group" aria-label="Temas do projeto Minhas Finanças XR">
+            <h2 id="financas-title" class="case-title inovacoes-project__title" data-motion="financas-title">MINHAS<br>FINANÇAS XR</h2>
+            <div class="tag-list" role="group" aria-label="Temas do projeto Minhas Finanças XR" data-motion="financas-tags">
               <span class="tag">Realidade Mista</span>
               <span class="tag">Visualização de dados</span>
               <span class="tag">Integração com IA</span>
             </div>
-            <p>Experiência de realidade mista criada para o Meta Quest 3 com o objetivo de apresentar e promover a
+            <p data-motion="financas-copy">Experiência de realidade mista criada para o Meta Quest 3 com o objetivo de apresentar e promover a
               funcionalidade Minhas Finanças do aplicativo BB de forma interativa.</p>
           </div>
-          <div class="financas-opening__visual" aria-hidden="true">
+          <div class="financas-opening__visual" aria-hidden="true" data-motion="financas-headset">
             <img src="../assets/images/inovacoes-disruptivas/financas-xr-opening-visual.png" width="1080" height="1080"
               alt="" loading="lazy">
           </div>
         </div>
       </section>
 
-      <section class="financas-process section" aria-label="Registros visuais da experiência Minhas Finanças XR">
+      <section class="financas-process section" aria-label="Registros visuais da experiência Minhas Finanças XR" data-motion-section="financas-process">
         <div class="container financas-process__layout">
           <img class="financas-process__arrow" src="../assets/images/inovacoes-disruptivas/financas-process-arrow.png"
-            width="139" height="467" alt="" aria-hidden="true" loading="lazy">
-          <figure class="financas-process__person">
+            width="139" height="467" alt="" aria-hidden="true" loading="lazy" data-motion="mask-reveal" data-motion-direction="top-to-bottom" data-motion-start="top 42%">
+          <figure class="financas-process__person" data-motion="financas-process-person">
             <img src="../assets/images/inovacoes-disruptivas/financas-xr-user.png" width="452" height="491" alt=""
               aria-hidden="true" loading="lazy">
           </figure>
-          <figure class="financas-process__collage">
+          <figure class="financas-process__collage" data-motion="financas-process-collage">
             <img src="../assets/images/inovacoes-disruptivas/financas-process-left-group.png" width="609" height="837"
               alt="" aria-hidden="true" loading="lazy">
           </figure>
@@ -194,37 +217,38 @@
       </section>
 
       <section class="financas-acting section" aria-labelledby="financas-acting-title">
+        <svg class="financas-acting__arrows" aria-hidden="true" focusable="false" data-financas-acting-arrows></svg>
         <div class="container financas-acting__grid">
           <div class="financas-acting__content">
-            <h3 id="financas-acting-title" class="case-title">MINHA ATUAÇÃO</h3>
-            <ol class="financas-acting__steps">
-              <li class="surface-card"><span class="icon-badge financas-acting__icon"><img
+            <h3 id="financas-acting-title" class="case-title" data-motion="section-title">MINHA ATUAÇÃO</h3>
+            <ol class="financas-acting__steps" data-motion="financas-acting-cards">
+              <li class="surface-card" data-motion-item><span class="icon-badge financas-acting__icon"><img
                     src="../assets/icons/financas-acting-step-1.svg" width="16" height="16" alt=""
                     aria-hidden="true"></span>
                 <p>Colaboração direta com modeladores 3D e desenvolvedores.</p>
               </li>
-              <li class="surface-card"><span class="icon-badge financas-acting__icon"><img
+              <li class="surface-card" data-motion-item><span class="icon-badge financas-acting__icon"><img
                     src="../assets/icons/financas-acting-step-2.svg" width="16" height="16" alt=""
                     aria-hidden="true"></span>
                 <p>Elaboração e validação de propostas da experiência por meio de protótipos.</p>
               </li>
-              <li class="surface-card"><span class="icon-badge financas-acting__icon"><img
+              <li class="surface-card" data-motion-item><span class="icon-badge financas-acting__icon"><img
                     src="../assets/icons/financas-acting-step-3.svg" width="16" height="16" alt=""
                     aria-hidden="true"></span>
                 <p>Criação de fluxos e simulações para apresentação e validação.</p>
               </li>
-              <li class="surface-card"><span class="icon-badge financas-acting__icon"><img
+              <li class="surface-card" data-motion-item><span class="icon-badge financas-acting__icon"><img
                     src="../assets/icons/financas-acting-step-4.svg" width="16" height="16" alt=""
                     aria-hidden="true"></span>
                 <p>Apresentação da proposta aos stakeholders e realização dos ajustes necessários.</p>
               </li>
             </ol>
           </div>
-          <div class="financas-acting__visual" aria-hidden="true">
-            <img class="financas-acting__group"
+          <div class="financas-acting__visual" aria-hidden="true" data-motion="financas-models">
+            <img class="financas-acting__group" data-motion-item
               src="../assets/images/inovacoes-disruptivas/financas-acting-top-group.png" width="417" height="302" alt=""
               loading="lazy">
-            <img class="financas-acting__group"
+            <img class="financas-acting__group" data-motion-item
               src="../assets/images/inovacoes-disruptivas/financas-acting-bottom-group.png" width="417" height="390"
               alt="" loading="lazy">
           </div>
@@ -232,7 +256,7 @@
       </section>
 
       <section class="financas-carousel section" aria-label="Telas de validação de Minhas Finanças XR">
-        <div class="financas-carousel__scroller" role="group"
+        <div class="financas-carousel__scroller" role="group" data-motion="financas-carousel"
           aria-label="Carrossel de telas de validação; use as setas esquerda e direita para navegar" tabindex="0">
           <figure class="financas-carousel__item">
             <img src="../assets/images/inovacoes-disruptivas/financas-carousel-01.jpg" width="569" height="320"
@@ -263,24 +287,24 @@
 
       <section class="financas-approved section" aria-labelledby="financas-approved-title">
         <div class="container financas-approved__container">
-          <h3 id="financas-approved-title" class="case-title">VERSÃO APROVADA</h3>
-          <div class="financas-approved__stage" aria-hidden="true">
-            <figure class="financas-approved__sketch financas-approved__sketch--left">
+          <h3 id="financas-approved-title" class="case-title" data-motion="section-title">VERSÃO APROVADA</h3>
+          <div class="financas-approved__stage" aria-hidden="true" data-motion="financas-approved-stage">
+            <figure class="financas-approved__sketch financas-approved__sketch--left" data-motion-side="left">
               <img src="../assets/images/inovacoes-disruptivas/financas-approved-scribble.jpg" width="600" height="340"
                 alt="" loading="lazy">
 
             </figure>
-            <figure class="financas-approved__sketch financas-approved__sketch--right">
+            <figure class="financas-approved__sketch financas-approved__sketch--right" data-motion-side="right">
               <img src="../assets/images/inovacoes-disruptivas/financas-approved-scribble.jpg" width="604" height="342"
                 alt="" loading="lazy">
 
             </figure>
-            <figure class="financas-approved__process">
+            <figure class="financas-approved__process" data-motion-side="left">
               <img src="../assets/images/inovacoes-disruptivas/financas-approved-process-sketch.jpg" width="568"
                 height="322" alt="" loading="lazy">
 
             </figure>
-            <figure class="financas-approved__cover media-frame">
+            <figure class="financas-approved__cover media-frame" data-motion-role="cover">
 
               <img class="financas-approved__cover-image"
                 src="../assets/images/inovacoes-disruptivas/financas-approved-cover.jpg" width="1043" height="591"
@@ -291,7 +315,8 @@
         </div>
       </section>
 
-      <section class="financas-final-product" aria-labelledby="financas-final-product-title">
+      <section class="financas-final-product" aria-labelledby="financas-final-product-title"
+        data-motion-section="financas-final-product">
         <div class="container financas-final-product__sticky">
           <div class="financas-final-product__intro">
             <h3 id="financas-final-product-title" class="case-title">PRODUTO FINAL</h3>
@@ -299,14 +324,30 @@
               alt="" aria-hidden="true" loading="lazy">
           </div>
           <div class="financas-final-product__viewport" role="group" aria-label="Registros da experiência Minhas Finanças XR">
-            <div class="financas-final-product__track">
+            <div class="financas-final-product__track" data-motion="financas-final-product-track">
               <figure class="media-frame financas-final-product__media">
-                <img src="../assets/images/inovacoes-disruptivas/financas-final-product-installation.jpg" width="647"
-                  height="366" alt="Instalação de Minhas Finanças XR em um evento de tecnologia" loading="lazy">
+                <video width="562" height="364" controls muted playsinline loop preload="metadata" loading="lazy"
+                  poster="../assets/images/inovacoes-disruptivas/financas-final-product-installation.jpg"
+                  aria-label="Vídeo da instalação de Minhas Finanças XR em um evento de tecnologia">
+                  <source src="../assets/videos/financas-xr-1.mp4" type="video/mp4">
+                  Seu navegador não oferece suporte a vídeo.
+                </video>
+                <button class="financas-final-product__toggle" type="button" aria-label="Reproduzir vídeo" hidden>
+                  <svg class="financas-final-product__icon financas-final-product__icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.52-.85l10 6.5a1 1 0 0 1 0 1.7l-10 6.5A1 1 0 0 1 8 18.5z"/></svg>
+                  <svg class="financas-final-product__icon financas-final-product__icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
               </figure>
               <figure class="media-frame financas-final-product__media">
-                <img src="../assets/images/inovacoes-disruptivas/financas-final-product-headset.png" width="678"
-                  height="384" alt="Pessoa usando headset na experiência Minhas Finanças XR" loading="lazy">
+                <video width="562" height="364" controls muted playsinline loop preload="metadata" loading="lazy"
+                  poster="../assets/images/inovacoes-disruptivas/financas-final-product-headset.png"
+                  aria-label="Vídeo da experiência Minhas Finanças XR com headset">
+                  <source src="../assets/videos/financas-xr-2.mp4" type="video/mp4">
+                  Seu navegador não oferece suporte a vídeo.
+                </video>
+                <button class="financas-final-product__toggle" type="button" aria-label="Reproduzir vídeo" hidden>
+                  <svg class="financas-final-product__icon financas-final-product__icon--play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5a1 1 0 0 1 1.52-.85l10 6.5a1 1 0 0 1 0 1.7l-10 6.5A1 1 0 0 1 8 18.5z"/></svg>
+                  <svg class="financas-final-product__icon financas-final-product__icon--pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
+                </button>
               </figure>
             </div>
           </div>
@@ -315,38 +356,38 @@
     </article>
 
     <article class="inovacoes-project inovacoes-project--role" aria-labelledby="role-title">
-      <section class="inovacoes-project__opening section">
+      <section class="inovacoes-project__opening section" data-motion-section="role-opening-sequence">
         <div class="container role-opening">
           <div class="role-opening__copy">
             <div class="role-title_cover">
-              <h2 id="role-title" class="case-title inovacoes-project__title">ROLÊ QUE<br>RENDE BB</h2>
-              <figure class="role-opening__cover media-frame">
+              <h2 id="role-title" class="case-title inovacoes-project__title" data-motion="role-opening-title">ROLÊ QUE<br>RENDE BB</h2>
+              <figure class="role-opening__cover media-frame" data-motion="role-opening-cover">
                 <img src="../assets/images/inovacoes-disruptivas/role-game-cover.jpg" width="631" height="361"
                   alt="Arte do jogo Rolê que Rende BB no Roblox" loading="lazy">
               </figure>
             </div>
-            <p>Adaptação de um jogo de tabuleiro para o Roblox, com conteúdos de educação financeira, meio ambiente e
+            <p data-motion="role-opening-copy">Adaptação de um jogo de tabuleiro para o Roblox, com conteúdos de educação financeira, meio ambiente e
               cultura, criada para aproximar o público infantojuvenil do Banco do Brasil.</p>
-            <div class="tag-list" role="group" aria-label="Temas do projeto Rolê que Rende BB">
-              <span class="tag">Desenvolvimento de jogos</span>
-              <span class="tag">Criação de GUI</span>
-              <span class="tag">Material educativo</span>
+            <div class="tag-list" role="group" aria-label="Temas do projeto Rolê que Rende BB" data-motion="role-opening-tags">
+              <span class="tag" data-motion-item>Desenvolvimento de jogos</span>
+              <span class="tag" data-motion-item>Criação de GUI</span>
+              <span class="tag" data-motion-item>Material educativo</span>
             </div>
           </div>
-          <ul class="role-opening__awards" aria-label="Reconhecimentos do projeto">
-            <li>
+          <ul class="role-opening__awards" aria-label="Reconhecimentos do projeto" data-motion="role-opening-awards">
+            <li data-motion-item>
               <img src="../assets/icons/role-opening-award.svg" width="32" height="32" alt="" aria-hidden="true"
                 loading="lazy">
               <span class="role-opening__award-copy"><span class="role-opening__award-label">Cantarino
                   Brasileiro</span><strong>Banking Transformation</strong></span>
             </li>
-            <li>
+            <li data-motion-item>
               <img src="../assets/icons/role-opening-award.svg" width="32" height="32" alt="" aria-hidden="true"
                 loading="lazy">
               <span class="role-opening__award-copy"><span class="role-opening__award-label">Customer Summit
                   2025</span><strong>Customer success and Employee experience</strong></span>
             </li>
-            <li>
+            <li data-motion-item>
               <img src="../assets/icons/role-opening-award.svg" width="32" height="32" alt="" aria-hidden="true"
                 loading="lazy">
               <span class="role-opening__award-copy"><span class="role-opening__award-label">Global
@@ -357,7 +398,7 @@
       </section>
 
       <section class="role-showcase section" aria-label="Composição visual do jogo Rolê que Rende BB">
-        <div class="container role-showcase__grid">
+        <div class="container role-showcase__grid" data-motion-group="image-grid">
           <figure class="role-showcase__board role-showcase__board--group media-frame">
             <img src="../assets/images/inovacoes-disruptivas/role-brief-group.png" width="1153" height="1249"
               alt="Composição visual do jogo Rolê que Rende BB com cartas, personagens e tela do mapa" loading="lazy">
@@ -369,124 +410,124 @@
         <div class="container role-brief__intro">
 
         </div>
-        <div class="container role-brief__grid">
+        <div class="container role-brief__grid" data-motion-section="role-brief-sequence">
           <section class="role-brief__column" aria-labelledby="role-request-title">
-            <h3 id="role-request-title" class="case-title case-title--subsection">DEMANDA SOLICITADA</h3>
-            <figure class="role-brief__image media-frame"><img
+            <h3 id="role-request-title" class="case-title case-title--subsection" data-motion="role-brief-title">DEMANDA SOLICITADA</h3>
+            <figure class="role-brief__image media-frame" data-motion="role-brief-image"><img
                 src="../assets/images/inovacoes-disruptivas/role-request-image.png" width="241" height="241"
                 alt="Peças do jogo de tabuleiro original" loading="lazy"></figure>
-            <ul>
-              <li>Adaptar um jogo de tabuleiro físico ao ambiente digital.</li>
-              <li>Criar uma experiência acessível, com contextos e interações voltados ao público jovem.</li>
-              <li>Permitir partidas simultâneas para dois a quatro jogadores.</li>
+            <ul data-motion="role-brief-cards">
+              <li data-motion-item>Adaptar um jogo de tabuleiro físico ao ambiente digital.</li>
+              <li data-motion-item>Criar uma experiência acessível, com contextos e interações voltados ao público jovem.</li>
+              <li data-motion-item>Permitir partidas simultâneas para dois a quatro jogadores.</li>
             </ul>
           </section>
           <section class="role-brief__column" aria-labelledby="role-solution-title">
-            <h3 id="role-solution-title" class="case-title case-title--subsection">SOLUÇÃO ENTREGUE</h3>
-            <figure class="role-brief__image media-frame"><img
+            <h3 id="role-solution-title" class="case-title case-title--subsection" data-motion="role-brief-title">SOLUÇÃO ENTREGUE</h3>
+            <figure class="role-brief__image media-frame" data-motion="role-brief-image"><img
                 src="../assets/images/inovacoes-disruptivas/role-solution-image.png" width="330" height="233"
                 alt="Versão digital do jogo Rolê que Rende BB" loading="lazy"></figure>
-            <ul>
-              <li>Adaptação do contexto e do conteúdo a partir do material original.</li>
-              <li>Publicação do jogo no Roblox para facilitar o acesso.</li>
-              <li>Partidas online para até quatro jogadores simultâneos.</li>
+            <ul data-motion="role-brief-cards">
+              <li data-motion-item>Adaptação do contexto e do conteúdo a partir do material original.</li>
+              <li data-motion-item>Publicação do jogo no Roblox para facilitar o acesso.</li>
+              <li data-motion-item>Partidas online para até quatro jogadores simultâneos.</li>
             </ul>
           </section>
         </div>
       </section>
 
-      <section class="role-acting section" aria-labelledby="role-acting-title">
+      <section class="role-acting section" aria-labelledby="role-acting-title" data-motion-section="role-acting-sequence">
         <div class="container">
           <div class="role-acting__experiences">
             <section class="role-acting__experience">
-              <div class="role-acting__card">
+              <div class="role-acting__card" data-motion="role-acting-card">
                 <span class="role-acting__icon"><img src="../assets/icons/role-acting-study.svg" width="24" height="24"
                     alt="" aria-hidden="true" loading="lazy"></span>
                 <p>Estudos e propostas de GUI.</p>
               </div>
               <div class="role-acting__media role-acting__media--gallery" role="group" aria-label="Estudos de interface do jogo">
-                <div class="role-acting__media-track">
-                  <img src="../assets/images/inovacoes-disruptivas/role-acting-study-01.jpg" width="1680" height="945"
+                <div class="role-acting__media-track" data-motion="role-acting-gallery">
+                  <img data-motion-item src="../assets/images/inovacoes-disruptivas/role-acting-study-01.jpg" width="1680" height="945"
                     alt="Estudo de interface do jogo Rolê que Rende BB" loading="lazy">
-                  <img src="../assets/images/inovacoes-disruptivas/role-acting-study-02.jpg" width="550" height="310"
+                  <img data-motion-item src="../assets/images/inovacoes-disruptivas/role-acting-study-02.jpg" width="550" height="310"
                     alt="Estudo complementar de interface do jogo" loading="lazy">
-                  <img src="../assets/images/inovacoes-disruptivas/role-acting-study-03.jpg" width="1680" height="945"
+                  <img data-motion-item src="../assets/images/inovacoes-disruptivas/role-acting-study-03.jpg" width="1680" height="945"
                     alt="Estudo complementar de interface do jogo" loading="lazy">
-                  <img src="../assets/images/inovacoes-disruptivas/role-acting-study-04.jpg" width="1680" height="945"
+                  <img data-motion-item src="../assets/images/inovacoes-disruptivas/role-acting-study-04.jpg" width="1680" height="945"
                     alt="Estudo complementar de interface do jogo" loading="lazy">
                 </div>
               </div>
             </section>
             <section class="role-acting__experience">
-              <div class="role-acting__card">
+              <div class="role-acting__card" data-motion="role-acting-card">
                 <img class="role-acting__icon" src="../assets/icons/role-acting-components.svg" width="40" height="40"
                   alt="" aria-hidden="true" loading="lazy">
                 <p>Criação e padronização de componentes de GUI.</p>
               </div>
-              <figure class="role-acting__media media-frame">
+              <figure class="role-acting__media media-frame" data-motion="role-acting-media">
                 <img src="../assets/images/inovacoes-disruptivas/role-acting-components.png" width="732" height="559"
                   alt="Componentes padronizados da interface do jogo" loading="lazy">
               </figure>
             </section>
             <section class="role-acting__experience">
-              <div class="role-acting__card">
+              <div class="role-acting__card" data-motion="role-acting-card">
                 <span class="role-acting__icon"><img src="../assets/icons/role-acting-flow.svg" width="24" height="24"
                     alt="" aria-hidden="true" loading="lazy"></span>
                 <p>Mapeamento do fluxo de jogadores por turnos e etapas.</p>
               </div>
-              <figure class="role-acting__media media-frame">
+              <figure class="role-acting__media media-frame" data-motion="role-acting-media">
                 <img src="../assets/images/inovacoes-disruptivas/role-acting-flow.png" width="760" height="422"
                   alt="Mapeamento do fluxo de jogadores por turnos e etapas" loading="lazy">
               </figure>
             </section>
           </div>
-          <h3 id="role-acting-title" class="case-title case-title--subsection">MINHA ATUAÇÃO</h3>
+          <h3 id="role-acting-title" class="case-title case-title--subsection" data-motion="role-acting-title">MINHA ATUAÇÃO</h3>
         </div>
       </section>
     </article>
 
     <article class="inovacoes-project inovacoes-project--dungeons" aria-labelledby="dungeons-title">
-      <section class="inovacoes-project__opening section">
+      <section class="inovacoes-project__opening section" data-motion-section="dungeons-opening-sequence">
         <div class="container dungeons-opening">
           <div class="dungeons-opening__copy">
             <div class="dungeons-title_cover">
-              <h2 id="dungeons-title" class="case-title inovacoes-project__title">DUNGEONS<br>&amp; DATA</h2>
-              <figure class="dungeons-opening__cover media-frame"><img
+              <h2 id="dungeons-title" class="case-title inovacoes-project__title" data-motion="dungeons-opening-title">DUNGEONS<br>&amp; DATA</h2>
+              <figure class="dungeons-opening__cover media-frame" data-motion="dungeons-opening-cover"><img
                   src="../assets/images/inovacoes-disruptivas/dungeons-opening-illustration.jpg" width="521"
                   height="397" alt="Personagens e marca do projeto Dungeons &amp; Data" loading="lazy"></figure>
             </div>
-            <div class="tag-list" role="group" aria-label="Temas do projeto Dungeons & Data">
-              <span class="tag">Desenvolvimento de jogos</span>
-              <span class="tag">Criação de GUI</span>
-              <span class="tag">Material educativo</span>
+            <div class="tag-list" role="group" aria-label="Temas do projeto Dungeons & Data" data-motion="dungeons-opening-tags">
+              <span class="tag" data-motion-item>Desenvolvimento de jogos</span>
+              <span class="tag" data-motion-item>Criação de GUI</span>
+              <span class="tag" data-motion-item>Material educativo</span>
             </div>
-            <p>Projeto de gamificação em uma plataforma de projetos analíticos, criado para acelerar a cultura analítica,
+            <p data-motion="dungeons-opening-copy">Projeto de gamificação em uma plataforma de projetos analíticos, criado para acelerar a cultura analítica,
               aumentar o engajamento e reduzir o tempo de integração de novos usuários.</p>
           </div>
         </div>
       </section>
 
-      <section class="dungeons-challenge section" aria-labelledby="dungeons-challenge-title">
+      <section class="dungeons-challenge section" aria-labelledby="dungeons-challenge-title" data-motion-section="dungeons-content-sequence">
         <div class="container">
           <div class="dungeons-challenge__details">
-            <h3 id="dungeons-challenge-title" class="case-title case-title--subsection">O DESAFIO</h3>
-            <p class="dungeons-challenge__intro">Pesquisas e avaliações da plataforma revelaram dificuldades relacionadas
+            <h3 id="dungeons-challenge-title" class="case-title case-title--subsection" data-motion="dungeons-section-title">O DESAFIO</h3>
+            <p class="dungeons-challenge__intro" data-motion="dungeons-section-copy">Pesquisas e avaliações da plataforma revelaram dificuldades relacionadas
               à complexidade dos conteúdos, à falta de documentação e ao tempo de integração de novos usuários. Como
               resposta, foi criado o Dungeons &amp; Data, programa de gamificação baseado em desafios, recompensas e
               aprendizagem para incentivar a proficiência no uso da Plataforma Analítica.</p>
           </div>
-          <div class="dungeons-challenge__grid">
-            <article class="surface-card">
+          <div class="dungeons-challenge__grid" data-motion="dungeons-items">
+            <article class="surface-card" data-motion-item>
               <p class="dungeons-challenge__number">1º</p>
               <h4>Complexidade dos conteúdos</h4>
               <p>A navegação e o uso da plataforma exigiam conhecimentos específicos e complexos.</p>
             </article>
-            <article class="surface-card">
+            <article class="surface-card" data-motion-item>
               <p class="dungeons-challenge__number">2º</p>
               <h4>Ausência de tutoriais e documentação</h4>
               <p>A falta de informações aumentava as dúvidas e dificultava a jornada dos usuários.</p>
             </article>
-            <article class="surface-card">
+            <article class="surface-card" data-motion-item>
               <p class="dungeons-challenge__number">3º</p>
               <h4>Integração demorada de novos usuários</h4>
               <p>Novos usuários levavam muito tempo para alcançar autonomia na plataforma.</p>
@@ -495,23 +536,23 @@
         </div>
       </section>
 
-      <section class="dungeons-acting section" aria-labelledby="dungeons-acting-title">
+      <section class="dungeons-acting section" aria-labelledby="dungeons-acting-title" data-motion-section="dungeons-content-sequence">
         <div class="container">
-          <h3 id="dungeons-acting-title" class="case-title case-title--subsection">MINHA ATUAÇÃO</h3>
-          <ol class="dungeons-acting__grid">
-            <li class="surface-card"><span class="icon-badge"><img src="../assets/icons/dungeons-acting-research.svg"
+          <h3 id="dungeons-acting-title" class="case-title case-title--subsection" data-motion="dungeons-section-title">MINHA ATUAÇÃO</h3>
+          <ol class="dungeons-acting__grid" data-motion="dungeons-items">
+            <li class="surface-card" data-motion-item><span class="icon-badge"><img src="../assets/icons/dungeons-acting-research.svg"
                   width="16" height="16" alt=""></span>
               <p>Analisei as dificuldades dos usuários por meio de pesquisas sobre a plataforma.</p>
             </li>
-            <li class="surface-card"><span class="icon-badge"><img src="../assets/icons/dungeons-acting-strategy.svg"
+            <li class="surface-card" data-motion-item><span class="icon-badge"><img src="../assets/icons/dungeons-acting-strategy.svg"
                   width="16" height="16" alt=""></span>
               <p>Defini a estratégia de gamificação conforme os objetivos e resultados esperados.</p>
             </li>
-            <li class="surface-card"><span class="icon-badge"><img src="../assets/icons/dungeons-acting-prototype.svg"
+            <li class="surface-card" data-motion-item><span class="icon-badge"><img src="../assets/icons/dungeons-acting-prototype.svg"
                   width="16" height="16" alt=""></span>
               <p>Criei protótipos para as etapas de ideação e testes.</p>
             </li>
-            <li class="surface-card"><span class="icon-badge"><img src="../assets/icons/dungeons-acting-interview.svg"
+            <li class="surface-card" data-motion-item><span class="icon-badge"><img src="../assets/icons/dungeons-acting-interview.svg"
                   width="16" height="16" alt=""></span>
               <p>Entrevistei participantes do projeto para avaliar seus feedbacks.</p>
             </li>
@@ -519,63 +560,62 @@
         </div>
       </section>
 
-      <section class="dungeons-feature section" aria-labelledby="missions-title">
+      <section class="dungeons-feature section" aria-labelledby="missions-title" data-motion-section="dungeons-content-sequence">
         <div class="container dungeons-feature__grid">
           <div class="dungeons-feature__copy">
-            <h3 id="missions-title" class="case-title case-title--subsection">MISSÕES E TAREFAS</h3>
-            <ul>
-              <li>Foram definidas as etapas essenciais e os conhecimentos básicos para uso da plataforma.</li>
-              <li>Cada etapa foi transformada em missões que concediam pontos de experiência e outras recompensas após a
+          <h3 id="missions-title" class="case-title case-title--subsection" data-motion="dungeons-section-title">MISSÕES E TAREFAS</h3>
+            <ul data-motion="dungeons-items">
+              <li data-motion-item>Foram definidas as etapas essenciais e os conhecimentos básicos para uso da plataforma.</li>
+              <li data-motion-item>Cada etapa foi transformada em missões que concediam pontos de experiência e outras recompensas após a
                 conclusão das tarefas.</li>
-              <li>As missões foram organizadas por nível de dificuldade para orientar a progressão dos usuários.</li>
+              <li data-motion-item>As missões foram organizadas por nível de dificuldade para orientar a progressão dos usuários.</li>
             </ul>
           </div>
-          <figure class="dungeons-feature__main media-frame"><img
+          <figure class="dungeons-feature__main media-frame" data-motion="dungeons-media"><img
               src="../assets/images/inovacoes-disruptivas/dungeons-missions-illustration.png" width="1126" height="648"
               alt="Painel de missões e tarefas da plataforma Dungeons & Data" loading="lazy"></figure>
-          <figure class="dungeons-feature__side media-frame"><img
-              src="../assets/images/inovacoes-disruptivas/dungeons-missions-detail.jpg" width="464" height="574"
+          <figure class="dungeons-feature__side media-frame" data-motion="dungeons-media"><img
+              src="../assets/images/inovacoes-disruptivas/Missions Image.png" width="464" height="574"
               alt="Tela de recompensa por missão concluída" loading="lazy"></figure>
         </div>
       </section>
 
-      <section class="dungeons-feature dungeons-feature--ranking section" aria-labelledby="ranking-title">
+      <section class="dungeons-feature dungeons-feature--ranking section" aria-labelledby="ranking-title" data-motion-section="dungeons-content-sequence">
         <div class="container dungeons-feature__grid">
           <div class="dungeons-feature__copy">
-            <h3 id="ranking-title" class="case-title case-title--subsection">RANKING, RECOMPENSAS E PRÊMIOS</h3>
-            <ul>
-              <li>Foi criado um ranking para ampliar o engajamento, com posições definidas pela quantidade de cristais
+            <h3 id="ranking-title" class="case-title case-title--subsection" data-motion="dungeons-section-title">RANKING, RECOMPENSAS E PRÊMIOS</h3>
+            <ul data-motion="dungeons-items">
+              <li data-motion-item>Foi criado um ranking para ampliar o engajamento, com posições definidas pela quantidade de cristais
                 obtidos nas missões.</li>
-              <li>As pontuações eram reiniciadas mensalmente, permitindo uma nova competição.</li>
-              <li>Os participantes mais bem colocados recebiam prêmios conforme sua posição.</li>
+              <li data-motion-item>As pontuações eram reiniciadas mensalmente, permitindo uma nova competição.</li>
+              <li data-motion-item>Os participantes mais bem colocados recebiam prêmios conforme sua posição.</li>
             </ul>
           </div>
-          <figure class="dungeons-feature__main media-frame"><img
+          <figure class="dungeons-feature__main media-frame" data-motion="dungeons-media"><img
               src="../assets/images/inovacoes-disruptivas/dungeons-ranking-illustration.png" width="1126" height="884"
               alt="Tela de ranking de Dungeons & Data" loading="lazy"></figure>
         </div>
       </section>
 
-      <section class="dungeons-results section" aria-labelledby="dungeons-results-title">
+      <section class="dungeons-results section" aria-labelledby="dungeons-results-title" data-motion-section="dungeons-content-sequence">
         <div class="container dungeons-results__grid">
           <div>
-            <h3 id="dungeons-results-title" class="case-title case-title--subsection">RESULTADOS OBTIDOS</h3>
-            <p>Dados coletados após seis meses de implementação do projeto.</p>
+          <h3 id="dungeons-results-title" class="case-title case-title--subsection" data-motion="dungeons-section-title">RESULTADOS OBTIDOS</h3>
+            <p data-motion="dungeons-section-copy">Dados coletados após seis meses de implementação do projeto.</p>
           </div>
-          <h3 class="case-title dungeons-results__metrics-title">INDICADORES DE PARTICIPAÇÃO</h3>
-          <dl class="dungeons-results__metrics" aria-label="Resultados de Dungeons & Data">
-            <div class="surface-card">
-              <dt><span class="icon-badge dungeons-results__icon"><img
+          <dl class="dungeons-results__metrics" aria-label="Resultados de Dungeons & Data" data-motion="dungeons-items">
+            <div class="surface-card surface-card--lg" data-motion-item>
+              <dt><span class="icon-badge icon-badge--lg dungeons-results__icon"><img
                     src="../assets/icons/dungeons-result-participants.svg" width="64" height="64" alt=""></span><span>1.400+</span></dt>
               <dd>Participantes</dd>
             </div>
-            <div class="surface-card">
-              <dt><span class="icon-badge dungeons-results__icon"><img
+            <div class="surface-card surface-card--lg" data-motion-item>
+              <dt><span class="icon-badge icon-badge--lg dungeons-results__icon"><img
                     src="../assets/icons/dungeons-result-tasks.svg" width="64" height="64" alt=""></span><span>1.690+</span></dt>
               <dd>Tarefas realizadas</dd>
             </div>
-            <div class="surface-card">
-              <dt><span class="icon-badge dungeons-results__icon"><img
+            <div class="surface-card surface-card--lg" data-motion-item>
+              <dt><span class="icon-badge icon-badge--lg dungeons-results__icon"><img
                     src="../assets/icons/dungeons-result-hours.svg" width="64" height="64" alt=""></span><span>6.675+</span></dt>
               <dd>Horas de capacitação</dd>
             </div>
@@ -583,31 +623,31 @@
         </div>
       </section>
 
-      <section class="dungeons-feedback section" aria-labelledby="feedback-title">
+      <section class="dungeons-feedback section" aria-labelledby="feedback-title" data-motion-section="dungeons-content-sequence">
         <div class="container">
-          <h3 id="feedback-title" class="case-title case-title--subsection">SÍNTESE DAS ENTREVISTAS</h3>
-          <div class="dungeons-feedback__grid">
-            <section class="dungeons-feedback__column" aria-labelledby="feedback-positive-title">
-              <div class="dungeons-feedback__sentiment"><span class="icon-badge"><img
-                    src="../assets/icons/dungeons-feedback-positive.svg" width="32" height="32" alt=""></span>
+          <h3 id="feedback-title" class="case-title case-title--subsection" data-motion="dungeons-section-title">SÍNTESE DAS ENTREVISTAS</h3>
+          <div class="dungeons-feedback__grid" data-motion="dungeons-columns">
+            <section class="dungeons-feedback__column" aria-labelledby="feedback-positive-title" data-motion-item>
+              <div class="dungeons-feedback__sentiment" data-motion="dungeons-feedback-heading"><span class="icon-badge"><img
+                    src="../assets/icons/inovacoes-like.svg" width="32" height="32" alt=""></span>
                 <h4 id="feedback-positive-title">Aspectos positivos</h4>
               </div>
-              <p class="surface-card dungeons-feedback__summary">O projeto ajudou novos usuários a conhecer a plataforma.</p>
-              <p class="surface-card dungeons-feedback__summary">A usabilidade da solução foi avaliada positivamente.</p>
-              <p class="surface-card dungeons-feedback__summary">A proposta e o contexto de gamificação foram considerados
+              <p class="surface-card dungeons-feedback__summary" data-motion-item><span class="icon-badge" aria-hidden="true"><img src="../assets/icons/inovacoes-users.svg" width="16" height="16" alt=""></span>O projeto ajudou novos usuários a conhecerem a plataforma estimulados pelas missões.</p>
+              <p class="surface-card dungeons-feedback__summary" data-motion-item><span class="icon-badge" aria-hidden="true"><img src="../assets/icons/inovacoes-arrow.svg" width="16" height="16" alt=""></span>A usabilidade da solução foi avaliada positivamente pela facilidade de uso.</p>
+              <p class="surface-card dungeons-feedback__summary" data-motion-item><span class="icon-badge" aria-hidden="true"><img src="../assets/icons/inovacoes-heart.svg" width="16" height="16" alt=""></span>A proposta e o contexto de gamificação foram considerados
                 atrativos, envolventes e adequados.</p>
             </section>
-            <section class="dungeons-feedback__column" aria-labelledby="feedback-negative-title">
-              <div class="dungeons-feedback__sentiment"><span class="icon-badge"><img
-                    src="../assets/icons/dungeons-feedback-neutral.svg" width="32" height="32" alt=""></span>
+            <section class="dungeons-feedback__column" aria-labelledby="feedback-negative-title" data-motion-item>
+              <div class="dungeons-feedback__sentiment" data-motion="dungeons-feedback-heading"><span class="icon-badge"><img
+                    src="../assets/icons/inovacoes-dislike.svg" width="32" height="32" alt=""></span>
                 <h4 id="feedback-negative-title">Oportunidades de melhoria</h4>
               </div>
-              <p class="surface-card dungeons-feedback__summary">Havia necessidade de maior especificidade para perfis e
+              <p class="surface-card dungeons-feedback__summary" data-motion-item><span class="icon-badge" aria-hidden="true"><img src="../assets/icons/inovacoes-profile.svg" width="16" height="16" alt=""></span>Havia necessidade de maior especificidade para perfis e
                 atividades mais complexas.</p>
-              <p class="surface-card dungeons-feedback__summary">A distância entre posições no ranking desestimulou alguns
+              <p class="surface-card dungeons-feedback__summary" data-motion-item><span class="icon-badge" aria-hidden="true"><img src="../assets/icons/inovacoes-trophy.svg" width="16" height="16" alt=""></span>A distância entre posições no ranking desestimulou alguns
                 participantes.</p>
-              <p class="surface-card dungeons-feedback__summary">Os participantes apontaram a necessidade de maior
-                aprofundamento prático, além das tarefas informativas e de aprendizagem.</p>
+              <p class="surface-card dungeons-feedback__summary" data-motion-item><span class="icon-badge" aria-hidden="true"><img src="../assets/icons/inovacoes-tool.svg" width="16" height="16" alt=""></span>Os participantes apontaram a necessidade de maior
+                aprofundamento prático.</p>
             </section>
           </div>
         </div>
@@ -616,7 +656,7 @@
     </article>
 
     <a class="back-link" href="../index.html#projetos" aria-label="Voltar para projetos"><img
-        src="../assets/icons/chevron-left.svg" width="24" height="24" alt="" loading="lazy"></a>
+        src="../assets/icons/chevron-left.svg" width="24" height="24" alt="" loading="lazy"><span class="back-link__label" aria-hidden="true">RETORNAR</span></a>
   </main>
 
   <footer class="contact">
@@ -641,8 +681,22 @@
       </div>
     </div>
   </footer>
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script src="../js/motion/motion-core.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/smooth-scroll.js"></script>
+  <script src="../js/case-pin-indicator.js"></script>
+  <script src="../js/motion/motion-intros.js"></script>
   <script src="../js/project-inovacoes-disruptivas.js"></script>
+  <script src="../js/financas-final-product-videos.js"></script>
+  <script src="../js/motion/motion-inovacoes-disruptivas.js"></script>
+  <script src="../vendor/rougher-stuff/perfect-arrows.js"></script>
+  <script src="../js/financas-acting-arrows.js"></script>
+  <script src="../js/motion/motion-reveals.js"></script>
+  <script src="../js/motion/motion-case-text.js"></script>
+  <script src="../js/motion/motion-ready.js"></script>
 </body>
 
 </html>

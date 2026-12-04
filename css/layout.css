@@ -39,8 +39,8 @@
 }
 
 .project-card {
-    min-height: 560px;
-    padding: 124px 80px;
+    min-height: 420px;
+    padding: 80px 80px;
     border: 1px solid var(--color-accent);
     border-radius: 4px;
     display: flex;
@@ -177,7 +177,6 @@
 
 .education-list {
     display: grid;
-    gap: 80px
 }
 
 .education-list p {
@@ -244,8 +243,14 @@
 
 .about-visual {
     position: relative;
-    width: 640px;
+    flex: 0 0 auto;
+    width: 240px;
     height: auto;
+}
+
+.about-copy {
+    flex: 1 1 0;
+    min-width: 0;
 }
 
 .about-composition {
@@ -286,10 +291,6 @@
     .timeline-item {
         grid-template-columns: 170px 32px 1fr;
         gap: 24px
-    }
-
-    .about-content {
-        grid-template-columns: 260px 1fr
     }
 
     .about-visual {
@@ -363,13 +364,12 @@
         padding: 80px 0 160px 0;
     }
 
-    .about-content{
-        flex-wrap: wrap;
+    .education-grid {
+        grid-template-columns: 1fr
     }
 
-    .education-grid,
     .about-content {
-        grid-template-columns: 1fr
+        flex-direction: column;
     }
 
     .education-visual {
@@ -380,6 +380,11 @@
         width: 50%;
         height: auto;
         margin: 0 auto;
+    }
+
+    .about-copy {
+        width: 100%;
+        flex: none;
     }
 
 }

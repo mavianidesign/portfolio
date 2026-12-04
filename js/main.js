@@ -1,80 +1,61 @@
-document.documentElement.classList.add("js");
-
-// Ajustes da sequência da home: altere o gatilho de rolagem e o tempo total de cada etapa aqui.
-// Os tempos devem ser iguais ou maiores que as durações definidas em css/index.css.
-const homeAnimationConfig = {
-  scrollTriggerOffset: 12,
-  scratchStepDuration: 120,
-  arrowStepDuration: 120
-};
-
-const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-const homeAnimationTargets = [
-  ...document.querySelectorAll("[data-home-scratch]"),
-  document.querySelector("[data-home-arrow]")
-].filter(Boolean);
-
-const revealHomeSequence = () => {
-  if (prefersReducedMotion) {
-    homeAnimationTargets.forEach((target) => target.classList.add("is-visible"));
-    return;
-  }
-
-  const revealNext = (index) => {
-    const target = homeAnimationTargets[index];
-    if (!target) return;
-
-    target.classList.add("is-visible");
-    const delay = target.matches("[data-home-arrow]")
-      ? homeAnimationConfig.arrowStepDuration
-      : homeAnimationConfig.scratchStepDuration;
-    window.setTimeout(() => revealNext(index + 1), delay);
-  };
-
-  revealNext(0);
-};
-
-if (homeAnimationTargets.length) {
-  if (prefersReducedMotion) {
-    revealHomeSequence();
-  } else {
-    let hasStarted = false;
-    const startHomeSequence = () => {
-      if (hasStarted || window.scrollY < homeAnimationConfig.scrollTriggerOffset) return;
-      hasStarted = true;
-      window.removeEventListener("scroll", startHomeSequence);
-      revealHomeSequence();
-    };
-
-    window.addEventListener("scroll", startHomeSequence, { passive: true });
-    startHomeSequence();
-  }
-}
-
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
+const menuBackdrop = document.querySelector(".menu-backdrop");
+const mobileMenu = window.matchMedia("(max-width: 640px)");
 const setMenuOpen = (open, { returnFocus = false } = {}) => {
   if (!menuToggle) return;
   menuToggle.setAttribute("aria-expanded", String(open));
+  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
   siteNav?.classList.toggle("is-open", open);
+  menuBackdrop?.classList.toggle("is-open", open);
+  document.body.classList.toggle("menu-open", open);
   if (returnFocus) menuToggle.focus({ preventScroll: true });
 };
 
+// EVENTOS DE INTERACAO: menu abre no clique, fecha por link ou Escape.
+// Nao participam dos gatilhos GSAP da home.
 menuToggle?.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
 });
+
+menuBackdrop?.addEventListener("click", () => setMenuOpen(false, { returnFocus: true }));
+mobileMenu.addEventListener("change", () => setMenuOpen(false));
 
 siteNav?.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
 
-  setMenuOpen(false, { returnFocus: true });
+  if (mobileMenu.matches && menuToggle?.getAttribute("aria-expanded") === "true" && link.hash) {
+    event.preventDefault();
+    setMenuOpen(false);
+    const closeDuration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 180;
+    window.setTimeout(() => {
+      if (window.location.hash === link.hash) {
+        document.querySelector(link.hash)?.scrollIntoView();
+      } else {
+        window.location.hash = link.hash;
+      }
+    }, closeDuration);
+  } else {
+    setMenuOpen(false);
+  }
   setActiveNavigationLink(link);
 });
 
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && menuToggle?.getAttribute("aria-expanded") === "true") {
     setMenuOpen(false, { returnFocus: true });
+  }
+  if (event.key !== "Tab" || menuToggle?.getAttribute("aria-expanded") !== "true") return;
+  const links = [...(siteNav?.querySelectorAll("a") ?? [])];
+  const first = menuToggle;
+  const last = links.at(-1);
+  if (event.shiftKey && document.activeElement === first) {
+    event.preventDefault();
+    last?.focus();
+  } else if (!event.shiftKey && document.activeElement === last) {
+    event.preventDefault();
+    first.focus();
   }
 });
 
@@ -95,6 +76,8 @@ const setActiveNavigationLink = (activeLink) => {
 
 const updateActiveNavigationLink = () => {
   const headerHeight = document.querySelector(".site-header")?.offsetHeight ?? 0;
+  // SCROLL/RESIZE/HASH: ativa o link da ultima secao cujo topo passou
+  // da altura do header. Nao dispara animacoes de entrada das secoes.
   const activeSection = navigationSections
     .filter(({ section }) => section.getBoundingClientRect().top <= headerHeight)
     .at(-1);
@@ -147,3 +130,85 @@ const updateTime = () => {
 };
 updateTime();
 window.setInterval(updateTime, 60_000);
+
+// A volta de um case usa a posicao e o card da home selecionados nesta aba.
+const homeReturnKey = "portfolio:home-project-return";
+const homeProjectCards = [...document.querySelectorAll('[data-motion-group="home-projects"] > .project-card')];
+const normalizeHomePath = (path) => path.replace(/(?:^|\/)index\.html$/, "/");
+const readHomeReturn = () => {
+  try {
+    const saved = JSON.parse(sessionStorage.getItem(homeReturnKey));
+    return saved && typeof saved.homePath === "string"
+      && typeof saved.projectPath === "string"
+      && Number.isInteger(saved.cardIndex) && Number.isFinite(saved.cardTop)
+      && Number.isFinite(saved.scrollY) ? saved : null;
+  } catch {
+    return null;
+  }
+};
+const clearHomeReturn = () => {
+  try { sessionStorage.removeItem(homeReturnKey); } catch { /* Armazenamento indisponivel. */ }
+};
+
+if (homeProjectCards.length) {
+  const matchesHome = (saved) => saved
+    && normalizeHomePath(saved.homePath) === normalizeHomePath(location.pathname)
+    && saved.cardIndex >= 0 && saved.cardIndex < homeProjectCards.length;
+  const restoreHome = (saved) => {
+    const card = homeProjectCards[saved.cardIndex];
+    const root = document.documentElement;
+    const previousBehavior = root.style.scrollBehavior;
+    const targetY = card.getBoundingClientRect().top + window.scrollY - saved.cardTop;
+    root.style.scrollBehavior = "auto";
+    window.scrollTo(0, Number.isFinite(targetY) ? targetY : saved.scrollY);
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      window.portfolioMotion?.ScrollTrigger.refresh();
+      root.style.scrollBehavior = previousBehavior;
+      clearHomeReturn();
+    }));
+  };
+
+  document.querySelector('[data-motion-group="home-projects"]')?.addEventListener("click", (event) => {
+    const link = event.target instanceof Element && event.target.closest("a.project-button");
+    if (!link || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey
+      || event.altKey || link.target === "_blank") return;
+    const card = link.closest(".project-card");
+    try {
+      sessionStorage.setItem(homeReturnKey, JSON.stringify({
+        homePath: location.pathname,
+        projectPath: new URL(link.href).pathname,
+        cardIndex: homeProjectCards.indexOf(card),
+        cardTop: card.getBoundingClientRect().top,
+        scrollY: window.scrollY,
+      }));
+    } catch { /* A navegacao continua normalmente sem armazenamento. */ }
+  });
+
+  const savedReturn = readHomeReturn();
+  if (matchesHome(savedReturn)) {
+    window.portfolioHomeReturn = savedReturn;
+    window.portfolioMotion?.whenReady(() => restoreHome(savedReturn));
+  }
+  window.addEventListener("pageshow", (event) => {
+    if (!event.persisted) return;
+    const saved = readHomeReturn();
+    if (!matchesHome(saved)) return;
+    window.portfolioHomeReturn = saved;
+    restoreHome(saved);
+  });
+} else {
+  const backLink = document.querySelector(".back-link");
+  backLink?.addEventListener("click", (event) => {
+    const saved = readHomeReturn();
+    if (!saved || saved.projectPath !== location.pathname) return;
+    event.preventDefault();
+    const previousPage = document.referrer && new URL(document.referrer);
+    if (previousPage && previousPage.origin === location.origin
+      && normalizeHomePath(previousPage.pathname) === normalizeHomePath(saved.homePath)
+      && history.length > 1) {
+      history.back();
+    } else {
+      location.assign(backLink.href.split("#")[0]);
+    }
+  });
+}

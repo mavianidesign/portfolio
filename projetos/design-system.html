@@ -23,6 +23,7 @@
   <link rel="icon" href="../assets/icons/logo_white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -35,14 +36,23 @@
 </head>
 
 <body class="case-study design-system-page">
+  <nav class="case-pin-indicator" aria-label="Navegação pelas seções do projeto">
+    <a href="#project-title" aria-label="Introdução" aria-current="location"><span>Introdução</span></a>
+    <a href="#acting-title" aria-label="Minha atuação"><span>Minha atuação</span></a>
+    <a href="#challenges-title" aria-label="Propostas"><span>Propostas</span></a>
+    <a href="#fundamentals-title" aria-label="Fundamentos visuais"><span>Fundamentos</span></a>
+    <a href="#documentation-title" aria-label="Documentação para desenvolvedores"><span>Documentação</span></a>
+    <a href="#library-title" aria-label="Biblioteca Figma"><span>Biblioteca Figma</span></a>
+  </nav>
   <main>
-    <section class="case-cover ds-hero" aria-labelledby="project-title">
+    <section class="case-cover ds-hero" aria-labelledby="project-title" data-motion-section="case-intro">
+      <div class="case-cover__background" data-motion="intro-background" aria-hidden="true"></div>
       <div class="container case-cover__layout">
         <div class="case-cover__intro">
-          <h1 id="project-title" class="case-title case-title--hero"><span>DESIGN<br>SYSTEM</span></h1>
+          <h1 id="project-title" class="case-title case-title--hero" data-motion="intro-title"><span>DESIGN<br>SYSTEM</span></h1>
           <div class="case-cover__context">
-            <p class="eyebrow">CONTEXTO</p>
-            <div class="case-cover__copy">
+            <p class="eyebrow" data-motion="intro-eyebrow">CONTEXTO</p>
+            <div class="case-cover__copy" data-motion="intro-copy">
               <p>Atuação na evolução, implementação e documentação de um Design System em Angular para um órgão federal
                 de segurança e inteligência.</p>
               <p>O trabalho teve como objetivo consolidar regras, padrões e práticas de uso em uma documentação atualizada
@@ -50,26 +60,26 @@
             </div>
           </div>
         </div>
-        <dl class="case-cover__meta" aria-label="Informações do projeto">
-          <div>
+        <dl class="case-cover__meta" aria-label="Informações do projeto" data-motion-group="intro-meta">
+          <div data-motion-item>
             <dt>CLIENTE</dt>
             <dd>Órgão Federal de Segurança e Inteligência</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>DURAÇÃO</dt>
             <dd>8 meses</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATUAÇÃO</dt>
             <dd>Product Owner e UX/UI Designer</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATIVIDADES</dt>
             <dd>Prototipação, Pesquisas e Documentação</dd>
           </div>
         </dl>
       </div>
-      <aside class="notice notice--nda" aria-label="Aviso de confidencialidade">
+      <aside class="notice notice--nda" aria-label="Aviso de confidencialidade" data-motion="intro-notice">
         <div class="notice__header"><img class="notice__icon" src="../assets/icons/confidentiality.svg" width="24"
             height="24" alt="">
           <p class="notice__title">Projeto sob contrato de confidencialidade</p>
@@ -78,48 +88,48 @@
           respeito ao acordo de confidencialidade.</p>
       </aside>
     </section>
-    <section class="ds-example-section" aria-label="Exemplo de componentes do Design System">
+    <section class="ds-example-section" aria-label="Exemplo de componentes do Design System" data-motion="media">
       <img src="../assets/images/design-system/example-image.png" width="835" height="573"
         alt="Exemplos de componentes e padrões da biblioteca do Design System" loading="lazy">
     </section>
 
     <section class="ds-section ds-acting" aria-labelledby="acting-title">
       <div class="container">
-        <h2 id="acting-title" class="case-title case-title--section">MINHA ATUAÇÃO</h2>
+        <h2 id="acting-title" class="case-title case-title--section" data-motion="section-title">MINHA ATUAÇÃO</h2>
         <div class="ds-acting-layout">
-          <div class="ds-card-grid">
-            <article class="ds-card surface-card"><span class="icon-badge icon-badge--sm"><img
+          <div class="ds-card-grid" data-motion-group="cards">
+            <article class="ds-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                   src="../assets/icons/design-system-task-1.svg" width="16" height="16" alt=""></span>
               <p>Atuei como Product Owner e UX/UI Designer em frentes estratégicas e operacionais.</p>
             </article>
-            <article class="ds-card surface-card"><span class="icon-badge icon-badge--sm"><img
+            <article class="ds-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                   src="../assets/icons/design-system-task-2.svg" width="16" height="16" alt=""></span>
               <p>Conduzi cerimônias ágeis, defini histórias de usuário, acompanhei entregas e participei de validações e ajustes.</p>
             </article>
-            <article class="ds-card surface-card"><span class="icon-badge icon-badge--sm"><img
+            <article class="ds-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                   src="../assets/icons/design-system-task-3.svg" width="16" height="16" alt=""></span>
               <p>Projetei componentes personalizados, padronizei subsistemas e produzi documentação.</p>
             </article>
-            <article class="ds-card surface-card"><span class="icon-badge icon-badge--sm"><img
+            <article class="ds-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                   src="../assets/icons/design-system-task-4.svg" width="16" height="16" alt=""></span>
               <p>Conduzi testes, entrevistas e pesquisas, sintetizando feedbacks em propostas de melhoria.</p>
             </article>
           </div>
-          <figure class="ds-visual ds-acting-visual"><img src="../assets/images/design-system/main-image.png"
-              width="2735" height="2432" alt="Composição visual das atividades realizadas no Design System"
+          <figure class="ds-visual ds-acting-visual" data-motion="media"><img src="../assets/images/design-system/main-image.png"
+              width="2735" height="2432" alt="Fluxo do Design System com atuação em Product Owner, Scrum Master e UX/UI Designer"
               loading="lazy"></figure>
         </div>
       </div>
     </section>
 
-    <section class="ds-section ds-challenges" aria-labelledby="challenges-title">
+    <section class="ds-section ds-challenges" aria-labelledby="challenges-title" data-motion-section="ds-challenges-solutions">
       <div class="container ds-two-columns">
         <div class="ds-challenge-column">
           <img class="ds-challenge-illustration ds-challenge-illustration-question"
             src="../assets/images/design-system/challenges-question.png" width="101" height="154" alt=""
-            aria-hidden="true" loading="lazy">
-          <h2 id="challenges-title" class="case-title case-title--subsection">DESAFIOS ENCONTRADOS</h2>
-          <div class="ds-list">
+            aria-hidden="true" loading="lazy" data-motion="ds-challenge-illustration">
+          <h2 id="challenges-title" class="case-title case-title--subsection" data-motion="ds-challenge-title">DESAFIOS ENCONTRADOS</h2>
+          <div class="ds-list" data-motion="ds-challenge-cards" data-motion-group="ds-challenge-cards">
             <p>Ausência de padronização entre subsistemas devido ao volume e à descentralização das informações.</p>
             <p>Alguns componentes não atendiam às necessidades específicas nem à complexidade dos sistemas.</p>
             <p>Lentidão em páginas e formulários devido ao alto volume de dados.</p>
@@ -128,9 +138,9 @@
         <div class="ds-challenge-column">
           <img class="ds-challenge-illustration ds-challenge-illustration-exclamation"
             src="../assets/images/design-system/challenges-exclamation.png" width="52" height="152" alt=""
-            aria-hidden="true" loading="lazy">
-          <h2 class="case-title case-title--subsection">SOLUÇÕES PROPOSTAS</h2>
-          <div class="ds-list">
+            aria-hidden="true" loading="lazy" data-motion="ds-solution-illustration">
+          <h2 id="solutions-title" class="case-title case-title--subsection" data-motion="ds-solution-title">SOLUÇÕES PROPOSTAS</h2>
+          <div class="ds-list" data-motion="ds-solution-cards" data-motion-group="ds-solution-cards">
             <p>Formalização dos padrões por meio da documentação do Design System.</p>
             <p>Criação de componentes validados com stakeholders quanto à aderência e com desenvolvedores quanto à
               viabilidade técnica.</p>
@@ -142,12 +152,12 @@
 
     <section class="ds-section ds-fundamentals" aria-labelledby="fundamentals-title">
       <div class="container">
-        <h2 id="fundamentals-title" class="case-title case-title--section">FUNDAMENTOS VISUAIS</h2>
-        <p class="ds-lead">A evolução do Design System partiu de fundamentos visuais definidos anteriormente.</p>
+        <h2 id="fundamentals-title" class="case-title case-title--section" data-motion="section-title">FUNDAMENTOS VISUAIS</h2>
+        <p class="ds-lead" data-motion="section-copy">A evolução do Design System partiu de fundamentos visuais definidos anteriormente.</p>
         <div class="ds-palette-stack">
           <div class="ds-palette-group">
-            <h3>PRIMÁRIA</h3>
-            <div class="ds-palette">
+            <h3 data-motion="section-title">PRIMÁRIA</h3>
+            <div class="ds-palette" data-motion="ds-palette" data-motion-group="ds-palette">
               <div class="ds-swatch"><span>100</span><strong>#FFEEC8</strong><i style="background:#FFEEC8"><img
                     src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
               <div class="ds-swatch"><span>200</span><strong>#FEDF96</strong><i style="background:#FEDF96"><img
@@ -167,8 +177,8 @@
             </div>
           </div>
           <div class="ds-palette-group">
-            <h3>SECUNDÁRIA</h3>
-            <div class="ds-palette">
+            <h3 data-motion="ds-secondary-title">SECUNDÁRIA</h3>
+            <div class="ds-palette" data-motion="ds-palette" data-motion-group="ds-palette">
               <div class="ds-swatch"><span>100</span><strong>#E3F1FD</strong><i style="background:#E3F1FD"><img
                     src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
               <div class="ds-swatch"><span>200</span><strong>#C7E4FB</strong><i style="background:#C7E4FB"><img
@@ -188,7 +198,7 @@
             </div>
           </div>
         </div>
-        <div class="ds-type-grid">
+        <div class="ds-type-grid" data-motion="ds-type-samples" data-motion-group="ds-type-samples">
           <div class="ds-type-sample ds-heading-styles">
             <h3>Heading styles</h3><span class="ds-type-divider"></span>
             <p class="ds-type-h1"><b>H1</b><span>Roboto 36px (2.25em)</span></p>
@@ -215,33 +225,35 @@
       </div>
     </section>
 
-    <section class="ds-section ds-documentation" aria-labelledby="documentation-title">
+    <section class="ds-section ds-documentation" aria-labelledby="documentation-title" data-motion-section="ds-documentation-parallax">
       <div class="container ds-documentation-content">
         <div class="ds-documentation-heading">
-          <h2 id="documentation-title" class="case-title case-title--section">DOCUMENTAÇÃO PARA DESENVOLVEDORES</h2>
-          <p>Documentação elaborada em conjunto com desenvolvedores, reunindo orientações, versões, dependências,
+          <h2 id="documentation-title" class="case-title case-title--section" data-motion="section-title">DOCUMENTAÇÃO PARA DESENVOLVEDORES</h2>
+          <p data-motion="section-copy">Documentação elaborada em conjunto com desenvolvedores, reunindo orientações, versões, dependências,
             bibliotecas e regras de uso.</p>
         </div>
-        <div class="ds-documentation-visual">
-          <figure class="ds-documentation-annotated"><img
-              src="../assets/images/design-system/documentation-annotated-image.png" width="551" height="512" alt=""
-              loading="lazy"></figure>
-          <figure class="ds-documentation-full"><img
+        <div class="ds-documentation-visual" data-motion="ds-documentation-visual">
+          <div class="ds-documentation-sticky">
+            <figure class="ds-documentation-annotated"><img
+                src="../assets/images/design-system/documentation-annotated-image.png" width="551" height="512" alt=""
+                loading="lazy"></figure>
+            <img class="ds-documentation-arrow" src="../assets/images/design-system/documentation-arrow.png" width="199"
+              height="42" alt="" loading="lazy">
+          </div>
+          <figure class="ds-documentation-full" data-motion="ds-documentation-fast"><img
               src="../assets/images/design-system/documentation-full-image.png" width="553" height="1302" alt=""
               loading="lazy"></figure>
-          <img class="ds-documentation-arrow" src="../assets/images/design-system/documentation-arrow.png" width="199"
-            height="42" alt="" loading="lazy">
         </div>
-        <div class="ds-documentation-results">
-          <article class="ds-documentation-result surface-card"><span class="icon-badge icon-badge--md"><img
+        <div class="ds-documentation-results" data-motion-group="metrics">
+          <article class="ds-documentation-result surface-card" data-motion-item><span class="icon-badge icon-badge--md"><img
                 src="../assets/icons/design-system-development.svg" width="40" height="40" alt=""></span>
             <p>PADRONIZAÇÃO NO PROCESSO DE DESENVOLVIMENTO</p>
           </article>
-          <article class="ds-documentation-result surface-card"><span class="icon-badge icon-badge--md"><img
+          <article class="ds-documentation-result surface-card" data-motion-item><span class="icon-badge icon-badge--md"><img
                 src="../assets/icons/design-system-documentation-result.svg" width="40" height="40" alt=""></span>
             <p>ATUALIZAÇÃO E MANUTENÇÃO DE DOCUMENTAÇÃO</p>
           </article>
-          <article class="ds-documentation-result surface-card"><span
+          <article class="ds-documentation-result surface-card" data-motion-item><span
               class="icon-badge icon-badge--md ds-documentation-accessibility-icon"><img class="ds-documentation-accessibility-symbol"
                 src="../assets/icons/design-system-accessibility.svg" width="37" height="37" alt=""></span>
             <p>USO DE DIRETRIZES DE ACESSIBILIDADE WCAG</p>
@@ -253,11 +265,11 @@
     <section class="ds-section ds-library" aria-labelledby="library-title">
       <div class="container ds-library-content">
         <div class="ds-library-heading">
-          <h2 id="library-title" class="case-title case-title--section">BIBLIOTECA FIGMA</h2>
-          <p>Criação de uma biblioteca Figma com componentes, design tokens e tipografias para prototipação.</p>
+          <h2 id="library-title" class="case-title case-title--section" data-motion="section-title">BIBLIOTECA FIGMA</h2>
+          <p data-motion="section-copy">Criação de uma biblioteca Figma com componentes, design tokens e tipografias para prototipação.</p>
         </div>
-        <div class="ds-library-main">
-          <div class="ds-library-grid">
+        <div class="ds-library-main" data-motion-section="ds-library-stagger">
+          <div class="ds-library-grid" data-motion="ds-library-images" data-motion-group="ds-library-images">
             <div class="ds-library-grid-left">
               <figure class="ds-library-top-left media-frame"><img
                   src="../assets/images/design-system/library-top-left.png" width="743" height="249" alt=""
@@ -291,16 +303,16 @@
             src="../assets/images/design-system/library-tape-right.png" width="85" height="56" alt="" aria-hidden="true"
             loading="lazy">
         </div>
-        <div class="ds-library-results">
-          <article class="surface-card"><span class="icon-badge icon-badge--md"><img src="../assets/icons/design-system-library-components.svg" width="40"
+        <div class="ds-library-results" data-motion-group="metrics">
+          <article class="surface-card" data-motion-item><span class="icon-badge icon-badge--md"><img src="../assets/icons/design-system-library-components.svg" width="40"
               height="40" alt=""></span>
             <p>50+ COMPONENTES CRIADOS E DOCUMENTADOS</p>
           </article>
-          <article class="surface-card"><span class="icon-badge icon-badge--md"><img
+          <article class="surface-card" data-motion-item><span class="icon-badge icon-badge--md"><img
                 src="../assets/icons/design-system-library-palette.svg" width="40" height="40" alt=""></span>
             <p>DEFINIÇÃO E ATUALIZAÇÃO DE VARIÁVEIS E DESIGN TOKENS</p>
           </article>
-          <article class="surface-card"><span class="icon-badge icon-badge--md"><img
+          <article class="surface-card" data-motion-item><span class="icon-badge icon-badge--md"><img
                 src="../assets/icons/design-system-library-angular.svg" width="40" height="40" alt=""></span>
             <p>COMPONENTES DECLARADOS EM MODELO ANGULAR</p>
           </article>
@@ -310,7 +322,7 @@
 
 
     <a class="back-link" href="../index.html#projetos" aria-label="Voltar para projetos"><img
-        src="../assets/icons/chevron-left.svg" width="24" height="24" alt=""></a>
+        src="../assets/icons/chevron-left.svg" width="24" height="24" alt=""><span class="back-link__label" aria-hidden="true">RETORNAR</span></a>
   </main>
 
   <footer class="contact">
@@ -331,7 +343,20 @@
       </div>
     </div>
   </footer>
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script src="../js/motion/motion-core.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/smooth-scroll.js"></script>
+  <script src="../js/case-pin-indicator.js"></script>
+  <script src="../vendor/rougher-stuff/rough-notation.js"></script>
+  <script src="../js/design-system-acting-circles.js"></script>
+  <script src="../js/motion/motion-design-system.js"></script>
+  <script src="../js/motion/motion-intros.js"></script>
+  <script src="../js/motion/motion-reveals.js"></script>
+  <script src="../js/motion/motion-case-text.js"></script>
+  <script src="../js/motion/motion-ready.js"></script>
 </body>
 
 </html>

@@ -23,6 +23,7 @@
   <link rel="icon" href="../assets/icons/logo_white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <script src="../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
   <link rel="stylesheet" href="../css/layout.css">
@@ -35,14 +36,24 @@
 </head>
 
 <body class="case-study">
+  <nav class="case-pin-indicator" aria-label="Navegação pelas seções do projeto">
+    <a href="#project-title" aria-label="Introdução" aria-current="location"><span>Introdução</span></a>
+    <a href="#challenge-title" aria-label="O desafio"><span>O desafio</span></a>
+    <a href="#acting-title" aria-label="Minha atuação"><span>Minha atuação</span></a>
+    <a href="#discovery-title" aria-label="Processo de descoberta"><span>Descoberta</span></a>
+    <a href="#solutions-title" aria-label="Soluções propostas"><span>Soluções</span></a>
+    <a href="#prototyping-title" aria-label="Prototipação e testes"><span>Prototipação</span></a>
+    <a href="#results-title" aria-label="Resultados obtidos"><span>Resultados</span></a>
+  </nav>
   <main>
-    <section class="case-cover project-hero" aria-labelledby="project-title">
+    <section class="case-cover project-hero" aria-labelledby="project-title" data-motion-section="case-intro">
+      <div class="case-cover__background" data-motion="intro-background" aria-hidden="true"></div>
       <div class="container case-cover__layout">
         <div class="case-cover__intro">
-          <h1 id="project-title" class="case-title case-title--hero">JORNADAS GUIADAS</h1>
+          <h1 id="project-title" class="case-title case-title--hero" data-motion="intro-title">JORNADAS GUIADAS</h1>
           <div class="case-cover__context">
-            <p class="eyebrow">CONTEXTO</p>
-            <div class="case-cover__copy">
+            <p class="eyebrow" data-motion="intro-eyebrow">CONTEXTO</p>
+            <div class="case-cover__copy" data-motion="intro-copy">
               <p>Este projeto de UX teve como objetivo aprimorar e simplificar o processo de criação de projetos
                 analíticos e inteligência artificial em uma plataforma interna.</p>
               <p>A plataforma em questão é um ambiente integrado de desenvolvimento usado por equipes de dados,
@@ -50,26 +61,26 @@
             </div>
           </div>
         </div>
-        <dl class="case-cover__meta" aria-label="Informações do projeto">
-          <div>
+        <dl class="case-cover__meta" aria-label="Informações do projeto" data-motion-group="intro-meta">
+          <div data-motion-item>
             <dt>CLIENTE</dt>
             <dd>Banco Brasileiro</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>DURAÇÃO</dt>
             <dd>12 meses</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATUAÇÃO</dt>
             <dd>Product Designer Sênior</dd>
           </div>
-          <div>
+          <div data-motion-item>
             <dt>ATIVIDADES</dt>
             <dd>Prototipação, Pesquisa e Testes</dd>
           </div>
         </dl>
       </div>
-      <aside class="notice notice--nda" aria-label="Aviso de confidencialidade">
+      <aside class="notice notice--nda" aria-label="Aviso de confidencialidade" data-motion="intro-notice">
         <div class="notice__header"><img class="notice__icon" src="../assets/icons/confidentiality.svg" width="24"
             height="24" alt="">
           <p class="notice__title">Projeto sob contrato de confidencialidade</p>
@@ -81,13 +92,13 @@
     <section class="challenge-section section" aria-labelledby="challenge-title">
       <div class="container challenge-container">
         <div class="challenge-details">
-          <h2 id="challenge-title" class="case-title case-title--section">O DESAFIO</h2>
-          <p>A Plataforma Analítica e IA reunia ferramentas, APIs, operações e acessos para criação de modelos analíticos,
+          <h2 id="challenge-title" class="case-title case-title--section" data-motion="section-title">O DESAFIO</h2>
+          <p data-motion="section-copy">A Plataforma Analítica e IA reunia ferramentas, APIs, operações e acessos para criação de modelos analíticos,
             ETLs, agentes e visualizações de dados. Apesar de sustentar experimentação e implantação em produção com
             segurança e governança, a quantidade de recursos e a fragmentação dos processos tornavam a experiência complexa.</p>
         </div>
-        <div class="challenge-grid">
-          <article class="challenge-card surface-card surface-card--lg">
+        <div class="challenge-grid" data-motion-group="cards">
+          <article class="challenge-card surface-card surface-card--lg" data-motion-item>
             <img class="challenge-illustration challenge-illustration-tools"
               src="../assets/images/jornadas-guiadas/challenge-tools.png" width="105" height="44" alt=""
               aria-hidden="true">
@@ -96,7 +107,7 @@
             <p>A plataforma apresentava alta complexidade de uso, com processos fragmentados e documentação
               desatualizada.</p>
           </article>
-          <article class="challenge-card surface-card surface-card--lg">
+          <article class="challenge-card surface-card surface-card--lg" data-motion-item>
             <img class="challenge-illustration challenge-illustration-deployment"
               src="../assets/images/jornadas-guiadas/challenge-deployment.png" width="83" height="35" alt=""
               aria-hidden="true">
@@ -104,7 +115,7 @@
             <h3>Tempo médio de implantação de 3 meses</h3>
             <p>O número de etapas e a falta de clareza sobre a publicação em produção aumentavam o tempo de implantação.</p>
           </article>
-          <article class="challenge-card surface-card surface-card--lg">
+          <article class="challenge-card surface-card surface-card--lg" data-motion-item>
             <img class="challenge-illustration challenge-illustration-retention"
               src="../assets/images/jornadas-guiadas/challenge-retention.png" width="68" height="35" alt=""
               aria-hidden="true">
@@ -117,40 +128,40 @@
     </section>
     <section class="acting-section section" aria-labelledby="acting-title">
       <div class="container acting-container">
-        <h2 id="acting-title" class="case-title case-title--section">MINHA ATUAÇÃO</h2>
-        <div class="acting-grid">
-          <article class="acting-card surface-card">
+        <h2 id="acting-title" class="case-title case-title--section" data-motion="section-title">MINHA ATUAÇÃO</h2>
+        <div class="acting-grid" data-motion-group="cards">
+          <article class="acting-card surface-card" data-motion-item>
             <span class="icon-badge icon-badge--sm"><img src="../assets/icons/jornadas-task-discovery.svg" width="16"
                 height="16" alt=""></span>
             <p>Conduzi a etapa de descoberta, com pesquisas e entrevistas para compreender as necessidades dos usuários.</p>
           </article>
-          <article class="acting-card surface-card">
+          <article class="acting-card surface-card" data-motion-item>
             <span class="icon-badge icon-badge--sm"><img src="../assets/icons/jornadas-task-data.svg" width="16"
                 height="16" alt=""></span>
             <p>Utilizei dados das bases disponíveis para embasar propostas e avaliar soluções por meio de métricas.</p>
           </article>
-          <article class="acting-card surface-card">
+          <article class="acting-card surface-card" data-motion-item>
             <span class="icon-badge icon-badge--sm"><img src="../assets/icons/jornadas-task-prototype.svg" width="16"
                 height="16" alt=""></span>
             <p>Criei e testei protótipos para coletar feedback dos usuários e avaliar a viabilidade técnica.</p>
           </article>
-          <article class="acting-card surface-card">
+          <article class="acting-card surface-card" data-motion-item>
             <span class="icon-badge icon-badge--sm"><img src="../assets/icons/jornadas-task-results.svg" width="16"
                 height="16" alt=""></span>
             <p>Acompanhei o projeto após a entrega para avaliar os resultados das soluções implementadas.</p>
           </article>
         </div>
       </div>
-      <div class="acting-arrow" aria-hidden="true"><img src="../assets/images/jornadas-guiadas/transition-arrow.png"
+      <div class="acting-arrow" aria-hidden="true" data-motion="mask-reveal" data-motion-direction="top-to-bottom"><img src="../assets/images/jornadas-guiadas/transition-arrow.png"
           width="143" height="72" alt=""></div>
     </section>
     <section class="discovery-section section" aria-labelledby="discovery-title">
       <div class="container discovery-container">
-        <h2 id="discovery-title" class="case-title case-title--section">PROCESSO DE DESCOBERTA</h2>
+        <h2 id="discovery-title" class="case-title case-title--section" data-motion="section-title">PROCESSO DE DESCOBERTA</h2>
         <article class="discovery-group">
           <div class="discovery-copy">
-            <h3>COLETA DE FEEDBACKS</h3>
-            <ul>
+            <h3 data-motion="section-title">COLETA DE FEEDBACKS</h3>
+            <ul data-motion-group="list">
               <li>Foram analisados mais de 300 feedbacks qualitativos obtidos em pesquisas e acompanhamentos anteriores.</li>
               <li>Os dados vieram de pesquisas anteriores, sistemas integrados de avaliação, monitoramento de satisfação,
                 formulários online e conversas com o agente de IA da plataforma.</li>
@@ -158,7 +169,7 @@
                 ferramentas e funcionalidades específicas.</li>
             </ul>
           </div>
-          <div class="discovery-visual discovery-visual-feedback" role="img"
+          <div class="discovery-visual discovery-visual-feedback" role="img" data-motion="media"
             aria-label="Composição visual de feedbacks e plataforma">
             <img class="visual-feedback-chart"
               src="../assets/images/jornadas-guiadas/descoberta/Projetos/Feedback%20Chart%20Image.png" width="1218"
@@ -171,8 +182,8 @@
               alt="">
           </div>
           <div class="discovery-insights">
-            <h4>INSIGHTS-CHAVE</h4>
-            <ol>
+            <h4 data-motion="section-title">INSIGHTS-CHAVE</h4>
+            <ol data-motion-group="line-reveal" data-motion-line-stagger="0.14">
               <li><span>01</span>
                 <p>A crítica mais recorrente estava relacionada à instabilidade de algumas ferramentas. O principal elogio
                   destacava a capacidade técnica da plataforma para diferentes tipos de projeto.</p>
@@ -190,8 +201,8 @@
         </article>
         <article class="discovery-group">
           <div class="discovery-copy">
-            <h3>MAPEAMENTO DE PERFIS</h3>
-            <ul>
+            <h3 data-motion="section-title">MAPEAMENTO DE PERFIS</h3>
+            <ul data-motion-group="list">
               <li>Foi realizado um estudo para classificar os diferentes perfis da plataforma de acordo com suas
                 necessidades, jornadas e limitações.</li>
               <li>Foram identificados mais de 25 perfis, diferenciados por área de atuação (cientistas, engenheiros e
@@ -201,7 +212,7 @@
                 soluções utilizadas.</li>
             </ul>
           </div>
-          <div class="discovery-visual discovery-visual-session" role="img"
+          <div class="discovery-visual discovery-visual-session" role="img" data-motion="media"
             aria-label="Composição visual de sessão e depoimentos">
             <img class="visual-session-screen"
               src="../assets/images/jornadas-guiadas/descoberta/Projetos/Session%20Screenshot%20Image.png" width="1818"
@@ -217,15 +228,15 @@
               height="270" alt="">
           </div>
           <div class="discovery-insights">
-            <h4>INSIGHTS-CHAVE</h4>
-            <ol>
+            <h4 data-motion="section-title">INSIGHTS-CHAVE</h4>
+            <ol data-motion-group="line-reveal" data-motion-line-stagger="0.14">
               <li><span>01</span>
-                <p>As principais personas se diferenciavam mais pela solução necessária do que pela atividade desempenhada
+                <p>As principais personas se diferenciavam mais pela necessidade da solução do que o tipo de atividade desempenhada
                   pelos usuários.</p>
               </li>
               <li><span>02</span>
                 <p>Foi importante segmentar os usuários por nível de conhecimento, pois análises mais profundas mostraram
-                  que esse fator influenciava diretamente seu comportamento na plataforma.</p>
+                  que esse fator influenciava diretamente seus comportamentos na plataforma.</p>
               </li>
               <li><span>03</span>
                 <p>Cada persona apresentava necessidades específicas para executar suas atividades, condicionadas pelas
@@ -236,8 +247,8 @@
         </article>
         <article class="discovery-group">
           <div class="discovery-copy">
-            <h3>JORNADAS DE USUÁRIO</h3>
-            <ul>
+            <h3 data-motion="section-title">JORNADAS DE USUÁRIO</h3>
+            <ul data-motion-group="list">
               <li>Após a definição dos perfis e personas, foram mapeados os fluxos realizados pelos usuários na plataforma.</li>
               <li>Mais de 20 fluxos foram mapeados, destacando pontos de dor, etapas com maior evasão e tarefas com maior
                 tempo de conclusão.</li>
@@ -247,7 +258,7 @@
                 arquitetura do sistema e apoiar os desenvolvedores back-end.</li>
             </ul>
           </div>
-          <div class="discovery-visual discovery-visual-gallery-one" role="img"
+          <div class="discovery-visual discovery-visual-gallery-one" role="img" data-motion="media"
             aria-label="Galeria visual de jornadas de usuário">
             <img class="visual-gallery-one-1"
               src="../assets/images/jornadas-guiadas/descoberta/Projetos/Descoberta%20Captura%20Panoramica%201.png"
@@ -264,8 +275,8 @@
               width="1112" height="584" alt="">
           </div>
           <div class="discovery-insights">
-            <h4>INSIGHTS-CHAVE</h4>
-            <ol>
+            <h4 data-motion="section-title">INSIGHTS-CHAVE</h4>
+            <ol data-motion-group="line-reveal" data-motion-line-stagger="0.14">
               <li><span>01</span>
                 <p>A falta de padronização visual aumentava a carga cognitiva, pois cada ferramenta apresentava padrões de
                   interação diferentes e exigia um novo aprendizado.</p>
@@ -280,18 +291,35 @@
               </li>
             </ol>
           </div>
+          <div class="designology-notes" aria-label="Leituras designológicas das jornadas">
+            <aside class="designology-note">
+              <p class="eyebrow">LEITURA DESIGNOLÓGICA · HEURÍSTICAS DE NIELSEN</p>
+              <h4>Menos reaprendizagem</h4>
+              <p>Quando ferramentas semelhantes exigem interações diferentes, cada novo fluxo pede ao usuário que aprenda
+                novamente como avançar. Padronizar a linguagem e tornar as opções visíveis pode reduzir esse esforço.</p>
+              <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Consistência e padrões; reconhecimento em vez de memorização</a>
+            </aside>
+            <aside class="designology-note">
+              <p class="eyebrow">LEITURA DESIGNOLÓGICA · COMPORTAMENTO</p>
+              <h4>Ação e resposta</h4>
+              <p>Sem uma resposta visível após cada etapa, o usuário não sabia se havia avançado ou preservado seu trabalho.
+                Tornar o resultado da ação perceptível pode apoiar a continuidade da tarefa; sua influência sobre o
+                comportamento precisa ser observada em testes.</p>
+              <p class="designology-note__reference">A visibilidade do estado é uma <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">heurística de Nielsen</a>. A relação entre ação e consequência é uma hipótese de leitura comportamental, não evidência de <a href="https://dictionary.apa.org/operant-conditioning">condicionamento operante</a>.</p>
+            </aside>
+          </div>
         </article>
         <article class="discovery-group">
           <div class="discovery-copy">
-            <h3>ENTREVISTAS COM USUÁRIOS</h3>
-            <ul>
+            <h3 data-motion="section-title">ENTREVISTAS COM USUÁRIOS</h3>
+            <ul data-motion-group="list">
               <li>Mais de 20 entrevistas estruturadas e semiestruturadas foram realizadas para compreender percepções,
                 sugestões e críticas dos usuários com base nos feedbacks coletados.</li>
               <li>Foram realizados cinco grupos focais, com média de seis participantes por grupo, para avaliar hipóteses
                 formuladas a partir da convergência dos relatos obtidos nas entrevistas.</li>
             </ul>
           </div>
-          <div class="discovery-visual discovery-visual-gallery-two" role="img"
+          <div class="discovery-visual discovery-visual-gallery-two" role="img" data-motion="media"
             aria-label="Galeria visual de entrevistas com usuários">
             <img class="visual-gallery-two-main"
               src="../assets/images/jornadas-guiadas/descoberta/Projetos/Descoberta%20Captura%20Galeria.png" width="793"
@@ -304,8 +332,8 @@
               width="1026" height="678" alt="">
           </div>
           <div class="discovery-insights">
-            <h4>INSIGHTS-CHAVE</h4>
-            <ol>
+            <h4 data-motion="section-title">INSIGHTS-CHAVE</h4>
+            <ol data-motion-group="line-reveal" data-motion-line-stagger="0.14">
               <li><span>01</span>
                 <p>Nas entrevistas, ficou clara a necessidade de padronizar e simplificar menus, conceitos e descrições,
                   permitindo escolhas mais seguras e com menos dúvidas.</p>
@@ -320,38 +348,52 @@
               </li>
             </ol>
           </div>
+          <aside class="designology-note" aria-label="Leitura designológica das entrevistas">
+            <p class="eyebrow">LEITURA DESIGNOLÓGICA · HEURÍSTICA DE NIELSEN</p>
+            <h4>Partir do objetivo</h4>
+            <p>As entrevistas indicaram que os usuários começavam pelo que precisavam criar, e não pela ferramenta a abrir.
+              Organizar a jornada pelo tipo de solução aproxima a interface da forma como essas pessoas descrevem sua tarefa.</p>
+            <a href="https://www.nngroup.com/articles/ten-usability-heuristics/">Correspondência entre o sistema e o mundo real</a>
+          </aside>
         </article>
       </div>
     </section>
     <section class="solutions-section section" aria-labelledby="solutions-title">
       <div class="container solutions-container">
-        <h2 id="solutions-title" class="case-title case-title--section">SOLUÇÕES PROPOSTAS</h2>
-        <div class="solutions-grid">
-          <article class="solutions-card surface-card"><span class="icon-badge icon-badge--sm"><img
+        <h2 id="solutions-title" class="case-title case-title--section" data-motion="section-title">SOLUÇÕES PROPOSTAS</h2>
+        <div class="solutions-grid" data-motion-group="cards">
+          <article class="solutions-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                 src="../assets/icons/compass.svg" width="16" height="16" alt=""></span>
             <p>Jornadas guiadas organizadas por tipo de solução, seguidas pela escolha da ferramenta</p>
           </article>
-          <article class="solutions-card surface-card"><span class="icon-badge icon-badge--sm"><img
+          <article class="solutions-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                 src="../assets/icons/concepts.svg" width="16" height="16" alt=""></span>
             <p>Descrições e conceitos claros para orientar as escolhas dos usuários</p>
           </article>
-          <article class="solutions-card surface-card"><span class="icon-badge icon-badge--sm"><img
+          <article class="solutions-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                 src="../assets/icons/documentation.svg" width="16" height="16" alt=""></span>
             <p>Documentação atualizada e centralizada</p>
           </article>
-          <article class="solutions-card surface-card"><span class="icon-badge icon-badge--sm"><img
+          <article class="solutions-card surface-card" data-motion-item><span class="icon-badge icon-badge--sm"><img
                 src="../assets/icons/interface.svg" width="16" height="16" alt=""></span>
             <p>Interfaces padronizadas em um ambiente unificado</p>
-            <div class="solutions-arrow" aria-hidden="true"><img
+            <div class="solutions-arrow" aria-hidden="true" data-motion="mask-reveal" data-motion-direction="top-to-bottom"><img
                 src="../assets/images/jornadas-guiadas/solutions-arrow.png" width="260" height="46" alt=""></div>
           </article>
         </div>
+        <aside class="designology-note designology-note--solutions" aria-label="Leitura designológica das soluções">
+          <p class="eyebrow">LEITURA DESIGNOLÓGICA · GESTALT</p>
+          <h3>Tornar relações visíveis</h3>
+          <p>Proximidade e região comum ajudam a apresentar opções relacionadas como um grupo; similaridade ajuda a sinalizar
+            ações equivalentes. Esses princípios oferecem uma lente para avaliar a organização visual das soluções propostas.</p>
+          <p class="designology-note__reference">Princípios de <a href="https://www.nngroup.com/articles/gestalt-proximity/">proximidade</a>, <a href="https://www.nngroup.com/articles/gestalt-similarity/">similaridade</a> e <a href="https://www.nngroup.com/articles/common-region/">região comum</a>.</p>
+        </aside>
       </div>
     </section>
     <section class="prototyping-section section" aria-labelledby="prototyping-title">
       <div class="container prototyping-container">
-        <h2 id="prototyping-title" class="case-title case-title--section">PROTOTIPAÇÃO E TESTES</h2>
-        <div class="prototyping-gallery">
+        <h2 id="prototyping-title" class="case-title case-title--section" data-motion="section-title">PROTOTIPAÇÃO E TESTES</h2>
+        <div class="prototyping-gallery" data-motion-group="image-grid">
           <div class="prototyping-gallery-column">
             <figure class="prototyping-frame prototyping-frame-content media-frame surface-card">
               <img src="../assets/images/jornadas-guiadas/prototipacao-content.png" width="948" height="646"
@@ -371,22 +413,22 @@
               loading="lazy" alt="">
           </figure>
         </div>
-        <div class="prototyping-metrics" role="group" aria-label="Métricas de prototipação e testes">
-          <article class="prototyping-metric surface-card surface-card--lg">
+        <div class="prototyping-metrics" role="group" aria-label="Métricas de prototipação e testes" data-motion-group="metrics">
+          <article class="prototyping-metric surface-card surface-card--lg" data-motion-item>
             <span class="icon-badge icon-badge--lg"><img src="../assets/icons/jornadas-metric-screens.svg" width="48"
                 height="48" loading="lazy" alt=""></span>
             <div><strong>70+</strong>
               <p>TELAS PROTOTIPADAS</p>
             </div>
           </article>
-          <article class="prototyping-metric surface-card surface-card--lg">
+          <article class="prototyping-metric surface-card surface-card--lg" data-motion-item>
             <span class="icon-badge icon-badge--lg"><img src="../assets/icons/jornadas-metric-tests.svg" width="48"
                 height="48" loading="lazy" alt=""></span>
             <div><strong>20+</strong>
               <p>TESTES REALIZADOS</p>
             </div>
           </article>
-          <article class="prototyping-metric surface-card surface-card--lg">
+          <article class="prototyping-metric surface-card surface-card--lg" data-motion-item>
             <span class="icon-badge icon-badge--lg"><img src="../assets/icons/jornadas-metric-participants.svg"
                 width="48" height="48" loading="lazy" alt=""></span>
             <div><strong>30+</strong>
@@ -398,8 +440,8 @@
     </section>
     <section class="handoff-section section" aria-labelledby="handoff-title">
       <div class="container handoff-container">
-        <h2 id="handoff-title" class="case-title case-title--subsection">HANDOFF DETALHADO E DOCUMENTADO</h2>
-        <div class="handoff-panel media-frame surface-card surface-card--lg" role="img"
+        <h2 id="handoff-title" class="case-title case-title--subsection" data-motion="section-title">HANDOFF DETALHADO E DOCUMENTADO</h2>
+        <div class="handoff-panel media-frame surface-card surface-card--lg" role="img" data-motion="media"
           aria-label="Painel visual de handoff detalhado e documentado">
           <img class="handoff-panel-image" src="../assets/images/jornadas-guiadas/handoff-panel.png" width="1126"
             height="622" loading="lazy" alt="">
@@ -410,8 +452,8 @@
     <section class="results-section section" aria-labelledby="results-title">
       <div class="container results-container">
         <div class="results-overview">
-          <h2 id="results-title" class="case-title case-title--section">RESULTADOS OBTIDOS</h2>
-          <div class="results-gallery">
+          <h2 id="results-title" class="case-title case-title--section" data-motion="section-title">RESULTADOS OBTIDOS</h2>
+          <div class="results-gallery" data-motion-group="image-grid">
             <div class="results-gallery-top">
               <figure class="results-image results-image-primary media-frame">
                 <div class="results-image__content"><img
@@ -446,26 +488,26 @@
           </div>
         </div>
         <div class="results-metrics">
-          <h2 class="case-title case-title--section">MÉTRICAS OBTIDAS</h2>
+          <h2 class="case-title case-title--section" data-motion="section-title">MÉTRICAS OBTIDAS</h2>
           <div class="results-metric-groups">
             <section class="results-metric-group" aria-labelledby="quality-title">
-              <h3 id="quality-title">MONITORAMENTO DE QUALIDADE</h3>
-              <div class="results-metric-grid">
-                <article class="results-metric surface-card surface-card--lg"><span
+              <h3 id="quality-title" data-motion="section-title">MONITORAMENTO DE QUALIDADE</h3>
+              <div class="results-metric-grid" data-motion-group="metrics">
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-nps.svg" width="64"
                       height="64" loading="lazy" alt=""></span>
                   <div><strong>+320%</strong>
                     <p>PONTOS DE NPS</p>
                   </div>
                 </article>
-                <article class="results-metric surface-card surface-card--lg"><span
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-ces.svg" width="64"
                       height="64" loading="lazy" alt=""></span>
                   <div><strong>+61%</strong>
                     <p>PONTOS DE CES</p>
                   </div>
                 </article>
-                <article class="results-metric surface-card surface-card--lg"><span
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-csat.svg" width="64"
                       height="64" loading="lazy" alt=""></span>
                   <div><strong>+25%</strong>
@@ -475,23 +517,23 @@
               </div>
             </section>
             <section class="results-metric-group" aria-labelledby="traffic-title">
-              <h3 id="traffic-title">TRÁFEGO DE USUÁRIOS</h3>
-              <div class="results-metric-grid">
-                <article class="results-metric surface-card surface-card--lg"><span
+              <h3 id="traffic-title" data-motion="section-title">TRÁFEGO DE USUÁRIOS</h3>
+              <div class="results-metric-grid" data-motion-group="metrics">
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-new-users.svg"
                       width="64" height="64" loading="lazy" alt=""></span>
                   <div><strong>+32%</strong>
                     <p>NOVOS USUÁRIOS</p>
                   </div>
                 </article>
-                <article class="results-metric surface-card surface-card--lg"><span
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-active-users.svg"
                       width="64" height="64" loading="lazy" alt=""></span>
                   <div><strong>+55%</strong>
                     <p>USUÁRIOS ATIVOS</p>
                   </div>
                 </article>
-                <article class="results-metric surface-card surface-card--lg"><span
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-churn.svg" width="64"
                       height="64" loading="lazy" alt=""></span>
                   <div><strong>-15%</strong>
@@ -501,23 +543,23 @@
               </div>
             </section>
             <section class="results-metric-group" aria-labelledby="projects-title">
-              <h3 id="projects-title">PROJETOS</h3>
-              <div class="results-metric-grid">
-                <article class="results-metric surface-card surface-card--lg"><span
+              <h3 id="projects-title" data-motion="section-title">PROJETOS</h3>
+              <div class="results-metric-grid" data-motion-group="metrics">
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-new-projects.svg"
                       width="64" height="64" loading="lazy" alt=""></span>
                   <div><strong>+310%</strong>
                     <p>NOVOS PROJETOS</p>
                   </div>
                 </article>
-                <article class="results-metric surface-card surface-card--lg"><span
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-deployed-projects.svg"
                       width="64" height="64" loading="lazy" alt=""></span>
                   <div><strong>+200%</strong>
                     <p>PROJETOS IMPLANTADOS</p>
                   </div>
                 </article>
-                <article class="results-metric surface-card surface-card--lg"><span
+                <article class="results-metric surface-card surface-card--lg" data-motion-item><span
                     class="icon-badge icon-badge--xl"><img src="../assets/icons/jornadas-results-deployment-time.svg"
                       width="64" height="64" loading="lazy" alt=""></span>
                   <div><strong>-70%</strong>
@@ -531,7 +573,7 @@
       </div>
     </section>
     <a class="back-link" href="../index.html#projetos" aria-label="Voltar para projetos"><img
-        src="../assets/icons/chevron-left.svg" width="24" height="24" alt=""></a>
+        src="../assets/icons/chevron-left.svg" width="24" height="24" alt=""><span class="back-link__label" aria-hidden="true">RETORNAR</span></a>
   </main>
   <footer class="contact">
     <div class="contact-pattern"></div>
@@ -551,7 +593,17 @@
       </div>
     </div>
   </footer>
+  <script src="../vendor/gsap/gsap.min.js"></script>
+  <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
+  <script src="../vendor/gsap/SplitText.min.js"></script>
+  <script src="../js/motion/motion-core.js"></script>
   <script src="../js/main.js"></script>
+  <script src="../js/smooth-scroll.js"></script>
+  <script src="../js/case-pin-indicator.js"></script>
+  <script src="../js/motion/motion-intros.js"></script>
+  <script src="../js/motion/motion-reveals.js"></script>
+  <script src="../js/motion/motion-case-text.js"></script>
+  <script src="../js/motion/motion-ready.js"></script>
 </body>
 
 </html>

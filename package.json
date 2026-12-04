@@ -1,0 +1,15 @@
+{
+  "private": true,
+  "scripts": {
+    "build:education-arrows": "esbuild ./js/education-arrows.js --bundle --format=iife --target=es2020 --outfile=./vendor/rougher-stuff/education-arrows.js",
+    "build:rough-notation": "esbuild ./node_modules/@rougher-stuff/rough-notation/bundled/index.mjs --bundle --format=iife --global-name=RoughNotation --target=es2020 --outfile=./vendor/rougher-stuff/rough-notation.js"
+  },
+  "dependencies": {
+    "@rougher-stuff/perfect-arrows": "0.0.1",
+    "@rougher-stuff/rough-notation": "^0.0.1",
+    "@rougher-stuff/roughjs": "^0.0.1"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

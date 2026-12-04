@@ -1,21 +1,5 @@
-.inovacoes-hero::before {
-    position: absolute;
-    z-index: -2;
-    inset: 0;
-    content: "";
-    background: url("../assets/images/inovacoes-disruptivas/hero-event-background.jpg") center / cover no-repeat;
-    border-bottom: 2px solid var(--color-text-secondary);
-}
-
-.inovacoes-hero::after {
-    position: absolute;
-    z-index: -1;
-    inset: 0;
-    content: "";
-}
-
 .inovacoes-hero {
-    border-bottom: 0;
+    --case-cover-background-image: url("../assets/images/inovacoes-disruptivas/hero-event-background.jpg");
 }
 
 .inovacoes-lab {
@@ -63,6 +47,7 @@
 }
 
 .inovacoes-lab__logos-track {
+    position: relative;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -70,6 +55,31 @@
 
 .inovacoes-lab__logos--duplicate {
     display: none;
+}
+
+.inovacoes-lab__logos-reveal {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: min(1126px, 100%);
+    height: auto;
+    aspect-ratio: 1126 / 116;
+    transform: translateX(-50%);
+}
+
+.inovacoes-lab__logos-reveal img {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: auto;
+    clip-path: var(--logo-clip);
+}
+
+@media (min-width: 56.3125rem) {
+    .inovacoes-lab__logos-track>.inovacoes-lab__logos:not(.inovacoes-lab__logos--duplicate) {
+        opacity: 0;
+    }
 }
 
 .inovacoes-events {
@@ -153,10 +163,11 @@
 }
 
 .inovacoes-events__arrow {
+    --events-arrow-enter-y: 0px;
     position: absolute;
     width: 101px;
     height: 142px;
-    transform: translateY(15%) rotate(180deg);
+    transform: translateY(calc(15% + var(--events-arrow-enter-y))) rotate(180deg);
     align-self: center;
     justify-self: center;
 }
@@ -352,8 +363,36 @@
 }
 
 .financas-acting {
+    position: relative;
     padding-block: var(--space-16);
     overflow-x: clip;
+}
+
+.financas-acting__arrows {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    pointer-events: none;
+    color: var(--color-border);
+}
+
+.financas-acting__arrows path {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+/* As setas cruzariam os cards quando imagem e carrossel passam a ficar empilhados. */
+@media (max-width: 64rem) {
+    .financas-acting__arrows {
+        display: none;
+    }
 }
 
 .financas-acting__grid {
@@ -415,6 +454,7 @@
     display: block;
     width: 100%;
     height: auto;
+    z-index: 5;
 }
 
 .financas-carousel {
@@ -466,6 +506,7 @@
 
 .financas-approved {
     padding-block: var(--space-16);
+    overflow-x: clip;
 }
 
 .financas-approved__container {
@@ -486,8 +527,8 @@
     display: flex;
     margin: 80px auto;
     position: relative;
-    width: 80%;
-    aspect-ratio: 1142 / 607;
+    width: 100%;
+    height: min(96vw, 1310px);
     justify-content: center;
     align-items: center;
 }
@@ -516,33 +557,40 @@
 }
 
 .financas-approved__sketch--left {
-    top: 37.55%;
-    left: 6.18%;
-    width: 80%;
+    top: 0;
+    left: 8%;
+    z-index: 1;
+    width: min(60vw, 820px);
     height: auto;
-    transform: rotate(-3.81deg);
+    transform: rotate(-3deg);
 }
 
 .financas-approved__sketch--right {
-    top: 25%;
-    left: 25%;
-    width: 80%;
+    top: 21.5%;
+    right: 8%;
+    left: auto;
+    z-index: 2;
+    width: min(60vw, 820px);
     height: auto;
-    transform: rotate(-4.52deg);
+    transform: rotate(3deg);
 }
 
 .financas-approved__process {
-    top: 0;
-    left: 0;
-    width: 80%;
+    top: 43%;
+    left: 14%;
+    z-index: 3;
+    width: min(60vw, 820px);
     height: auto;
-    transform: rotate(16.8deg);
+    transform: rotate(-2deg);
 }
 
 .financas-approved__cover {
-    z-index: 2;
-    width: 100%;
+    top: 64.5%;
+    left: 50%;
+    z-index: 4;
+    width: min(60vw, 820px);
     aspect-ratio: 1043 / 591;
+    translate: -50% 0;
     overflow: hidden;
     border-radius: 0;
     box-shadow: var(--shadow-floating);
@@ -600,10 +648,46 @@
     height: 364px;
 }
 
-.financas-final-product__media img {
+.financas-final-product__media video {
+    display: block;
     width: 100%;
     height: 100%;
     object-fit: cover;
+}
+
+.financas-final-product__toggle {
+    position: absolute;
+    right: var(--space-4);
+    bottom: var(--space-4);
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 1px solid var(--color-border-subtle);
+    border-radius: 9999px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
+
+.financas-final-product__icon {
+    width: 20px;
+    height: 20px;
+}
+
+.financas-final-product__icon--pause,
+.financas-final-product__toggle[data-playing="true"] .financas-final-product__icon--play {
+    display: none;
+}
+
+.financas-final-product__toggle[data-playing="true"] .financas-final-product__icon--pause {
+    display: block;
+}
+
+.financas-final-product__toggle[hidden] {
+    display: none;
 }
 
 @media (max-width: 40rem) {
@@ -980,6 +1064,7 @@
 
 .role-acting {
     padding-block-start: 120px;
+    overflow-x: clip;
 }
 
 .role-acting>.container {
@@ -1548,6 +1633,7 @@ img.role-acting__icon {
 
     .financas-final-product__viewport {
         height: auto;
+        overflow-x: clip;
     }
 
     .financas-final-product__track {
@@ -1634,7 +1720,7 @@ img.role-acting__icon {
         grid-column: 1 / -1;
         z-index: 2;
         justify-self: center;
-        transform: rotate(180deg);
+        transform: translateY(var(--events-arrow-enter-y)) rotate(180deg);
     }
 
     .inovacoes-lab__logos-carousel {
@@ -1648,6 +1734,10 @@ img.role-acting__icon {
         width: max-content;
         animation: inovacoes-lab-logos-scroll 36s linear infinite;
         will-change: transform;
+    }
+
+    .inovacoes-lab__logos-reveal {
+        display: none;
     }
 
     .inovacoes-lab__logos {
@@ -1968,6 +2058,7 @@ img.role-acting__icon {
 
 .dungeons-feedback {
     padding-block: 80px;
+    overflow-x: clip;
 }
 
 .dungeons-feedback>.container>h3 {
@@ -2104,9 +2195,7 @@ img.role-acting__icon {
 }
 
 .dungeons-results__metrics .dungeons-results__icon {
-    --icon-badge-size: 112px;
-    --icon-badge-content-size: 64px;
-    flex: 0 0 var(--icon-badge-size);
+    margin: 0;
 }
 
 /* Node 3572:2237 — dois agrupamentos verticais de feedback. */
@@ -2220,4 +2309,86 @@ img.role-acting__icon {
         grid-column: 1;
         grid-row: 8;
     }
+}
+
+/* Resultados de Dungeons & Data seguem a composição das métricas de prototipação. */
+.dungeons-results__metrics {
+    gap: 16px;
+}
+
+.dungeons-results__metrics > div {
+    width: 31%;
+    max-width: none;
+    min-width: 0;
+    min-height: 360px;
+    display: flex;
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-content: normal;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 32px;
+    background: var(--color-surface);
+    text-align: center;
+}
+
+.dungeons-results__metrics dt {
+    flex: 0 0 auto;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.dungeons-results__metrics dd {
+    line-height: 1.35;
+    text-align: center;
+}
+
+.dungeons-results__metrics .dungeons-results__icon {
+    margin: 0;
+}
+
+@media (max-width: 56.25rem) {
+    .dungeons-results__metrics > div {
+        min-height: 300px;
+    }
+}
+
+@media (max-width: 40rem) {
+    .dungeons-results__metrics > div {
+        flex: 0 0 100%;
+        width: 100%;
+        min-height: 280px;
+        padding: 32px;
+    }
+
+    .dungeons-results__metrics dt {
+        font-size: 3.5rem;
+        line-height: 1.2;
+    }
+}
+
+/* Os relatos das entrevistas compartilham a composição dos cards de atuação. */
+.dungeons-feedback__summary {
+    min-width: 0;
+    min-height: 145px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: flex-start;
+    gap: var(--space-2);
+    padding: var(--space-6);
+    overflow: hidden;
+    color: var(--color-text);
+    font: var(--weight-regular) 1.25rem / 1.45 var(--font-body);
+}
+
+.dungeons-feedback__summary::before {
+    display: none;
+}
+
+.dungeons-feedback__summary > .icon-badge {
+    --icon-badge-size: var(--space-8);
+    --icon-badge-content-size: var(--space-4);
+    margin: 0;
 }
