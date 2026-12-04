@@ -93,6 +93,8 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
     }
 
     let cleanupIntro = () => {};
+    let arrowPlayed = false;
+    let releaseDesignologist = () => {};
     const textSplits = [];
     // Intervalo entre tags do mesmo grupo; a primeira entra sem atraso adicional.
     const tagOpacityStagger = 0.09;
@@ -124,13 +126,37 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       textSplits.push(split);
       return () => tween?.play();
     };
+
+    // A seta entra após o começo da rolagem, antes da sequência de Designólogo.
+    if (window.scrollY > 64 || window.location.hash) {
+      arrowPlayed = true;
+      gsap.set(arrow, { clearProps: "clipPath" });
+    } else {
+      gsap.set(arrow, { clipPath: "inset(0% 0% 0% 100%)" });
+      const arrowTimeline = gsap.timeline({
+        paused: true,
+        onComplete() {
+          arrowPlayed = true;
+          gsap.set(arrow, { clearProps: "clipPath" });
+          releaseDesignologist();
+        },
+      }).to(arrow, {
+        clipPath: "inset(0% 0% 0% 0%)", duration: 0.18, ease: "power1.out",
+      });
+      ScrollTrigger.create({
+        trigger: homeHero,
+        start: "top top-=64",
+        once: true,
+        onEnter: () => arrowTimeline.play(),
+      });
+    }
+
     if (!introPlayed && window.scrollY < 2 && !window.location.hash) {
       const root = document.documentElement;
       let running = false;
       let touchStartY = null;
 
       gsap.set(scratches, { clipPath: "inset(0% 100% 0% 0%)" });
-      gsap.set(arrow, { clipPath: "inset(0% 0% 0% 100%)" });
 
       const removeListeners = () => {
         window.removeEventListener("wheel", onWheel, true);
@@ -150,12 +176,11 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
         defaults: { ease: "power1.out" },
         onComplete() {
           releaseScroll();
-          gsap.set(targets, { clearProps: "clipPath" });
+          gsap.set(scratches, { clearProps: "clipPath" });
         },
       })
         .to(scratches[0], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.14 }, 0)
         .to(scratches[1], { clipPath: "inset(0% 0% 0% 0%)", duration: 0.14 }, 0.1)
-        .to(arrow, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.18 }, 0.2)
         .call(releaseScroll, null, 0.24);
       const beginIntro = () => {
         if (running) return;
@@ -196,7 +221,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       const onScroll = () => {
         if (!running && window.scrollY > 2) {
           releaseScroll();
-          gsap.set(targets, { clearProps: "clipPath" });
+          gsap.set(scratches, { clearProps: "clipPath" });
         }
       };
 
@@ -211,7 +236,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
         removeListeners();
       };
     } else {
-      gsap.set(targets, { clearProps: "clipPath" });
+      gsap.set(scratches, { clearProps: "clipPath" });
     }
 
     if (designologist && designologistTitle && designologistExplanations.length) {
@@ -222,7 +247,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       ];
 
       const explanationReveals = designologistExplanations.map(createTextReveal);
-      gsap.set(designologistTitle, { autoAlpha: 0, y: state.compact ? -20 : -32 });
+      gsap.set(designologistTitle, { autoAlpha: 0, y: state.compact ? 20 : 32 });
       if (!window.SplitText) {
         gsap.set(designologistExplanations, { autoAlpha: 0, y: state.compact ? 14 : 18 });
       }
@@ -232,16 +257,8 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       });
 
       const designologistTimeline = gsap.timeline({
+        paused: true,
         defaults: { ease: defaults.ease },
-        scrollTrigger: {
-          trigger: designologistTitle,
-          // SCROLL: titulo de Designologo. Explicacoes e esbocos dependem
-          // deste mesmo gatilho; os tempos 0, 0.2 e 0.42 abaixo ordenam a entrada.
-          // Ajuste aqui o gatilho do título e das explicações: um percentual menor atrasa a entrada.
-          start: "top 70%",
-          invalidateOnRefresh: true,
-          once: true,
-        },
         onComplete() {
           gsap.set(designologistTargets, { clearProps: "opacity,visibility,transform" });
         },
@@ -269,6 +286,21 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
           stagger: 0.18,
         }, 0.42);
       designologistTimeline.call(() => window.portfolioDesignologistHighlight?.show(), null, 1.2);
+      let designologistInView = false;
+      releaseDesignologist = () => {
+        if (designologistInView) designologistTimeline.play();
+      };
+      ScrollTrigger.create({
+        trigger: designologistTitle,
+        // O título mantém seu gatilho; a seta precisa concluir antes da entrada.
+        start: "top 70%",
+        invalidateOnRefresh: true,
+        once: true,
+        onEnter() {
+          designologistInView = true;
+          if (arrowPlayed) designologistTimeline.play();
+        },
+      });
 
       // Ordem: Project Image 2, Project Image 3, logo ideias 1 e logo rascunho 1.
       // A próxima só entra depois da anterior e de alcançar seu próprio gatilho de rolagem.

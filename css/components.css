@@ -290,13 +290,15 @@
     letter-spacing: 0.05em;
     text-decoration: none;
     text-transform: uppercase;
-    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease;
+    box-shadow: 0 0 0 transparent;
+    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease,
+        box-shadow var(--duration-fast) ease;
 }
 
-.project-button:hover{
+.project-button:is(:hover, :focus-visible) {
     color: var(--color-background);
     background-color: var(--color-accent);
-
+    box-shadow: 0 0 16px 2px color-mix(in srgb, var(--color-accent) 35%, transparent);
 }
 
 .project-button__icon {
@@ -308,8 +310,15 @@
     transition: color var(--duration-fast) ease;
 }
 
-.project-button:hover .project-button__icon {
+.project-button:is(:hover, :focus-visible) .project-button__icon {
     color: var(--color-background);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .project-button,
+    .project-button__icon {
+        transition: none;
+    }
 }
 
 .site-header {
@@ -428,17 +437,38 @@
     border-radius: 99px;
     color: var(--color-text);
     font: 1rem/1.35 var(--font-display);
-    text-decoration: none
+    text-decoration: none;
+    box-shadow: 0 0 0 transparent;
+    transition: color var(--duration-fast) ease, background-color var(--duration-fast) ease,
+        box-shadow var(--duration-fast) ease;
+}
+
+.contact-links a:is(:hover, :focus-visible) {
+    color: var(--color-background);
+    background-color: var(--color-text);
+    box-shadow: 0 0 16px 2px color-mix(in srgb, var(--color-text) 35%, transparent);
 }
 
 .contact-links img {
     width: 16px;
-    height: 16px
+    height: 16px;
+    transition: filter var(--duration-fast) ease;
+}
+
+.contact-links a:is(:hover, :focus-visible) img {
+    filter: brightness(0);
 }
 
 .contact-links a:last-child img {
     width: 24px;
     height: 24px
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .contact-links a,
+    .contact-links img {
+        transition: none;
+    }
 }
 
 .footer-row {

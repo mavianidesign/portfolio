@@ -60,6 +60,8 @@ window.portfolioMotion?.whenReady(function initializeRevealMotion() {
     if (state.reduceMotion) {
       gsap.set(allTargets, { clearProps: animatedProperties });
       gsap.set(maskTargets, { clearProps: "clipPath" });
+      revealTargets.filter((target) => target.matches('[data-motion="media"]'))
+        .forEach((target) => target.dispatchEvent(new Event("portfolio:media-revealed")));
       lineGroups.forEach((group) => {
         group.classList.remove(lineReadyClass);
         getGroupItems(group).forEach((item) => {
@@ -94,6 +96,9 @@ window.portfolioMotion?.whenReady(function initializeRevealMotion() {
         },
         onComplete() {
           gsap.set(target, { clearProps: animatedProperties });
+          if (target.matches('[data-motion="media"]')) {
+            target.dispatchEvent(new Event("portfolio:media-revealed"));
+          }
         },
       });
     });

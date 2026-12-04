@@ -14,9 +14,11 @@
 
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   let shown = false;
+  let inView = false;
+  let imageRevealed = !window.portfolioMotion;
 
   function showCircles() {
-    if (shown || !image.complete || !image.naturalWidth) return;
+    if (shown || !inView || !imageRevealed || !image.complete || !image.naturalWidth) return;
     shown = true;
 
     const color = getComputedStyle(document.documentElement)
@@ -41,10 +43,10 @@
       return roughNotation.annotate(target, {
         type: "circle",
         color,
-        strokeWidth: 2,
-        roughness: 1.8,
-        padding: 4,
-        iterations: 2,
+        strokeWidth: 1,
+        roughness: 1.2,
+        padding: 24,
+        iterations: 3,
         seed: 41 + index,
         animationDuration: 650,
         animate: !reducedMotion,
@@ -55,17 +57,24 @@
     roughNotation.annotationGroup(annotations).show();
   }
 
+  figure.addEventListener("portfolio:media-revealed", () => {
+    imageRevealed = true;
+    showCircles();
+  }, { once: true });
+
+  if (!image.complete) image.addEventListener("load", showCircles, { once: true });
+
   if (!('IntersectionObserver' in window)) {
-    if (image.complete) showCircles();
-    else image.addEventListener("load", showCircles, { once: true });
+    inView = true;
+    showCircles();
     return;
   }
 
   const observer = new IntersectionObserver((entries) => {
     if (!entries[0].isIntersecting) return;
     observer.disconnect();
-    if (image.complete) showCircles();
-    else image.addEventListener("load", showCircles, { once: true });
+    inView = true;
+    showCircles();
   }, { threshold: 0.3 });
   observer.observe(figure);
 })();

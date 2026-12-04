@@ -3,6 +3,47 @@
     overflow: hidden;
 }
 
+/* TESTE HOME LOADER: ativado apenas por js/motion/home-loader.js. */
+.home-loader-active {
+    overflow: hidden;
+}
+
+.home-loader-active body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    background: var(--color-background);
+}
+
+.home-loader-active .home-loader__image {
+    display: block;
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    z-index: 101;
+    width: min(32vw, 320px);
+    min-width: 0;
+    max-width: calc(100vw - 32px);
+    visibility: hidden;
+    opacity: 1;
+    transform: translate(-50%, -50%);
+}
+
+.home-loader-active .home-loader__image.is-ready {
+    visibility: visible;
+}
+
+.home-loader-moving .home-loader__image {
+    max-width: none;
+    transform: none;
+}
+
+.home-loader__image {
+    display: none;
+    pointer-events: none;
+}
+
 .education-school {
     position: relative;
     display: inline-block;
@@ -219,6 +260,7 @@
 
 .home-hero__copy {
     display: grid;
+    width: min(100%, 600px);
     gap: var(--space-2);
     margin-top: var(--space-6);
     min-width: 0;
@@ -245,9 +287,9 @@
 
 .home-hero__arrow {
     position: absolute;
-    top: 480px;
-    left: 352px;
-    width: 176px;
+    top: 471px;
+    left: 207px;
+    width: 340px;
     max-width: none;
     height: auto;
     pointer-events: none;
