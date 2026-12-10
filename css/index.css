@@ -8,6 +8,11 @@
     overflow: hidden;
 }
 
+.home-loader-active .language-switcher {
+    visibility: hidden;
+    pointer-events: none;
+}
+
 .home-loader-active body::before {
     content: "";
     position: fixed;
@@ -102,6 +107,7 @@
     position: relative;
     isolation: isolate;
     overflow: hidden;
+    background-color: var(--color-surface);
 }
 
 .project-card::before {
@@ -114,20 +120,34 @@
     transition: opacity var(--duration-fast) ease;
 }
 
+.project-card::after {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    content: "";
+    background: var(--project-card-scratch) center / cover no-repeat;
+    opacity: .10;
+    pointer-events: none;
+}
+
 .project-card--jornadas {
     --project-card-image: url("../assets/images/jornadas-guiadas/descoberta/Banner.jpg");
+    --project-card-scratch: url("../assets/images/textures/scratch-015.png");
 }
 
 .project-card--design-system {
     --project-card-image: url("../assets/images/design-system/background-image.png");
+    --project-card-scratch: url("../assets/images/textures/scratch-003.png");
 }
 
 .project-card--web-design {
     --project-card-image: url("../assets/images/web-design/hero-collage.jpg");
+    --project-card-scratch: url("../assets/images/textures/scratch-022.png");
 }
 
 .project-card--inovacoes {
     --project-card-image: url("../assets/images/inovacoes-disruptivas/hero-event-background.jpg");
+    --project-card-scratch: url("../assets/images/textures/scratch-036.png");
 }
 
 /* EVENTO HOVER/FOCO: capas dos outros projetos mostram o fundo no ponteiro
@@ -142,31 +162,42 @@
     opacity: 1;
 }
 
+.timeline-item:nth-child(1) { --timeline-line-image: url('../assets/images/index/line-1.png'); }
+.timeline-item:nth-child(2) { --timeline-line-image: url('../assets/images/index/line-2.png'); }
+.timeline-item:nth-child(3) { --timeline-line-image: url('../assets/images/index/line-3.png'); }
+
 .timeline-dot::after {
-    transform: scaleY(var(--timeline-line-scale, 1));
-    transform-origin: center top;
+    top: 20px;
+    left: 8px;
+    width: 3px;
+    background: var(--timeline-line-image) center / 100% 100% no-repeat;
+    clip-path: inset(0 0 var(--timeline-line-mask, 0%) 0);
+}
+
+.timeline-dot img {
+    position: relative;
+    z-index: 1;
 }
 
 @media (prefers-reduced-motion: no-preference) {
     .gsap-ready .timeline-item {
-        --timeline-line-scale: 0;
+        --timeline-line-mask: 100%;
     }
 }
 
-@media (max-width: 640px) and (prefers-reduced-motion: no-preference) {
-    .gsap-ready .timeline-item {
+@media (max-width: 640px) {
+    .timeline-item {
         position: relative;
-        border-left-color: transparent;
+        border-left: 0;
     }
 
-    .gsap-ready .timeline-item:not(:last-child)::before {
+    .timeline-item:not(:last-child)::before {
         position: absolute;
         inset: 0 auto 0 0;
-        width: 2px;
-        background: rgb(169 153 133/.25);
+        width: 3px;
+        background: var(--timeline-line-image) center / 100% 100% no-repeat;
         content: "";
-        transform: scaleY(var(--timeline-line-scale));
-        transform-origin: center top;
+        clip-path: inset(0 0 var(--timeline-line-mask, 0%) 0);
     }
 }
 
@@ -196,7 +227,11 @@
 .home-hero__layout {
     min-height: 520px;
     position: relative;
-    padding: 160px 0;
+    display: grid;
+    grid-template-columns: minmax(0, 800px) minmax(0, 1fr);
+    align-items: center;
+    column-gap: 24px;
+    padding: 80px 0;
 }
 
 .home_hero__logo_bg{
@@ -206,7 +241,7 @@
     min-width: 320px;
     height: auto;
     z-index: 0;
-    top: 16px;
+    top: 40px;
     left: 16px;
 }
 
@@ -223,6 +258,7 @@
 
 .home-hero__intro {
     width: min(100%, 800.304px);
+    min-width: 0;
 }
 
 .home-hero__title,
@@ -260,7 +296,9 @@
 
 .home-hero__copy {
     display: grid;
-    width: min(100%, 600px);
+    position: relative;
+    isolation: isolate;
+    width: min(100%, 660px);
     gap: var(--space-2);
     margin-top: var(--space-6);
     min-width: 0;
@@ -285,11 +323,15 @@
     color: var(--color-text-secondary);
 }
 
+.home-hero__copy [data-home-highlight] {
+    color: var(--color-text);
+}
+
 .home-hero__arrow {
     position: absolute;
-    top: 471px;
-    left: 207px;
-    width: 340px;
+    top: 608px;
+    left: 100px;
+    width: 200px;
     max-width: none;
     height: auto;
     pointer-events: none;
@@ -303,9 +345,9 @@
 .home-designologist__definition {
     display: grid;
     grid-template-columns: minmax(0, 711.008px) minmax(280px, 1fr);
-    gap: 80px;
-    min-height: 508px;
+    column-gap: 80px;
     padding: var(--space-2);
+    min-height: 508px;
 }
 
 .home-designologist__copy h2 {
@@ -328,16 +370,27 @@
     gap: 16px;
     margin: var(--space-6) 0 0;
     padding-left: 26px;
+    list-style: none;
+    position: relative;
     overflow-wrap: anywhere;
 }
 
-.home-designologist__highlight-line {
-    /* Mantém a faixa atrás das letras e fora das máscaras de linha do SplitText. */
+.home-designologist__copy li {
+    display: grid;
+    grid-template-columns: 26px minmax(0, 1fr);
+    margin-left: -26px;
     position: relative;
     isolation: isolate;
 }
 
-.home-designologist__highlight-line [data-designologist-highlight] {
+.home-designologist__number,
+.home-designologist__item-copy {
+    position: relative;
+    isolation: isolate;
+    min-width: 0;
+}
+
+.home-designologist__item-copy [data-designologist-highlight] {
     /* COR DAS LETRAS sobre a faixa: use um token claro ao alterar o amarelo. */
     color: var(--color-text);
 }
@@ -349,6 +402,8 @@
 .home-designologist__sketches {
     position: relative;
     min-height: 508px;
+    width: 100%;
+    min-width: 0;
 }
 
 .home-designologist__sketch {
@@ -385,11 +440,10 @@
 
 .home-designologist__diagrams {
     display: grid;
-    grid-template-columns: minmax(0, 482fr) minmax(0, 505fr);
-    gap: 74px;
-    align-items: start;
-    width: min(100%, 1061.008px);
-    margin-inline: auto;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--space-6);
+    min-width: 0;
 }
 
 .home-designologist__diagrams img {
@@ -415,18 +469,29 @@
 }
 
 @media (max-width: 64rem) {
+    .home-hero__layout {
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: start;
+    }
+
+    .home-hero .home-designologist__sketches {
+        width: min(100%, 360px);
+        margin: 40px auto 0;
+    }
+
+    .home-hero__arrow {
+        top: auto;
+        bottom: 16px;
+        left: auto;
+        right: 12%;
+    }
+
     .home-hero__title {
         font-size: clamp(4rem, 9vw, 6.8125rem);
     }
 
-    .home-hero__arrow {
-        left: auto;
-        right: 30%;
-        top: 520px;    
-    }
-
     .home-designologist__definition {
-        gap: var(--space-8);
+        column-gap: var(--space-8);
     }
 }
 
@@ -443,27 +508,29 @@
     }
 
     .home-hero__arrow {
-        top: 336px;
-        left: 20px;
         width: 176px;
     }
 
     .home-designologist__definition {
         grid-template-columns: minmax(0, 1fr) minmax(224px, .55fr);
-        gap: var(--space-6);
+        column-gap: var(--space-6);
+    }
+
+    .home-designologist__definition {
         min-height: 432px;
     }
 
     .home-designologist__sketches {
         min-height: 432px;
     }
-
-    .home-designologist__diagrams {
-        gap: var(--space-6);
-    }
 }
 
 @media (max-width: 40rem) {
+    .home-hero .home-designologist__sketches {
+        width: min(100%, 304px);
+        margin: 24px auto 0;
+    }
+
     .home_hero__logo_bg {
         width: 320px;
         min-width: 0;
@@ -495,8 +562,6 @@
     }
 
     .home-hero__arrow {
-        top: 80%;
-        right: 25%;
         width: 144px;
     }
 
@@ -506,24 +571,19 @@
 
     .home-designologist__definition {
         grid-template-columns: minmax(0, 1fr);
-        min-height: 0;
         padding: 0;
     }
 
-    .home-designologist__sketches {
+    .home-designologist__definition {
+        min-height: 0;
+    }
+
+    .home-hero .home-designologist__sketches {
         min-height: 480px;
-        width: min(100%, 304px);
-        margin-inline: auto;
     }
 
     .home-designologist__sketch--back {
         right: 0;
-    }
-
-    .home-designologist__diagrams {
-        grid-template-columns: minmax(0, 1fr);
-        width: min(100%, 505.008px);
-        margin-top: var(--space-8);
     }
 
     .home-designologist__ideas {
@@ -541,5 +601,11 @@
     .project-card--inovacoes h3 {
         font-size: clamp(2rem, 11vw, 2.75rem);
         overflow-wrap: anywhere;
+    }
+}
+
+@media (max-width: 360px) {
+    html[lang="en-US"] .experience .section-title {
+        font-size: 1.875rem;
     }
 }

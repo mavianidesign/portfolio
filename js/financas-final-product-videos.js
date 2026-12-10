@@ -10,6 +10,7 @@
   if (!items.length) return;
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
   let sectionVisible = false;
   let activeIndex = -1;
   let pendingPlay = -1;
@@ -71,7 +72,9 @@
     button.hidden = false;
 
     const updateButton = () => {
-      const label = video.paused ? "Reproduzir vídeo" : "Pausar vídeo";
+      const label = video.paused
+        ? (isEnglish ? "Play video" : "Reproduzir vídeo")
+        : (isEnglish ? "Pause video" : "Pausar vídeo");
       button.dataset.playing = String(!video.paused);
       button.setAttribute("aria-label", `${label}: ${video.getAttribute("aria-label")}`);
     };

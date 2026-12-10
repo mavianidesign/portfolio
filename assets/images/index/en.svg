@@ -1,0 +1,23 @@
+<svg width="64" height="64" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<g clip-path="url(#clip0_4604_5)">
+<rect width="64" height="64" fill="#163083"/>
+<use xlink:href="#stroke0_4604_5" fill="#D6374A"/>
+<mask id="stroke1_4604_5" maskUnits="userSpaceOnUse" x="-50.0244" y="-49.6569" width="160.513" height="160.513" fill="black">
+<rect fill="white" x="-50.0244" y="-49.6569" width="160.513" height="160.513"/>
+<use xlink:href="#stroke0_4604_5"/>
+</mask>
+<path d="M35.9098 31.4947L69.7404 65.3253L65.4978 69.568L31.6672 35.7373L-5.08582 72.4903L-9.32846 68.2477L27.4245 31.4947L-8.74219 -4.67202L-4.49955 -8.91466L31.6672 27.2521L68.1667 -9.2475L72.4094 -5.00486L35.9098 31.4947Z" stroke-width="6" stroke="white" mask="url(#stroke1_4604_5)"/>
+<path d="M38 26H65V38H38V65H26V38H-1V26H26V-1H38V26Z" fill="#D6374A"/>
+<mask id="stroke2_4604_5" maskUnits="userSpaceOnUse" x="-2" y="-2" width="68" height="68" fill="black">
+<rect fill="white" x="-2" y="-2" width="68" height="68"/>
+<path d="M38 26H65V38H38V65H26V38H-1V26H26V-1H38V26Z"/>
+</mask>
+<path d="M38 26H65V38H38V65H26V38H-1V26H26V-1H38V26Z" stroke-width="2" stroke="white" mask="url(#stroke2_4604_5)"/>
+</g>
+<defs>
+<clipPath id="clip0_4604_5">
+<rect width="64" height="64" fill="white"/>
+</clipPath>
+<path id="stroke0_4604_5" d="M35.9098 31.4947L69.7404 65.3253L65.4978 69.568L31.6672 35.7373L-5.08582 72.4903L-9.32846 68.2477L27.4245 31.4947L-8.74219 -4.67202L-4.49955 -8.91466L31.6672 27.2521L68.1667 -9.2475L72.4094 -5.00486L35.9098 31.4947Z"/>
+</defs>
+</svg>

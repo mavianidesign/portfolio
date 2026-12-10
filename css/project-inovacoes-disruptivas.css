@@ -37,7 +37,21 @@
 }
 
 .inovacoes-lab__logos {
+    display: flex;
+    flex: 0 0 min(1126px, 100%);
+    align-items: center;
+    justify-content: space-between;
+    width: min(1126px, 100%);
+    min-width: 0;
+    height: 116px;
+}
+
+.inovacoes-lab__logos img {
+    display: block;
+    flex: 0 1 auto;
+    width: auto;
     height: auto;
+    min-width: 0;
     object-fit: contain;
 }
 
@@ -47,7 +61,6 @@
 }
 
 .inovacoes-lab__logos-track {
-    position: relative;
     width: 100%;
     display: flex;
     justify-content: center;
@@ -55,31 +68,6 @@
 
 .inovacoes-lab__logos--duplicate {
     display: none;
-}
-
-.inovacoes-lab__logos-reveal {
-    position: absolute;
-    top: 0;
-    left: 50%;
-    width: min(1126px, 100%);
-    height: auto;
-    aspect-ratio: 1126 / 116;
-    transform: translateX(-50%);
-}
-
-.inovacoes-lab__logos-reveal img {
-    position: absolute;
-    inset: 0;
-    display: block;
-    width: 100%;
-    height: auto;
-    clip-path: var(--logo-clip);
-}
-
-@media (min-width: 56.3125rem) {
-    .inovacoes-lab__logos-track>.inovacoes-lab__logos:not(.inovacoes-lab__logos--duplicate) {
-        opacity: 0;
-    }
 }
 
 .inovacoes-events {
@@ -917,15 +905,106 @@
 }
 
 .role-opening__awards li {
+    --award-sheen-x: 50%;
+    --award-border-x: 50%;
+    --award-glint-angle: 108deg;
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
     width: 33%;
     display: flex;
     align-items: center;
     gap: var(--space-6);
     min-width: 0;
     padding: var(--space-4) var(--space-6);
-    border: 2px solid var(--color-accent);
+    border: 2px solid transparent;
     border-radius: var(--radius-md);
-    background: linear-gradient(110deg, rgb(216 192 162 / .1) 16.771%, rgb(255 255 255 / .1) 50%, rgb(216 192 162 / .05) 83.229%);
+    background:
+        linear-gradient(315deg, #f5de87 0%, #f0d67f 4.2%, #ebcf78 8.3%, #e6c770 12.5%, #e0c068 16.7%, #dbb861 20.8%, #d6b159 25%, #d1a951 29.2%, #cca24a 33.3%, #c79b42 37.5%, #c1933a 41.7%, #bc8c32 45.8%, #b7852a 50%, #bb8a2e 54.2%, #bf8f31 58.3%, #c39335 62.5%, #c79839 66.7%, #cb9d3c 70.8%, #cea240 75%, #d2a744 79.2%, #d6ac48 83.3%, #dab14b 87.5%, #deb64f 91.7%, #e1bb53 95.8%, #e5c057 100%) padding-box,
+        linear-gradient(115deg, #8f603d 5%, #c59555 19%, #f2ce7b 32%, #fff7db 40%, #ad7645 50%, #f3d58a 62%, #fff9e9 69%, #bd824c 80%, #8f603d 95%) border-box;
+    background-size: 220% 100%, 220% 100%;
+    background-position: var(--award-sheen-x) 50%, var(--award-border-x) 50%;
+    box-shadow: 0 0 14px rgb(203 150 72 / .12), inset 0 0 0 1px rgb(255 248 221 / .05);
+}
+
+.role-opening__awards li:nth-child(1) {
+    --award-glint-angle: 103deg;
+}
+
+.role-opening__awards li:nth-child(2) {
+    --award-glint-angle: 115deg;
+}
+
+.role-opening__awards li:nth-child(3) {
+    --award-glint-angle: 98deg;
+}
+
+@supports (background: linear-gradient(315deg in oklch, #f5de87, #b7852a)) {
+    .role-opening__awards li {
+        background-image:
+            linear-gradient(315deg in oklch, #f5de87 0%, #b7852a 50%, #e5c057 100%),
+            linear-gradient(115deg, #8f603d 5%, #c59555 19%, #f2ce7b 32%, #fff7db 40%, #ad7645 50%, #f3d58a 62%, #fff9e9 69%, #bd824c 80%, #8f603d 95%);
+    }
+}
+
+.role-opening__awards li::before {
+    position: absolute;
+    z-index: 2;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(var(--award-glint-angle),
+        transparent 38%, rgb(255 255 255 / .08) 44%,
+        rgb(255 255 255 / .42) 49%, rgb(255 255 255 / .12) 52%, transparent 59%);
+    content: "";
+    opacity: .55;
+    pointer-events: none;
+    transform: translateX(-140%);
+    animation: role-award-glint 17s cubic-bezier(.35, 0, .65, 1) -2s infinite;
+}
+
+.role-opening__awards li:nth-child(2)::before {
+    opacity: .38;
+    animation-duration: 21s;
+    animation-delay: -11s;
+}
+
+.role-opening__awards li:nth-child(3)::before {
+    opacity: .48;
+    animation-duration: 25s;
+    animation-delay: -18s;
+}
+
+@keyframes role-award-glint {
+    0%, 1% { transform: translateX(-140%); }
+    5%, 100% { transform: translateX(140%); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .role-opening__awards li::before {
+        animation: none;
+        opacity: 0;
+    }
+}
+
+.role-opening__awards li::after {
+    position: absolute;
+    z-index: 1;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(115deg,
+        transparent 17%, rgb(160 95 48 / .11) 22%, transparent 27%,
+        transparent 35%, rgb(235 189 78 / .13) 39%, rgb(255 251 232 / .19) 42%, transparent 46%,
+        transparent 55%, rgb(189 123 57 / .1) 59%, rgb(255 233 163 / .12) 62%, transparent 66%);
+    background-size: 220% 100%;
+    background-position: var(--award-sheen-x) 50%;
+    content: "";
+    mix-blend-mode: screen;
+    pointer-events: none;
+}
+
+.role-opening__awards img {
+    flex: none;
+    filter: brightness(.35) drop-shadow(0 1px 0 rgb(255 247 219 / .35));
 }
 
 .role-opening__award-copy {
@@ -935,14 +1014,15 @@
 }
 
 .role-opening__award-label {
-    color: var(--color-text-muted);
+    color: #2a241d;
     font: var(--weight-regular) var(--text-xs) / 1 var(--font-interface);
     text-transform: uppercase;
 }
 
 .role-opening__award-copy strong {
-    color: var(--color-surface-inverse);
+    color: #2a241d;
     font: var(--weight-regular) var(--text-body) / var(--leading-ui) var(--font-display);
+    text-shadow: 0 1px 0 rgb(255 247 219 / .25);
 }
 
 .role-showcase {
@@ -1469,6 +1549,10 @@ img.role-acting__icon {
     padding-block-start: var(--space-16);
 }
 
+.dungeons-designology {
+    margin-top: var(--space-16);
+}
+
 .dungeons-feedback__grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -1736,10 +1820,6 @@ img.role-acting__icon {
         will-change: transform;
     }
 
-    .inovacoes-lab__logos-reveal {
-        display: none;
-    }
-
     .inovacoes-lab__logos {
         flex: 0 0 clamp(672px, 180vw, 896px);
         width: clamp(672px, 180vw, 896px);
@@ -1747,7 +1827,7 @@ img.role-acting__icon {
     }
 
     .inovacoes-lab__logos--duplicate {
-        display: block;
+        display: flex;
     }
 
     .inovacoes-lab__intro {
@@ -1802,6 +1882,18 @@ img.role-acting__icon {
     .inovacoes-hero .case-title--hero {
         font-size: clamp(2.75rem, 14vw, 4rem);
     }
+
+    html[lang="en-US"] .inovacoes-hero .case-title--hero {
+        font-size: clamp(2.25rem, 10vw, 3rem);
+    }
+
+    .role-brief__column h3 {
+        font-size: clamp(1.5rem, 7.5vw, 2.625rem);
+    }
+
+    .dungeons-feature__copy h3 {
+        font-size: clamp(1.625rem, 8vw, 2.625rem);
+    }
 }
 
 @keyframes inovacoes-lab-logos-scroll {
@@ -1826,6 +1918,7 @@ img.role-acting__icon {
     }
 
     .inovacoes-lab__logos {
+        flex-basis: 100%;
         width: 100%;
         max-width: 100%;
     }
@@ -2391,4 +2484,10 @@ img.role-acting__icon {
     --icon-badge-size: var(--space-8);
     --icon-badge-content-size: var(--space-4);
     margin: 0;
+}
+
+@media (max-width: 360px) {
+    .dungeons-opening .inovacoes-project__title {
+        font-size: 2.75rem;
+    }
 }

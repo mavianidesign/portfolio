@@ -93,6 +93,14 @@
     gap: var(--space-20);
 }
 
+.ds-designology {
+    margin-top: var(--space-8);
+}
+
+.ds-designology .designology-note {
+    max-width: 720px;
+}
+
 .ds-challenge-column {
     position: relative;
     display: grid;

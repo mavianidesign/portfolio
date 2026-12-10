@@ -48,7 +48,7 @@
         padding: 24,
         iterations: 3,
         seed: 41 + index,
-        animationDuration: 650,
+        animationDuration: 400,
         animate: !reducedMotion,
         layer: { root: figure, placement: "overlay", zIndex: 1 },
       });

@@ -14,7 +14,7 @@ const ENABLE_HOME_LOADER = true;
   const root = document.documentElement;
   const activeClass = "home-loader-active";
   const movingClass = "home-loader-moving";
-  const gifSource = "assets/images/index/loader_noloop.gif";
+  const gifSource = new URL("../../assets/images/index/loader_noloop.gif", document.currentScript.src).href;
   const gifCycleMs = 2920; // 73 quadros de 40 ms no GIF sem loop.
   let finished = false;
   let motionTween;
@@ -33,10 +33,11 @@ const ENABLE_HOME_LOADER = true;
     root.classList.remove(activeClass, movingClass);
     loaderImage?.remove();
     if (window.gsap) {
-      window.gsap.set([".site-header", ".home-hero__title", ".home-hero__copy"], {
+      window.gsap.set([".site-header", ".language-switcher", ".home-hero__title", ".home-hero__copy"], {
         clearProps: "opacity,visibility,transform",
       });
     }
+    document.dispatchEvent(new Event("portfolio:home-revealed"));
   };
 
   root.classList.add(activeClass);
@@ -127,12 +128,17 @@ const ENABLE_HOME_LOADER = true;
             onComplete() {
               const revealTargets = [
                 document.querySelector(".site-header"),
+                document.querySelector(".language-switcher"),
                 document.querySelector(".home-hero__title"),
                 document.querySelector(".home-hero__copy"),
               ].filter(Boolean);
               gsap.set(revealTargets, { autoAlpha: 0, y: 12 });
+              gsap.set(revealTargets.filter((target) => target.matches(".site-header, .language-switcher")), {
+                y: -48,
+              });
               root.classList.remove(activeClass, movingClass);
               loaderImage.remove();
+              document.dispatchEvent(new Event("portfolio:home-revealing"));
               revealTween = gsap.to(revealTargets, {
                 autoAlpha: 1, y: 0, duration: 0.5, stagger: 0.1,
                 ease: "power2.out", onComplete: finish,

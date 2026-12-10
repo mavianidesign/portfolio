@@ -33,7 +33,7 @@
     { element: events.querySelector('[data-motion="events-photo-right-bottom"]'), side: "right" },
   ].filter(({ element }) => element) : [];
   const eventLogoSegments = events
-    ? Array.from(events.querySelectorAll(".inovacoes-lab__logos-reveal img"))
+    ? Array.from(events.querySelectorAll(".inovacoes-lab__logos:not(.inovacoes-lab__logos--duplicate) img"))
     : [];
   const eventLogosCarousel = events?.querySelector(".inovacoes-lab__logos-carousel");
   const eventStatement = events?.querySelector(".inovacoes-events__statement");
@@ -142,6 +142,10 @@
   media.add(conditions, ({ conditions: state }) => {
     if (state.reduceMotion) {
       gsap.set(customTargets, { clearProps: animatedProperties });
+      if (actingCardsGroup) {
+        actingCardsGroup.dataset.secondCardRevealed = "true";
+        actingCardsGroup.dispatchEvent(new Event("financas-second-card-revealed"));
+      }
       if (models) {
         models.dataset.motionEntering = "true";
         models.dispatchEvent(new Event("financas-models-entering"));
@@ -646,6 +650,10 @@
           duration: 0.64,
           stagger: 0.12,
         }, 0)
+        .call(() => {
+          actingCardsGroup.dataset.secondCardRevealed = "true";
+          actingCardsGroup.dispatchEvent(new Event("financas-second-card-revealed"));
+        }, null, 0.76)
         .to(modelItems, {
           autoAlpha: 1,
           x: 0,

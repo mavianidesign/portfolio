@@ -1,7 +1,7 @@
 {
   "private": true,
   "scripts": {
-    "build:education-arrows": "esbuild ./js/education-arrows.js --bundle --format=iife --target=es2020 --outfile=./vendor/rougher-stuff/education-arrows.js",
+    "build:rough-arrow-renderer": "node scripts/build-rough-arrow-renderer.cjs",
     "build:rough-notation": "esbuild ./node_modules/@rougher-stuff/rough-notation/bundled/index.mjs --bundle --format=iife --global-name=RoughNotation --target=es2020 --outfile=./vendor/rougher-stuff/rough-notation.js"
   },
   "dependencies": {

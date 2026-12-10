@@ -1,4 +1,5 @@
 (function initializeMotionPreload() {
+  document.documentElement.classList.add("js-enabled");
   document.documentElement.classList.add("motion-preload");
 
   window.addEventListener("load", () => {

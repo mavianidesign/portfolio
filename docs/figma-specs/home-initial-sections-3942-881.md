@@ -27,7 +27,7 @@
 
 | Arquivo local | Camada/ID Figma | Função | Formato e dimensões | Proporção, recorte e foco | Exibição | Alt text |
 | --- | --- | --- | --- | --- | --- | --- |
-| `assets/images/home-initial-sections-3942-881/arrow-035.png` | `Arrows/Arrow_035` / 3942:872 | Decorativo | PNG otimizado com transparência, 488 x 86 px | Rotação -60° e espelhamento vertical observados | 159.34 x 232.767 px após transformação | vazio |
+| `assets/images/index/arrow-035.png` | `Arrows/Arrow_035` / 3942:872 | Decorativo | PNG otimizado com transparência, 488 x 86 px | Rotação -60° e espelhamento vertical observados | 159.34 x 232.767 px após transformação | vazio |
 | `assets/images/index/design-sketch-back.jpg` | `CamScanner 06-24-2022 10.51_2 1` / 3720:841 | Decorativo | JPEG otimizado, 480 x 652 px | Rotação 2.59° | 176.563 x 240.507 px | vazio |
 | `assets/images/index/design-sketch-middle.jpg` | `CamScanner 06-24-2022 10.51_3 1` / 3720:839 | Decorativo | JPEG otimizado, 480 x 615 px | Rotação -4.68° | 170.108 x 218.18 px | vazio |
 | `assets/images/index/design-sketch-front.jpg` | `CamScanner 06-24-2022 10.51_1 1` / 3720:840 | Decorativo | JPEG otimizado, 480 x 664 px | Rotação 7.47° | 198.961 x 260.766 px | vazio |

@@ -6,12 +6,14 @@
 
 html {
     scroll-behavior: smooth;
-    background: var(--color-background);
+    background-color: var(--color-background);
+    background-image: url('../assets/images/lousa-textura-seamless.webp');
+    background-repeat: repeat;
+    background-size: 80px 80px;
 }
 
 body {
     margin: 0;
-    background: var(--color-background);
     color: var(--color-text);
     font-family: var(--font-body);
     font-size: var(--text-body);

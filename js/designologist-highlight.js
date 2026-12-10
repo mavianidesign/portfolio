@@ -1,44 +1,96 @@
 const { annotate } = window.RoughNotation;
 
-const listItem = document.querySelector(".home-designologist__highlight-line");
-let annotation;
+// Ajuste aqui o traço usado nos marca textos da hero e de Designólogo.
+window.portfolioHomeHighlightStyle = {
+  strokeWidthMultiplier: 0.8,
+  verticalOffsetMultiplier: 0.5,
+  iterations: 2,
+  roughness: 2,
+  seed: 1256,
+  animationDuration: 210,
+  staggerMs: 120,
+};
+
+const definitionList = document.querySelector(".home-designologist__copy ol");
+const annotations = [];
+let sequenceVersion = 0;
+
+function showPhrase(selector, type, options = {}) {
+  const item = definitionList?.querySelector(selector)?.closest("li");
+  if (!item) return;
+
+  // Resolve os spans novamente: SplitText pode recriar as linhas no resize.
+  const target = {
+    ownerDocument: document,
+    observedElements: [item],
+    getClientRects() {
+      return [...item.querySelectorAll(selector)]
+        .flatMap((span) => [...span.getClientRects()]);
+    },
+  };
+  const firstRect = target.getClientRects()[0];
+  if (!firstRect) return;
+
+  const style = window.portfolioHomeHighlightStyle;
+  const annotation = annotate(target, {
+    type,
+    color: options.color,
+    strokeWidth: options.strokeWidth ?? 1.5,
+    padding: options.padding ?? 3,
+    iterations: style.iterations,
+    roughness: style.roughness,
+    seed: style.seed + annotations.length,
+    animationDuration: style.animationDuration,
+    animate: !matchMedia("(prefers-reduced-motion: reduce)").matches,
+    layer: { root: item, placement: options.placement ?? "overlay", zIndex: options.zIndex ?? 1 },
+  });
+  annotations.push(annotation);
+  return annotation.show().finished;
+}
 
 window.portfolioDesignologistHighlight = {
-  show() {
-    if (!listItem) return;
+  async show() {
+    if (!definitionList) return;
+    const currentSequence = ++sequenceVersion;
+    annotations.splice(0).forEach((annotation) => annotation.remove());
+    const rootStyle = getComputedStyle(document.documentElement);
+    const ink = rootStyle.getPropertyValue("--color-accent").trim();
+    const mark = rootStyle.getPropertyValue("--color-highlight-mark").trim();
+    const highlightRect = definitionList.querySelector("[data-designologist-highlight]")?.getBoundingClientRect();
+    const style = window.portfolioHomeHighlightStyle;
 
-    if (!annotation) {
-      // Busca os spans a cada medição: SplitText pode recriá-los ao quebrar linhas.
-      const target = {
-        ownerDocument: document,
-        observedElements: [listItem],
-        getClientRects() {
-          return [...listItem.querySelectorAll("[data-designologist-highlight]")]
-            .flatMap((span) => [...span.getClientRects()]);
-        },
-      };
-      const firstRect = target.getClientRects()[0];
-      if (!firstRect) return;
+    await showPhrase("[data-designologist-highlight]", "underline", {
+      color: mark,
+      strokeWidth: (highlightRect?.height ?? 16) * style.strokeWidthMultiplier,
+      padding: [0, 0, -(highlightRect?.height ?? 16) * style.verticalOffsetMultiplier, 0],
+      placement: "underlay",
+      zIndex: -1,
+    });
+    if (currentSequence !== sequenceVersion) return;
+    await showPhrase("[data-designologist-underline]", "underline", { color: ink, padding: 1 });
+    if (currentSequence !== sequenceVersion) return;
+    await showPhrase("[data-designologist-box]", "box", { color: ink, padding: 4 });
+    if (currentSequence !== sequenceVersion) return;
 
-      annotation = annotate(target, {
-        // COR DO MARCA TEXTO: amarelo ocre suave, contraste 5,17:1 com #f2f2f2.
-        color: "#746520",
-        // FAIXA: o tipo highlight fixa 95% da altura; esta linha grossa permite
-        // ajustar a espessura aqui (multiplicador da altura do texto).
-        type: "underline",
-        strokeWidth: firstRect.height * 1.2,
-        // Centraliza a faixa na altura das letras. Ajuste a fração para subir/descer.
-        padding: [0, 0, -firstRect.height * 0.5, 0],
-        iterations: 1,
-        roughness: 3,
-        seed: 68,
-        animationDuration: 360,
+    // Rough Notation ignora `iterations` para `bracket`; cada instancia cria um traco.
+    const bracketStrokes = 4;
+    const bracketAnimations = [];
+    for (let index = 0; index < bracketStrokes; index += 1) {
+      const bracket = annotate(definitionList, {
+        type: "bracket",
+        brackets: ["left"],
+        color: ink,
+        strokeWidth: 1.5,
+        padding: [4, 0, 4, 4],
+        roughness: 2,
+        seed: 1259 + index,
+        animationDuration: 320,
         animate: !matchMedia("(prefers-reduced-motion: reduce)").matches,
-        // O SVG fica no item da lista, fora do overflow: clip do SplitText.
-        layer: { root: listItem, placement: "underlay", zIndex: -1 },
+        layer: { root: definitionList, placement: "overlay", zIndex: 1 },
       });
+      annotations.push(bracket);
+      bracketAnimations.push(bracket.show().finished);
     }
-
-    if (!annotation.isShowing()) annotation.show();
+    await Promise.all(bracketAnimations);
   },
 };

@@ -340,52 +340,9 @@
     color: var(--color-text-soft);
 }
 
-.designology-notes {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: var(--space-10);
-}
-
-.designology-note {
-    display: grid;
-    min-width: 0;
-    align-content: start;
-    gap: var(--space-4);
-    padding-top: var(--space-6);
-    border-top: 1px solid var(--color-border-insight);
-}
-
-.designology-note .eyebrow {
-    color: var(--color-text-secondary);
-}
-
-.designology-note h3,
-.designology-note h4 {
-    color: var(--color-text);
-    font: var(--weight-regular) 1.625rem / 1.3 var(--font-display);
-}
-
-.designology-note > p:not(.eyebrow, .designology-note__reference) {
-    max-width: 65ch;
-    color: var(--color-text-soft);
-    font: var(--weight-regular) 1.125rem / var(--leading-body) var(--font-body);
-}
-
-.designology-note > a,
-.designology-note__reference {
-    color: var(--color-text-secondary);
-    font: var(--weight-medium) 0.8125rem / var(--leading-body) var(--font-interface);
-    overflow-wrap: anywhere;
-}
-
-.designology-note a:hover,
-.designology-note a:focus-visible {
-    color: var(--color-text);
-}
-
-.designology-note--solutions {
+.discovery-group > .designology-note {
+    width: 100%;
     max-width: 720px;
-    margin-top: var(--space-16);
 }
 
 .solutions-section {
@@ -991,24 +948,6 @@
 
     .discovery-insights li p {
         font-size: 1.0625rem;
-    }
-
-    .designology-notes {
-        grid-template-columns: minmax(0, 1fr);
-        gap: var(--space-10);
-    }
-
-    .designology-note h3,
-    .designology-note h4 {
-        font-size: 1.375rem;
-    }
-
-    .designology-note > p:not(.eyebrow, .designology-note__reference) {
-        font-size: 1rem;
-    }
-
-    .designology-note--solutions {
-        margin-top: 160px;
     }
 
     .solutions-section {

@@ -2,7 +2,12 @@
 node_modules/
 dist/
 .cache/
-docs/
+docs/*
+!docs/english-portfolio-plan.md
+!docs/audits/
+docs/audits/*
+!docs/audits/english-browser-check.mjs
+!docs/audits/english-portfolio-check.mjs
 .codex-backups/
 
 # Arquivos gerados pelo sistema/editor

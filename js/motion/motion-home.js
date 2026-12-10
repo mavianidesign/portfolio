@@ -14,15 +14,18 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
   const targets = [...scratches, arrow].filter(Boolean);
   const designologist = document.querySelector('[data-motion-section="home-designologist"]');
   const designologistTitle = designologist?.querySelector('[data-motion="designologist-title"]');
-  const designologistSketches = designologist
-    ? [...designologist.querySelectorAll(".home-designologist__sketch")]
-    : [];
+  const designologistSketches = [...homeHero.querySelectorAll(".home-designologist__sketch")];
   const designologistExplanations = designologist
     ? [...designologist.querySelectorAll('[data-motion="designologist-explanation"]')]
     : [];
-  const designologistImages = designologist ? [
+  const designologistNumbers = designologist
+    ? [...designologist.querySelectorAll(".home-designologist__number")]
+    : [];
+  const designologistDiagrams = designologist ? [
     designologist.querySelector('[data-motion="designologist-image-left"]'),
     designologist.querySelector('[data-motion="designologist-image-right"]'),
+  ].filter(Boolean) : [];
+  const designologistImages = designologist ? [
     designologist.querySelector('[data-motion="designologist-image-bottom"]'),
     designologist.querySelector('[data-motion="designologist-image-mark"]'),
   ].filter(Boolean) : [];
@@ -66,7 +69,9 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       gsap.set([
         designologistTitle,
         ...designologistSketches,
+        ...designologistDiagrams,
         ...designologistExplanations,
+        ...designologistNumbers,
         ...designologistImages,
         ...educationSequence,
         aboutTitle,
@@ -83,7 +88,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
         gsap.set(card.querySelectorAll(".tag-list > .tag"), { clearProps: "opacity,transform" });
       });
       timelineItems.forEach((item) => {
-        item.style.removeProperty("--timeline-line-scale");
+        item.style.removeProperty("--timeline-line-mask");
         gsap.set(item.querySelectorAll(
           ".timeline-dot img, .timeline-meta > p, .timeline-meta > strong, .timeline-content > h3, .timeline-content > p, .timeline-content > .tag-list",
         ), { clearProps: "opacity,visibility,transform" });
@@ -126,6 +131,27 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       textSplits.push(split);
       return () => tween?.play();
     };
+
+    // Os rascunhos entram com a abertura da hero, mantendo o mesmo fade e deslocamento.
+    if (designologistSketches.length) {
+      gsap.set(designologistSketches, { autoAlpha: 0, y: state.compact ? 18 : 28 });
+      let sketchesPlayed = false;
+      const revealSketches = () => {
+        if (sketchesPlayed) return;
+        sketchesPlayed = true;
+        gsap.to(designologistSketches, {
+          autoAlpha: 1, y: 0, duration: 0.58, stagger: 0.18,
+          ease: defaults.ease,
+          onComplete: () => gsap.set(designologistSketches, { clearProps: "opacity,visibility,transform" }),
+        });
+      };
+      if (document.documentElement.classList.contains("home-loader-active")) {
+        document.addEventListener("portfolio:home-revealing", revealSketches, { once: true });
+        document.addEventListener("portfolio:home-revealed", revealSketches, { once: true });
+      } else {
+        revealSketches();
+      }
+    }
 
     // A seta entra após o começo da rolagem, antes da sequência de Designólogo.
     if (window.scrollY > 64 || window.location.hash) {
@@ -243,15 +269,19 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       const designologistTargets = [
         designologistTitle,
         ...designologistExplanations,
-        ...designologistSketches,
+        ...designologistDiagrams,
       ];
 
-      const explanationReveals = designologistExplanations.map(createTextReveal);
+      const explanationReveals = designologistExplanations.map((element) =>
+        createTextReveal(element.querySelector(".home-designologist__item-copy") ?? element));
       gsap.set(designologistTitle, { autoAlpha: 0, y: state.compact ? 20 : 32 });
+      if (window.SplitText) {
+        gsap.set(designologistNumbers, { autoAlpha: 0, yPercent: 100 });
+      }
       if (!window.SplitText) {
         gsap.set(designologistExplanations, { autoAlpha: 0, y: state.compact ? 14 : 18 });
       }
-      gsap.set(designologistSketches, {
+      gsap.set(designologistDiagrams, {
         autoAlpha: 0,
         y: state.compact ? 18 : 28,
       });
@@ -269,7 +299,14 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       if (window.SplitText) {
         // Ajuste o intervalo 0.1 para espacamento entre os tres textos.
         explanationReveals.forEach((play, index) => {
-          designologistTimeline.call(play, null, 0.2 + index * 0.1);
+          const start = 0.2 + index * 0.1;
+          designologistTimeline.call(play, null, start);
+          const number = designologistExplanations[index].querySelector(".home-designologist__number");
+          if (number) {
+            designologistTimeline.to(number, {
+              autoAlpha: 1, yPercent: 0, duration: 0.72,
+            }, start);
+          }
         });
       } else {
         designologistTimeline.to(designologistExplanations, {
@@ -279,11 +316,11 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
           stagger: 0.1,
         }, 0.2);
       }
-      designologistTimeline.to(designologistSketches, {
+      designologistTimeline.to(designologistDiagrams, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.58,
-          stagger: 0.18,
+          duration: 0.2,
+          stagger: 0.36,
         }, 0.42);
       designologistTimeline.call(() => window.portfolioDesignologistHighlight?.show(), null, 1.2);
       let designologistInView = false;
@@ -302,7 +339,8 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
         },
       });
 
-      // Ordem: Project Image 2, Project Image 3, logo ideias 1 e logo rascunho 1.
+      // As duas imagens da coluna entram com a definicao; os logos inferiores
+      // continuam a usar seus proprios gatilhos de rolagem.
       // A próxima só entra depois da anterior e de alcançar seu próprio gatilho de rolagem.
       const imagesInView = designologistImages.map(() => false);
       let nextImageIndex = 0;
@@ -450,7 +488,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
 
       if (!dot || !node || !date || !company || !role || !details || !tagItems.length) return;
 
-      gsap.set(node, { autoAlpha: 0, scale: 0, transformOrigin: "center center" });
+      gsap.set(node, { visibility: "hidden", scale: 0, transformOrigin: "center center" });
       gsap.set(date, { autoAlpha: 0, x: state.compact ? 20 : 34 });
       gsap.set(company, { autoAlpha: 0, y: state.compact ? -14 : -20 });
       gsap.set(role, { autoAlpha: 0, x: state.compact ? -20 : -34 });
@@ -474,7 +512,8 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
           gsap.set(tagItems, { clearProps: "opacity,transform" });
         },
       })
-        .to(node, { autoAlpha: 1, scale: 1, duration: 0.34 }, 0)
+        .set(node, { visibility: "visible" }, 0)
+        .to(node, { scale: 1, duration: 0.34 }, 0)
         .to([date, role], { autoAlpha: 1, x: 0, duration: 0.48 }, 0.14)
         .to(company, { autoAlpha: 1, y: 0, duration: 0.44 }, 0.26)
         .to(tagItems, {
@@ -496,7 +535,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
         const updateLine = (self) => {
           // Guarda o maior progresso para a linha não regredir ao rolar para cima.
           furthestProgress = Math.max(furthestProgress, self.progress);
-          item.style.setProperty("--timeline-line-scale", furthestProgress);
+          item.style.setProperty("--timeline-line-mask", `${(1 - furthestProgress) * 100}%`);
         };
         ScrollTrigger.create({
           trigger: nextItem,
@@ -548,7 +587,6 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
           strokeDashoffset: 0,
           duration: 0.45,
           ease: "power1.inOut",
-          stagger: 0.2,
           stagger: 0.2,
           onComplete: () => gsap.set(paths, { clearProps: "strokeDasharray,strokeDashoffset" }),
         }, 0.36 + index * 0.28);

@@ -2,11 +2,21 @@
   const section = document.querySelector(".financas-acting");
   const svg = section?.querySelector("[data-financas-acting-arrows]");
   const cards = section?.querySelectorAll(".financas-acting__steps > li");
+  const cardsGroup = section?.querySelector('[data-motion="financas-acting-cards"]');
   const visual = section?.querySelector(".financas-acting__visual");
-  const firstImage = visual?.querySelector(".financas-acting__group:first-child");
   const carousel = section?.nextElementSibling?.querySelector(".financas-carousel__scroller");
   const arrows = window.PerfectArrows;
-  if (!svg || cards?.length < 3 || !visual || !firstImage || !carousel || !arrows) return;
+  if (!svg || cards?.length < 3 || !cardsGroup || !visual || !carousel || !arrows) return;
+
+  // Ajuste roughness separadamente para cada seta: 0 = traço liso; valores maiores = mais irregular.
+  // A seed fixa impede que o desenho mude a cada recálculo do layout.
+  const arrowStyles = [
+    { roughness: 1.2, seed: 41 }, // Segundo card → imagens.
+    { roughness: 1.2, seed: 42 }, // Terceiro card → carrossel.
+  ];
+  const RoughGenerator = window.RoughArrowRenderer?.RoughGenerator;
+  const roughGenerator = RoughGenerator ? new RoughGenerator() : null;
+  const chalkFilter = window.ChalkArrowFilter?.apply(svg);
 
   const desktop = matchMedia("(min-width: 1025px)");
   const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -45,6 +55,7 @@
     });
 
     const stroke = strokes[index];
+    const style = arrowStyles[index];
     [geometry.body, ...geometry.endDecorations.map((decoration) => decoration.path)]
       .forEach((segment, segmentIndex) => {
         let path = stroke.paths[segmentIndex];
@@ -53,7 +64,16 @@
           stroke.paths.push(path);
           svg.append(path);
         }
-        path.setAttribute("d", arrows.toSvgPath(segment));
+        const nominalPath = arrows.toSvgPath(segment);
+        const pathData = style.roughness === 0 || !roughGenerator
+          ? nominalPath
+          : roughGenerator.toPaths(roughGenerator.path(nominalPath, {
+            roughness: style.roughness,
+            seed: style.seed + segmentIndex,
+            disableMultiStroke: true,
+          }))[0].d;
+        path.setAttribute("d", pathData);
+        if (chalkFilter) path.setAttribute("filter", chalkFilter);
         if (!stroke.started) {
           const length = path.getTotalLength();
           path.style.strokeDasharray = `${length}`;
@@ -132,15 +152,13 @@
     timeline.to(stroke.paths.slice(1), { strokeDashoffset: 0, duration: 0.18, ease: "power1.out" }, "-=0.06");
   }
 
-  function revealFirstWithImage() {
-    if (visual.dataset.motionEntering !== "true") return;
-    if (firstImage.complete && firstImage.naturalWidth) revealArrow(0);
-    else firstImage.addEventListener("load", () => revealArrow(0), { once: true });
+  function revealFirstAfterCard() {
+    if (cardsGroup.dataset.secondCardRevealed === "true") revealArrow(0);
   }
 
-  // A primeira seta começa com a entrada da primeira imagem, sinalizada pela timeline da seção.
-  visual.addEventListener("financas-models-entering", revealFirstWithImage);
-  revealFirstWithImage(); // Cobre o caso em que o evento ocorreu antes deste script carregar.
+  // A primeira seta parte do segundo card assim que a entrada dele termina.
+  cardsGroup.addEventListener("financas-second-card-revealed", revealFirstAfterCard);
+  revealFirstAfterCard(); // Cobre o caso em que o evento ocorreu antes deste script carregar.
 
   // O carrossel entra em top 65%; a segunda seta começa um pouco antes, em top 72%.
   window.ScrollTrigger?.create({
@@ -158,7 +176,7 @@
     requestLayoutDraw();
     if (desktop.matches) {
       const carouselBounds = carousel.getBoundingClientRect();
-      revealFirstWithImage();
+      revealFirstAfterCard();
       if (carouselBounds.top <= innerHeight * 0.72) revealArrow(1);
     }
   });

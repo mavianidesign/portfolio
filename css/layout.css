@@ -49,6 +49,11 @@
     align-items: center
 }
 
+.project-card > .project-preview,
+.project-card > .project-content:last-child {
+    flex-basis: 100%;
+}
+
 .project-content h3{
     color: var(--color-text)
 }
@@ -203,7 +208,6 @@
 .education-visual img:first-child {
     width: 100%;
     height: 339px;
-    object-fit: cover;
     border-radius: 8px;
 }
 

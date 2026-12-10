@@ -14,9 +14,8 @@ window.portfolioMotion?.whenReady(function initializeCaseTextMotion() {
     if (element.closest('[data-motion-group="line-reveal"]')) return false;
     if (element.querySelector("img, svg, .icon-badge")) return false;
 
-    // Rotulos curtos, numeros e metricas nao sao texto de leitura por linha.
-    const content = element.textContent.trim();
-    return content.length >= 55 && content !== content.toUpperCase();
+    // Alvos definidos no HTML de origem; a traducao nao altera a selecao.
+    return element.hasAttribute("data-motion-split");
   });
 
   if (!textTargets.length) return;

@@ -1,11 +1,56 @@
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const menuBackdrop = document.querySelector(".menu-backdrop");
+const isEnglish = document.documentElement.lang.toLowerCase().startsWith("en");
+const languageSwitcher = document.querySelector(".language-switcher");
+const hoverLanguageSwitcher = window.matchMedia("(hover: hover) and (pointer: fine)");
+let languageOpenedByHover = false;
+languageSwitcher?.addEventListener("pointerenter", () => {
+  if (hoverLanguageSwitcher.matches && !languageSwitcher.open) {
+    languageSwitcher.open = true;
+    languageOpenedByHover = true;
+  }
+});
+languageSwitcher?.addEventListener("pointerleave", () => {
+  if (hoverLanguageSwitcher.matches && !languageSwitcher.matches(":focus-within")) {
+    languageSwitcher.open = false;
+    languageOpenedByHover = false;
+  }
+});
+languageSwitcher?.querySelector("summary")?.addEventListener("click", (event) => {
+  if (languageOpenedByHover) {
+    event.preventDefault();
+    languageOpenedByHover = false;
+  }
+});
+languageSwitcher?.addEventListener("toggle", () => {
+  if (!languageSwitcher.open) languageOpenedByHover = false;
+});
+languageSwitcher?.addEventListener("click", (event) => {
+  const link = event.target instanceof Element && event.target.closest("a[href]");
+  if (!link || !location.hash) return;
+  link.hash = location.hash;
+});
+document.addEventListener("click", (event) => {
+  if (languageSwitcher?.open && !languageSwitcher.contains(event.target)) {
+    languageSwitcher.open = false;
+    languageOpenedByHover = false;
+  }
+});
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape" && languageSwitcher?.open) {
+    languageSwitcher.open = false;
+    languageOpenedByHover = false;
+    languageSwitcher.querySelector("summary")?.focus();
+  }
+});
 const mobileMenu = window.matchMedia("(max-width: 640px)");
 const setMenuOpen = (open, { returnFocus = false } = {}) => {
   if (!menuToggle) return;
   menuToggle.setAttribute("aria-expanded", String(open));
-  menuToggle.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  menuToggle.setAttribute("aria-label", open
+    ? (isEnglish ? "Close menu" : "Fechar menu")
+    : (isEnglish ? "Open menu" : "Abrir menu"));
   siteNav?.classList.toggle("is-open", open);
   menuBackdrop?.classList.toggle("is-open", open);
   document.body.classList.toggle("menu-open", open);
@@ -104,10 +149,11 @@ if (navigationSections.length) {
 
 const localTime = document.querySelector("[data-local-time]");
 const brasiliaTime = document.querySelector("[data-brasilia-time]");
-const timeFormatter = (timeZone) => new Intl.DateTimeFormat("pt-BR", {
+const timeFormatter = (timeZone) => new Intl.DateTimeFormat(isEnglish ? "en-US" : "pt-BR", {
   hour: "2-digit",
   minute: "2-digit",
   hour12: false,
+  hourCycle: "h23",
   timeZone
 });
 const renderTime = (element, timeZone) => {

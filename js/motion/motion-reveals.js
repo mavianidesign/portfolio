@@ -6,10 +6,10 @@ window.portfolioMotion?.whenReady(function initializeRevealMotion() {
   const caseSplitCopy = Boolean(window.SplitText
     && document.querySelector('main [data-motion-section="case-intro"]'));
   const revealTargets = Array.from(document.querySelectorAll(
-    '[data-motion="section-title"], [data-motion="section-copy"], [data-motion="media"]',
+    '[data-motion="section-title"], [data-motion="section-copy"], [data-motion="media"], [data-motion="heuristic-card"]',
   )).filter((target) => !(caseSplitCopy
     && target.matches('p[data-motion="section-copy"]')
-    && target.textContent.trim().length >= 55));
+    && target.hasAttribute("data-motion-split")));
   const maskTargets = Array.from(document.querySelectorAll(
     '[data-motion="mask-reveal"]',
   ));
