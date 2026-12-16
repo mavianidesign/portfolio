@@ -28,6 +28,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="assets/images/index/home-hero-logo-static.png" as="image" fetchpriority="high">
+  <!-- O loader e o pré-carregamento precisam iniciar antes dos estilos da home. -->
   <script src="js/motion/home-loader.js"></script>
   <script src="js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="css/tokens.css">
@@ -279,12 +280,12 @@
               src="assets/images/index/about-composition.png" width="359" height="344"
               alt="Retrato de Mateus Aviani com composição gráfica decorativa" loading="lazy"></div>
           <div class="about-copy" data-motion="home-about-copy">
-            <p>Product Designer sênior e Designólogo ítalo-brasileiro com mais de oito anos de experiência em tecnologia.
-              Integro conhecimentos de <strong>Psicologia e Design</strong> para conceber produtos digitais, especialmente em
+            <p>Product Designer sênior ítalo-brasileiro com mais de 8 anos de experiência na área de tecnologia.
+              Integro conhecimentos de <strong>Psicologia e Design</strong> para a criação de produtos digitais, especialmente em
               sistemas corporativos complexos, inteligência artificial e Big Data.</p>
-            <p>Atuo em governança de design e na colaboração entre Produto, Design e Engenharia, orientando equipes
-              multidisciplinares e múltiplas squads. Minha experiência inclui Design Ops, evolução de Design Systems e
-              alinhamento entre decisões de experiência, viabilidade técnica e objetivos de negócio.</p>
+            <p>Atuei como PO em projeto de manutenção de design system, atuando estrategicamente com stakeholders e equipes de desenvolvimento. Nesse mesmo projeto também atuei como UX/UI Designer, atualizando a documentação e bibliotecas para implentação do design system em subsistemas corporativos.</p>
+            <p>Já atendi uma carteira de mais de 50 clientes em projetos ecommerce de diferentes setores, construindo e pensando maneiras de realizar melhorias contínuas para o aumento das taxas de conversão dos nossos clientes.</p>
+            <p>Trabalhei em projetos mentorando designers juniores, conduzindo pesquisas com usuários, mapeando jornadas, criando protótipos de alta fidelidade e aplicando metodologias ágeis.</p>
           </div>
         </div>
       </div>
@@ -307,6 +308,7 @@
       </div>
     </div>
   </footer>
+  <!-- GSAP e motion-core antecedem os scripts de interface e os módulos de reveal. -->
   <script src="vendor/gsap/gsap.min.js"></script>
   <script src="vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="vendor/gsap/SplitText.min.js"></script>

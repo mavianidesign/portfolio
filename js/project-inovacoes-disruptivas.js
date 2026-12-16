@@ -1,9 +1,5 @@
-/*
- * Controles do carrossel de imagens de "Minhas Finanças XR".
- *
- * A faixa de logos do Laboratório de Tecnologias Imersivas não usa este
- * JavaScript: ela é animada pelo CSS em project-inovacoes-disruptivas.css.
- */
+// Rolagem e arraste do carrossel de Minhas Finanças XR; estilos em project-inovacoes-disruptivas.css.
+// A faixa de logos do Laboratório usa animação CSS e não participa deste carrossel.
 const financasCarousel = document.querySelector(".financas-carousel__scroller");
 
 if (financasCarousel) {
@@ -32,27 +28,18 @@ if (financasCarousel) {
     momentumFriction: 0.8,
   };
 
-  // Elemento que recebe a rolagem, o arraste e o estado visual "is-dragging".
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  // Desativa a inércia quando a pessoa prefere menos movimento no sistema.
   let pointerId = null;
-  // Identifica o toque/clique que iniciou o arraste; impede que outro ponteiro o controle.
   let lastPointerX = 0;
-  // Guarda a última posição horizontal do ponteiro para medir a distância arrastada.
   let lastPointerTime = 0;
-  // Guarda o horário da última posição para calcular a velocidade do arraste.
   let velocity = 0;
-  // Velocidade atual em pixels por milissegundo; alimenta a inércia ao soltar o ponteiro.
   let momentumFrame = null;
-  // ID do requestAnimationFrame da inércia; permite interrompê-la num novo arraste.
 
   // Move o conteúdo horizontalmente e limita a rolagem ao início e ao fim do carrossel.
   const moveBy = (distance) => {
     // Maior posição válida de rolagem; evita espaço vazio depois do último card.
     const maxScrollLeft = financasCarousel.scrollWidth - financasCarousel.clientWidth;
-    // Posição atual antes do movimento.
     const previousScrollLeft = financasCarousel.scrollLeft;
-    // Posição desejada, limitada aos dois extremos do conteúdo.
     const nextScrollLeft = Math.min(maxScrollLeft, Math.max(0, previousScrollLeft + distance));
 
     financasCarousel.scrollLeft = nextScrollLeft;
@@ -75,7 +62,6 @@ if (financasCarousel) {
     const tick = (time) => {
       const elapsed = Math.min(time - previousTime, carouselInteraction.maxFrameElapsed);
       previousTime = time;
-      // Distância percorrida neste quadro de inércia.
       const moved = moveBy(velocity * elapsed);
 
       velocity *= Math.pow(

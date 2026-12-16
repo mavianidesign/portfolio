@@ -4,11 +4,12 @@ Base do portfólio em HTML5, CSS3 e JavaScript puro.
 
 ## Organização
 
-- `index.html`: documento HTML-base.
+- `index.html` e `en/index.html`: homes em português e inglês; cases em `projetos/` e `en/projects/`.
 - `css/tokens.css`: variáveis de design e tokens compartilhados.
 - `css/base.css`: reset mínimo, tipografia e regras globais.
+- `css/layout.css`: largura e fluxo das seções da home.
 - `css/components.css`: componentes recorrentes.
-- `js/main.js`: ponto de entrada do JavaScript.
+- `js/main.js`: navegação, idioma, horários e retorno entre home e cases.
 - `assets/`: imagens, ícones e fontes locais.
 - `docs/`: documentação do projeto.
 
@@ -27,7 +28,23 @@ Os quatro cases carregam o mesmo plugin para revelar por linha os parágrafos de
 
 As páginas usam a sequência `tokens.css` → `base.css` → `layout.css` → `components.css` → CSS específico do case. A camada específica não deve ser importada por outra página.
 
+### Mapa do código
+
+| Página | CSS local | Scripts específicos |
+| --- | --- | --- |
+| `index.html` e `en/index.html` | `css/index.css` | `js/designologist-highlight.js`, `js/hero-highlight.js`, `js/education-arrows.js`, `js/motion/motion-home.js` e `js/motion/home-loader.js` |
+| `projetos/jornadas-guiadas.html` e `en/projects/guided-journeys.html` | `css/project-jornadas.css` | Entradas compartilhadas dos cases em `js/motion/` |
+| `projetos/design-system.html` e `en/projects/design-system.html` | `css/project-design-system.css` | `js/design-system-acting-circles.js` e `js/motion/motion-design-system.js` |
+| `projetos/web-design.html` e `en/projects/web-design.html` | `css/project-web-design.css` | Entradas compartilhadas dos cases em `js/motion/` |
+| `projetos/inovacoes-disruptivas.html` e `en/projects/disruptive-innovations.html` | `css/project-inovacoes-disruptivas.css` | `js/project-inovacoes-disruptivas.js`, módulos `financas-*`, `role-awards-shine.js` e `js/motion/motion-inovacoes-disruptivas.js` |
+
+Todas as páginas usam `css/tokens.css`, `base.css` e `components.css`, além de `js/main.js`, `chalk-textures.js`, `smooth-scroll.js` e dos módulos compartilhados em `js/motion/`. `css/layout.css` fornece as primitivas de fluxo da home. A ordem exata de carregamento de cada página está no respectivo HTML. Os comentários de manutenção seguem a convenção em [docs/implementation-standards.md](docs/implementation-standards.md#comentários-de-manutenção).
+
 Consulte [docs/implementation-standards.md](docs/implementation-standards.md) para os critérios de reutilização, arquitetura e validação. Para solicitar uma nova página ou seção mantendo esse padrão, copie [docs/new-page-section-prompt.md](docs/new-page-section-prompt.md).
+
+As ideias ainda não implementadas para elementos de giz, análise dos websites, seção Sobre mim e organização editorial do código estão em [docs/portfolio-next-steps-plan.md](docs/portfolio-next-steps-plan.md).
+O planejamento específico para comentários e organização documental do código está em [docs/code-commentation-plan.md](docs/code-commentation-plan.md).
+O [registro da revisão](docs/code-commentation-review.md) resume o escopo e as verificações desta etapa.
 
 ## SEO e publicação
 

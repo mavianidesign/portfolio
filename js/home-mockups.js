@@ -1,3 +1,4 @@
+// Sincroniza as prévias de projetos da home com a área visível dos cards.
 (function initializeHomeMockups() {
   const frame = document.querySelector("[data-home-mockups]");
   const image = frame?.querySelector("img");

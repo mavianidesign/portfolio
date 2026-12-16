@@ -27,6 +27,7 @@
   <link rel="preload" as="image" href="../assets/images/web-design/hero-collage.jpg" fetchpriority="high">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- O pré-carregamento prepara os estados de motion antes dos estilos. -->
   <script src="../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../css/tokens.css">
   <link rel="stylesheet" href="../css/base.css">
@@ -131,17 +132,47 @@
                     </dd>
                   </div>
                 </dl>
+                <h3 class="web-design-project__subheading">PALETA DE CORES</h3>
                 <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Spaces | Talent Hack" data-motion="project-palette">
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #010101"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #AFE910"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #EFEFEF"></span>
+                  <div class="web-design-project__swatch"><span>01</span><strong>#010101</strong><i style="--swatch-color:#010101"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>02</span><strong>#AFE910</strong><i style="--swatch-color:#AFE910"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>03</span><strong>#EFEFEF</strong><i style="--swatch-color:#EFEFEF"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>04</span><strong>#596E1F</strong><i style="--swatch-color:#596E1F"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>05</span><strong>#F6FFD7</strong><i style="--swatch-color:#F6FFD7"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>06</span><strong>#30382A</strong><i style="--swatch-color:#30382A"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
                 </div>
-                <figure class="web-design-project__device" data-motion="project-mockup">
-                  <img src="../assets/images/web-design/spaces-device.png" width="750" height="686"
-                    alt="Mockup da interface Spaces | Talent Hack" loading="lazy">
-                </figure>
+                <div class="web-design-personality__radar">
+                  <h3>Personalidade</h3>
+                  <ol class="web-design-personality__data">
+                    <li data-score="1">Didático: 1/4</li>
+                    <li data-score="1">Intimista: 1/4</li>
+                    <li data-score="4">Assertivo: 4/4</li>
+                    <li data-score="1">Criativo: 1/4</li>
+                    <li data-score="3">Ousado: 3/4</li>
+                    <li data-score="0">Descontraído: 0/4</li>
+                  </ol>
+                  <div class="web-design-personality__chart"></div>
+                </div>
               </div>
             </div>
+          <section class="web-design-personality" data-project="spaces-title" data-image="../assets/images/web-design/arquetipos/heroi-sem-borda.jpg" data-ornament="../assets/images/web-design/arquetipos/bordas-arabesco.png" data-stained-glass="../assets/images/web-design/arquetipos/vitrais-edit/Hero Artwork.png" data-character="../assets/images/web-design/arquetipos/personagens-edit/Mask group-3.png" data-card-number="X" data-card-label="O HERÓI" aria-label="Personalidade e arquétipo">
+
+            <div class="web-design-personality__archetype">
+              <h3>Arquétipo</h3>
+              <div class="web-design-personality__stage">
+                <div class="web-design-personality__result" id="spaces-title-archetype">
+                  <div class="web-design-personality__copy">
+                    <h4 tabindex="-1">Herói</h4>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O ARQUÉTIPO</h5><p>O Herói representa a coragem de enfrentar obstáculos e avançar em direção a uma conquista. Sua narrativa transforma esforço em progresso e inspira outras pessoas a superar desafios.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS PERSONOLÓGICOS</h5><p>É movido por determinação, disciplina e desejo de realização. Age com confiança, mantém o foco diante das dificuldades e valoriza resiliência, resultados concretos e capacidade de mobilizar os outros.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O PROJETO</h5><p>O Spaces | Talent Hack apresenta uma oportunidade para profissionais de fitness desenvolverem sua atuação e buscarem melhores resultados. A comunicação associa crescimento profissional a movimento, desempenho e conquista.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS DO PROJETO</h5><p>No radar, a assertividade atinge 4/4 e a ousadia chega a 3/4. O contraste visual e as mensagens diretas priorizam a ação; as notas baixas em intimismo e didatismo indicam uma comunicação que motiva mais do que explica em detalhe.</p></div>
+                  </div>
+                  <div class="web-design-personality__card-destination" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
           </article>
 
           <article class="web-design-project web-design-project--meira-moraes">
@@ -179,17 +210,47 @@
                       atrai clientes corporativos.</dd>
                   </div>
                 </dl>
+                <h3 class="web-design-project__subheading">PALETA DE CORES</h3>
                 <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Meira Morais Advogados" data-motion="project-palette">
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #232323"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #DE9C66"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #C0C3CA"></span>
+                  <div class="web-design-project__swatch"><span>01</span><strong>#232323</strong><i style="--swatch-color:#232323"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>02</span><strong>#DE9C66</strong><i style="--swatch-color:#DE9C66"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>03</span><strong>#C0C3CA</strong><i style="--swatch-color:#C0C3CA"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>04</span><strong>#F2D8C1</strong><i style="--swatch-color:#F2D8C1"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>05</span><strong>#6A5145</strong><i style="--swatch-color:#6A5145"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>06</span><strong>#F4F3F0</strong><i style="--swatch-color:#F4F3F0"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
                 </div>
-                <figure class="web-design-project__device" data-motion="project-mockup">
-                  <img src="../assets/images/web-design/meira-moraes-device.png" width="460" height="785"
-                    alt="Mockup da interface Meira Morais Advogados" loading="lazy">
-                </figure>
+                <div class="web-design-personality__radar">
+                  <h3>Personalidade</h3>
+                  <ol class="web-design-personality__data">
+                    <li data-score="2">Didático: 2/4</li>
+                    <li data-score="0">Intimista: 0/4</li>
+                    <li data-score="4">Assertivo: 4/4</li>
+                    <li data-score="2">Criativo: 2/4</li>
+                    <li data-score="1">Ousado: 1/4</li>
+                    <li data-score="0">Descontraído: 0/4</li>
+                  </ol>
+                  <div class="web-design-personality__chart"></div>
+                </div>
               </div>
             </div>
+          <section class="web-design-personality" data-project="meira-title" data-image="../assets/images/web-design/arquetipos/governante-sem-borda.jpg" data-ornament="../assets/images/web-design/arquetipos/bordas-arabesco.png" data-stained-glass="../assets/images/web-design/arquetipos/vitrais-edit/Vitral circular com chave e colunas clássicas 1.png" data-character="../assets/images/web-design/arquetipos/personagens-edit/Mask group-2.png" data-card-number="VII" data-card-label="O GOVERNANTE" aria-label="Personalidade e arquétipo">
+
+            <div class="web-design-personality__archetype">
+              <h3>Arquétipo</h3>
+              <div class="web-design-personality__stage">
+                <div class="web-design-personality__result" id="meira-title-archetype">
+                  <div class="web-design-personality__copy">
+                    <h4 tabindex="-1">Governante</h4>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O ARQUÉTIPO</h5><p>O Governante representa a capacidade de criar ordem, assumir responsabilidades e conduzir pessoas ou sistemas com segurança. Sua presença sugere estabilidade, autoridade e confiança em decisões bem estruturadas.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS PERSONOLÓGICOS</h5><p>Valoriza organização, padrões claros e previsibilidade. Age com firmeza, coordena situações complexas e transmite competência; sua força está em oferecer direção sem perder de vista a responsabilidade pelos outros.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O PROJETO</h5><p>O site da Meira Morais Advogados apresenta áreas de atuação e equipe por meio de uma composição sóbria e organizada. Tipografia, hierarquia de informação e tom institucional ajudam a comunicar autoridade jurídica.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS DO PROJETO</h5><p>A assertividade de 4/4 domina o radar, enquanto a ousadia fica em 1/4 e o intimismo em 0/4. Essa combinação privilegia uma comunicação firme e controlada; o didatismo moderado organiza o conteúdo sem deslocar o foco da credibilidade.</p></div>
+                  </div>
+                  <div class="web-design-personality__card-destination" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
           </article>
 
           <article class="web-design-project web-design-project--websellers">
@@ -226,17 +287,47 @@
                       diferenciais competitivos e orienta vendedores para a contratação do serviço especializado.</dd>
                   </div>
                 </dl>
+                <h3 class="web-design-project__subheading">PALETA DE CORES</h3>
                 <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Websellers" data-motion="project-palette">
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #97C93D"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #F3A712"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #F7F7F7"></span>
+                  <div class="web-design-project__swatch"><span>01</span><strong>#97C93D</strong><i style="--swatch-color:#97C93D"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>02</span><strong>#F3A712</strong><i style="--swatch-color:#F3A712"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>03</span><strong>#F7F7F7</strong><i style="--swatch-color:#F7F7F7"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>04</span><strong>#2E4A2D</strong><i style="--swatch-color:#2E4A2D"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>05</span><strong>#FBE3AD</strong><i style="--swatch-color:#FBE3AD"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>06</span><strong>#3C3C39</strong><i style="--swatch-color:#3C3C39"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
                 </div>
-                <figure class="web-design-project__device" data-motion="project-mockup">
-                  <img src="../assets/images/web-design/websellers-device.png" width="337" height="322"
-                    alt="Mockup da interface Websellers" loading="lazy">
-                </figure>
+                <div class="web-design-personality__radar">
+                  <h3>Personalidade</h3>
+                  <ol class="web-design-personality__data">
+                    <li data-score="4">Didático: 4/4</li>
+                    <li data-score="2">Intimista: 2/4</li>
+                    <li data-score="2">Assertivo: 2/4</li>
+                    <li data-score="2">Criativo: 2/4</li>
+                    <li data-score="1">Ousado: 1/4</li>
+                    <li data-score="0">Descontraído: 0/4</li>
+                  </ol>
+                  <div class="web-design-personality__chart"></div>
+                </div>
               </div>
             </div>
+          <section class="web-design-personality" data-project="websellers-title" data-image="../assets/images/web-design/arquetipos/sabia-sem-borda.jpg" data-ornament="../assets/images/web-design/arquetipos/bordas-arabesco.png" data-stained-glass="../assets/images/web-design/arquetipos/vitrais-edit/Vitral restaurado com livro, astrolábio e estrelas 1.png" data-character="../assets/images/web-design/arquetipos/personagens-edit/Mask group-4.png" data-card-number="II" data-card-label="A SÁBIA" aria-label="Personalidade e arquétipo">
+
+            <div class="web-design-personality__archetype">
+              <h3>Arquétipo</h3>
+              <div class="web-design-personality__stage">
+                <div class="web-design-personality__result" id="websellers-title-archetype">
+                  <div class="web-design-personality__copy">
+                    <h4 tabindex="-1">Sábio</h4>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O ARQUÉTIPO</h5><p>O Sábio busca compreender o mundo e encontrar respostas antes de agir. Conhecimento, reflexão e busca pela verdade orientam sua narrativa; aprender também significa ajudar outras pessoas a decidir melhor.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS PERSONOLÓGICOS</h5><p>É curioso, analítico e atento às relações entre causas e consequências. Valoriza informação confiável, clareza de raciocínio e a partilha do que aprende, assumindo com frequência o papel de guia ou especialista.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O PROJETO</h5><p>A Websellers orienta lojistas que desejam estruturar suas vendas na Amazon. Conteúdos e serviços apresentam etapas, esclarecem decisões e tornam um processo comercial complexo mais compreensível.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS DO PROJETO</h5><p>O didatismo de 4/4 é o ponto mais forte do radar. Intimismo, assertividade e criatividade aparecem de forma equilibrada, em 2/4; a ousadia baixa mantém a atenção nas explicações e na utilidade prática do conhecimento.</p></div>
+                  </div>
+                  <div class="web-design-personality__card-destination" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
           </article>
 
           <article class="web-design-project web-design-project--time">
@@ -273,17 +364,47 @@
                       tornar soluções complexas mais acessíveis para o público B2B.</dd>
                   </div>
                 </dl>
+                <h3 class="web-design-project__subheading">PALETA DE CORES</h3>
                 <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto TI:ME" data-motion="project-palette">
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #2F5FDA"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #F81"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #F5F5F5"></span>
+                  <div class="web-design-project__swatch"><span>01</span><strong>#2F5FDA</strong><i style="--swatch-color:#2F5FDA"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>02</span><strong>#FF8811</strong><i style="--swatch-color:#FF8811"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>03</span><strong>#F5F5F5</strong><i style="--swatch-color:#F5F5F5"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>04</span><strong>#172E6B</strong><i style="--swatch-color:#172E6B"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>05</span><strong>#9BB5F8</strong><i style="--swatch-color:#9BB5F8"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>06</span><strong>#292C37</strong><i style="--swatch-color:#292C37"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
                 </div>
-                <figure class="web-design-project__device" data-motion="project-mockup">
-                  <img src="../assets/images/web-design/time-device.png" width="337" height="322"
-                    alt="Mockup da interface TI:ME" loading="lazy">
-                </figure>
+                <div class="web-design-personality__radar">
+                  <h3>Personalidade</h3>
+                  <ol class="web-design-personality__data">
+                    <li data-score="3">Didático: 3/4</li>
+                    <li data-score="2">Intimista: 2/4</li>
+                    <li data-score="2">Assertivo: 2/4</li>
+                    <li data-score="3">Criativo: 3/4</li>
+                    <li data-score="1">Ousado: 1/4</li>
+                    <li data-score="1">Descontraído: 1/4</li>
+                  </ol>
+                  <div class="web-design-personality__chart"></div>
+                </div>
               </div>
             </div>
+          <section class="web-design-personality" data-project="time-title" data-image="../assets/images/web-design/arquetipos/comum-sem-borda.jpg" data-ornament="../assets/images/web-design/arquetipos/bordas-arabesco.png" data-stained-glass="../assets/images/web-design/arquetipos/vitrais-edit/Vitral circular em tons restaurados 2.png" data-character="../assets/images/web-design/arquetipos/personagens-edit/Mask group-5.png" data-card-number="V" data-card-label="O COMUM" aria-label="Personalidade e arquétipo">
+
+            <div class="web-design-personality__archetype">
+              <h3>Arquétipo</h3>
+              <div class="web-design-personality__stage">
+                <div class="web-design-personality__result" id="time-title-archetype">
+                  <div class="web-design-personality__copy">
+                    <h4 tabindex="-1">Pessoa Comum</h4>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O ARQUÉTIPO</h5><p>A Pessoa Comum representa pertencimento e relações de igual para igual. Sua narrativa encontra valor na experiência cotidiana, na colaboração e na possibilidade de ser acolhido sem precisar parecer extraordinário.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS PERSONOLÓGICOS</h5><p>É acessível, prática e sem pretensão. Cria identificação por meio de linguagem familiar, empatia e cooperação, preferindo vínculos genuínos à distância criada por formalidade ou demonstrações de status.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O PROJETO</h5><p>O TI:ME aproxima os serviços de TI das pessoas que os contratam. Ilustrações, linguagem acessível e apresentação da equipe tornam o contato com a tecnologia mais humano e colaborativo.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS DO PROJETO</h5><p>Didatismo e criatividade aparecem juntos em 3/4, dando clareza à comunicação sem torná-la impessoal. O intimismo moderado contribui para a proximidade, enquanto a ousadia de 1/4 preserva um tom familiar e fácil de reconhecer.</p></div>
+                  </div>
+                  <div class="web-design-personality__card-destination" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
           </article>
 
           <article class="web-design-project web-design-project--born">
@@ -325,17 +446,47 @@
                       memorável.</dd>
                   </div>
                 </dl>
+                <h3 class="web-design-project__subheading">PALETA DE CORES</h3>
                 <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Born" data-motion="project-palette">
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #111"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #0C141F"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #D7D8D5"></span>
+                  <div class="web-design-project__swatch"><span>01</span><strong>#111111</strong><i style="--swatch-color:#111111"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>02</span><strong>#0C141F</strong><i style="--swatch-color:#0C141F"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>03</span><strong>#D7D8D5</strong><i style="--swatch-color:#D7D8D5"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>04</span><strong>#7B858B</strong><i style="--swatch-color:#7B858B"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>05</span><strong>#F2F1EC</strong><i style="--swatch-color:#F2F1EC"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>06</span><strong>#253646</strong><i style="--swatch-color:#253646"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
                 </div>
-                <figure class="web-design-project__device" data-motion="project-mockup">
-                  <img src="../assets/images/web-design/born-device.png" width="363" height="325"
-                    alt="Mockup da interface Born" loading="lazy">
-                </figure>
+                <div class="web-design-personality__radar">
+                  <h3>Personalidade</h3>
+                  <ol class="web-design-personality__data">
+                    <li data-score="1">Didático: 1/4</li>
+                    <li data-score="2">Intimista: 2/4</li>
+                    <li data-score="2">Assertivo: 2/4</li>
+                    <li data-score="4">Criativo: 4/4</li>
+                    <li data-score="3">Ousado: 3/4</li>
+                    <li data-score="0">Descontraído: 0/4</li>
+                  </ol>
+                  <div class="web-design-personality__chart"></div>
+                </div>
               </div>
             </div>
+          <section class="web-design-personality" data-project="born-title" data-image="../assets/images/web-design/arquetipos/exploradora-sem-borda.jpg" data-ornament="../assets/images/web-design/arquetipos/bordas-arabesco.png" data-stained-glass="../assets/images/web-design/arquetipos/vitrais-edit/Vitral do Explorador em tons restaurados 1.png" data-character="../assets/images/web-design/arquetipos/personagens-edit/Mask group-1.png" data-card-number="IV" data-card-label="A EXPLORADORA" aria-label="Personalidade e arquétipo">
+
+            <div class="web-design-personality__archetype">
+              <h3>Arquétipo</h3>
+              <div class="web-design-personality__stage">
+                <div class="web-design-personality__result" id="born-title-archetype">
+                  <div class="web-design-personality__copy">
+                    <h4 tabindex="-1">Explorador</h4>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O ARQUÉTIPO</h5><p>O Explorador representa a busca por liberdade, descoberta e experiências além do conhecido. Sua narrativa convida a seguir caminhos próprios, experimentar possibilidades e encontrar novos sentidos no percurso.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS PERSONOLÓGICOS</h5><p>Curiosidade, independência e abertura ao desconhecido orientam suas escolhas. Valoriza autonomia e autenticidade, sente-se atraído por novidades e tende a questionar limites que restringem a experiência.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O PROJETO</h5><p>A campanha Born Experience associa o lançamento da coleção à ideia de viver novas experiências. Fotografias imersivas e contraste dramático criam uma atmosfera de descoberta em torno do produto.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS DO PROJETO</h5><p>A criatividade atinge 4/4 e a ousadia, 3/4: são os traços que mais sustentam o convite a explorar. Assertividade e intimismo moderados mantêm a campanha envolvente, enquanto o didatismo baixo deixa a experiência visual conduzir a mensagem.</p></div>
+                  </div>
+                  <div class="web-design-personality__card-destination" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
           </article>
 
           <article class="web-design-project web-design-project--center-air">
@@ -377,17 +528,47 @@
                       atender tanto instaladores quanto o público final.</dd>
                   </div>
                 </dl>
+                <h3 class="web-design-project__subheading">PALETA DE CORES</h3>
                 <div class="web-design-project__palette" role="group" aria-label="Paleta de cores do projeto Center Air" data-motion="project-palette">
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #EA4740"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #063D66"></span>
-                  <span class="web-design-project__swatch" role="img" aria-label="Cor #FEFEFE"></span>
+                  <div class="web-design-project__swatch"><span>01</span><strong>#EA4740</strong><i style="--swatch-color:#EA4740"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>02</span><strong>#063D66</strong><i style="--swatch-color:#063D66"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>03</span><strong>#FEFEFE</strong><i style="--swatch-color:#FEFEFE"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>04</span><strong>#8FB3CC</strong><i style="--swatch-color:#8FB3CC"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>05</span><strong>#F7B3AF</strong><i style="--swatch-color:#F7B3AF"><img src="../assets/icons/design-system-swatch-circle-dark.svg" width="12" height="12" alt=""></i></div>
+                  <div class="web-design-project__swatch"><span>06</span><strong>#122C3D</strong><i style="--swatch-color:#122C3D"><img src="../assets/icons/design-system-swatch-circle-light.svg" width="12" height="12" alt=""></i></div>
                 </div>
-                <figure class="web-design-project__device" data-motion="project-mockup">
-                  <img src="../assets/images/web-design/center-air-device.png" width="359" height="305"
-                    alt="Mockup da interface Center Air" loading="lazy">
-                </figure>
+                <div class="web-design-personality__radar">
+                  <h3>Personalidade</h3>
+                  <ol class="web-design-personality__data">
+                    <li data-score="2">Didático: 2/4</li>
+                    <li data-score="1">Intimista: 1/4</li>
+                    <li data-score="3">Assertivo: 3/4</li>
+                    <li data-score="1">Criativo: 1/4</li>
+                    <li data-score="0">Ousado: 0/4</li>
+                    <li data-score="0">Descontraído: 0/4</li>
+                  </ol>
+                  <div class="web-design-personality__chart"></div>
+                </div>
               </div>
             </div>
+          <section class="web-design-personality" data-project="center-air-title" data-image="../assets/images/web-design/arquetipos/cuidador-sem-borda.jpg" data-ornament="../assets/images/web-design/arquetipos/bordas-arabesco.png" data-stained-glass="../assets/images/web-design/arquetipos/vitrais-edit/Vitral restaurado com jardim e coração 1.png" data-character="../assets/images/web-design/arquetipos/personagens-edit/Mask group.png" data-card-number="III" data-card-label="O CUIDADOR" aria-label="Personalidade e arquétipo">
+
+            <div class="web-design-personality__archetype">
+              <h3>Arquétipo</h3>
+              <div class="web-design-personality__stage">
+                <div class="web-design-personality__result" id="center-air-title-archetype">
+                  <div class="web-design-personality__copy">
+                    <h4 tabindex="-1">Cuidador</h4>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O ARQUÉTIPO</h5><p>O Cuidador se define pelo compromisso de perceber necessidades e oferecer apoio. Sua narrativa coloca o bem-estar do outro em primeiro plano e constrói segurança por meio de atenção, serviço e presença confiável.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS PERSONOLÓGICOS</h5><p>É atento, dedicado e sensível às dificuldades alheias. Procura ajudar de forma concreta, orientar quando necessário e manter relações de confiança por meio de consistência e disponibilidade.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>SOBRE O PROJETO</h5><p>A Center Air apresenta soluções de refrigeração e climatização e facilita o contato para orçamento. Informações técnicas organizadas e ênfase no atendimento apoiam o cliente durante a escolha.</p></div>
+                    <div class="web-design-personality__copy-block"><h5>ASPECTOS DO PROJETO</h5><p>A assertividade de 3/4 torna o caminho para a solução claro e direto, enquanto o didatismo de 2/4 ajuda a orientar a decisão. As notas baixas em ousadia e comicidade reforçam um cuidado prático, concentrado em utilidade e confiança.</p></div>
+                  </div>
+                  <div class="web-design-personality__card-destination" aria-hidden="true"></div>
+                </div>
+              </div>
+            </div>
+          </section>
           </article>
         </div>
       </div>
@@ -489,18 +670,19 @@
       </div>
     </div>
   </footer>
+  <!-- GSAP e motion-core antecedem os scripts de interface e os módulos de reveal. -->
   <script src="../vendor/gsap/gsap.min.js"></script>
   <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="../vendor/gsap/SplitText.min.js"></script>
   <script src="../js/motion/motion-core.js"></script>
   <script src="../js/main.js"></script>
   <script src="../js/chalk-textures.js"></script>
-  <script src="../js/smooth-scroll.js"></script>
   <script src="../js/case-pin-indicator.js"></script>
   <script src="../js/motion/motion-intros.js"></script>
   <script src="../js/motion/motion-reveals.js"></script>
   <script src="../js/motion/motion-case-text.js"></script>
   <script src="../js/motion/motion-ready.js"></script>
+  <script src="../js/web-design-personality.js"></script>
 </body>
 
 </html>

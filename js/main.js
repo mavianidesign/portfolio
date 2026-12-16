@@ -1,3 +1,5 @@
+// Navegação, idioma, relógios e retorno aos projetos; usado em todas as páginas.
+// --- Idioma e menu compartilhado ---
 const menuToggle = document.querySelector(".menu-toggle");
 const siteNav = document.querySelector(".site-nav");
 const menuBackdrop = document.querySelector(".menu-backdrop");
@@ -57,8 +59,6 @@ const setMenuOpen = (open, { returnFocus = false } = {}) => {
   if (returnFocus) menuToggle.focus({ preventScroll: true });
 };
 
-// EVENTOS DE INTERACAO: menu abre no clique, fecha por link ou Escape.
-// Nao participam dos gatilhos GSAP da home.
 menuToggle?.addEventListener("click", () => {
   setMenuOpen(menuToggle.getAttribute("aria-expanded") !== "true");
 });
@@ -66,6 +66,7 @@ menuToggle?.addEventListener("click", () => {
 menuBackdrop?.addEventListener("click", () => setMenuOpen(false, { returnFocus: true }));
 mobileMenu.addEventListener("change", () => setMenuOpen(false));
 
+// O fechamento aguarda a transição antes de seguir para âncoras do menu mobile.
 siteNav?.addEventListener("click", (event) => {
   const link = event.target.closest("a");
   if (!link) return;
@@ -104,6 +105,7 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// --- Link ativo da navegação da home ---
 const navigationLinks = [...(siteNav?.querySelectorAll('a[href^="#"]') ?? [])];
 const navigationSections = navigationLinks
   .map((link) => ({ link, section: document.querySelector(link.getAttribute("href")) }))
@@ -121,8 +123,7 @@ const setActiveNavigationLink = (activeLink) => {
 
 const updateActiveNavigationLink = () => {
   const headerHeight = document.querySelector(".site-header")?.offsetHeight ?? 0;
-  // SCROLL/RESIZE/HASH: ativa o link da ultima secao cujo topo passou
-  // da altura do header. Nao dispara animacoes de entrada das secoes.
+  // O link ativo acompanha a última seção que cruzou o cabeçalho fixo.
   const activeSection = navigationSections
     .filter(({ section }) => section.getBoundingClientRect().top <= headerHeight)
     .at(-1);
@@ -147,6 +148,7 @@ if (navigationSections.length) {
   requestNavigationUpdate();
 }
 
+// --- Horários localizados do rodapé ---
 const localTime = document.querySelector("[data-local-time]");
 const brasiliaTime = document.querySelector("[data-brasilia-time]");
 const timeFormatter = (timeZone) => new Intl.DateTimeFormat(isEnglish ? "en-US" : "pt-BR", {
@@ -177,7 +179,8 @@ const updateTime = () => {
 updateTime();
 window.setInterval(updateTime, 60_000);
 
-// A volta de um case usa a posicao e o card da home selecionados nesta aba.
+// --- Restauração da posição da home após visitar um case ---
+// A volta de um case usa a posição e o card da home selecionados nesta aba.
 const homeReturnKey = "portfolio:home-project-return";
 const homeProjectCards = [...document.querySelectorAll('[data-motion-group="home-projects"] > .project-card')];
 const normalizeHomePath = (path) => path.replace(/(?:^|\/)index\.html$/, "/");

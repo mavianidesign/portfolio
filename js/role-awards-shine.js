@@ -1,3 +1,4 @@
+// Reflexo dos prêmios do projeto Role durante a passagem pela viewport.
 // Desloca o reflexo dos cards de premiação enquanto a seção cruza a janela.
 (() => {
   const awards = document.querySelector('.role-opening__awards');

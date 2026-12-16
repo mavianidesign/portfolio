@@ -1,3 +1,4 @@
+// SplitText dos parágrafos dos quatro cases; mantém visibilidade estática em movimento reduzido.
 window.portfolioMotion?.whenReady(function initializeCaseTextMotion() {
   const motion = window.portfolioMotion;
   const main = document.querySelector("main");

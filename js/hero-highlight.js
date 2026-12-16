@@ -1,3 +1,4 @@
+// Revela o marca texto da hero após portfolio:home-revealed.
 (() => {
   const copy = document.querySelector(".home-hero__copy");
   const targets = copy ? [...copy.querySelectorAll("[data-home-highlight]")] : [];

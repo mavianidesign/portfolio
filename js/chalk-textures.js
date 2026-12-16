@@ -1,3 +1,4 @@
+// Monta a camada decorativa .chalk-page__texture para todas as páginas.
 (function () {
   'use strict';
 

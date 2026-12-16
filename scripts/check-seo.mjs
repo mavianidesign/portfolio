@@ -1,3 +1,4 @@
+// Uso: node scripts/check-seo.mjs. Verifica rotas PT/EN, metadados e assets sob /portfolio/.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import http from 'node:http';

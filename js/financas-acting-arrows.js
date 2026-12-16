@@ -1,3 +1,4 @@
+// Geometria e entrada das setas de atuação de Minhas Finanças XR.
 (function initializeFinancasActingArrows() {
   const section = document.querySelector(".financas-acting");
   const svg = section?.querySelector("[data-financas-acting-arrows]");

@@ -1,8 +1,10 @@
+// Reveals recorrentes de títulos, mídia e grupos em home e cases.
 window.portfolioMotion?.whenReady(function initializeRevealMotion() {
   const motion = window.portfolioMotion;
 
   if (!motion) return;
 
+  // Os parágrafos de case pertencem a motion-case-text.js quando SplitText está disponível.
   const caseSplitCopy = Boolean(window.SplitText
     && document.querySelector('main [data-motion-section="case-intro"]'));
   const revealTargets = Array.from(document.querySelectorAll(
@@ -27,6 +29,7 @@ window.portfolioMotion?.whenReady(function initializeRevealMotion() {
   } = motion;
   const media = createMatchMedia(document.documentElement);
   const animatedProperties = "opacity,visibility,transform";
+  // Estados das linhas coordenam CSS e JS sem criar gatilhos por item.
   const lineReadyClass = "is-motion-line-ready";
   const lineRevealedClass = "is-motion-line-revealed";
   const getGroupItems = (group) => {

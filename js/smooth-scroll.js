@@ -1,3 +1,4 @@
+// Suaviza a roda do mouse nas páginas estáticas, respeitando rolagem própria e movimento reduzido.
 (function initializeSmoothScroll() {
   const motionAllowed = window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
   const root = document.documentElement;

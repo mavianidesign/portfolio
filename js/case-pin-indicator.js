@@ -1,3 +1,4 @@
+// Indicador lateral dos quatro cases; os destinos são declarados em cada HTML.
 (function initializeCasePinIndicator() {
   const indicator = document.querySelector(".case-pin-indicator");
   const main = document.querySelector("main");

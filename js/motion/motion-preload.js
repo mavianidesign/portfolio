@@ -1,3 +1,4 @@
+// Marca o documento antes dos estilos para evitar primeira pintura dos alvos de motion.
 (function initializeMotionPreload() {
   document.documentElement.classList.add("js-enabled");
   document.documentElement.classList.add("motion-preload");

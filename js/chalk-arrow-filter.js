@@ -1,3 +1,4 @@
+// Filtro SVG de giz compartilhado pelas setas da home e de Minhas Finanças XR.
 (function initializeChalkArrowFilter() {
   const namespace = "http://www.w3.org/2000/svg";
   let nextId = 0;

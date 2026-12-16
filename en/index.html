@@ -27,6 +27,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" href="../assets/images/index/home-hero-logo-static.png" as="image" fetchpriority="high">
+  <!-- O loader e o pré-carregamento precisam iniciar antes dos estilos da home. -->
   <script src="../js/motion/home-loader.js"></script>
   <script src="../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../css/tokens.css">
@@ -292,6 +293,7 @@
       </div>
     </div>
   </footer>
+  <!-- GSAP e motion-core antecedem os scripts de interface e os módulos de reveal. -->
   <script src="../vendor/gsap/gsap.min.js"></script>
   <script src="../vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="../vendor/gsap/SplitText.min.js"></script>

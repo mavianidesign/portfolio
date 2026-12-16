@@ -1,9 +1,9 @@
-/* Composição visual exclusiva da página inicial. */
+/* Composição exclusiva da home PT/EN; complementa layout.css e components.css. */
 .home-intro-locked {
     overflow: hidden;
 }
 
-/* TESTE HOME LOADER: ativado apenas por js/motion/home-loader.js. */
+/* A classe de abertura é controlada somente por js/motion/home-loader.js. */
 .home-loader-active {
     overflow: hidden;
 }
@@ -102,6 +102,7 @@
     }
 }
 
+/* --- Composição das capas dos projetos --- */
 .project-card {
     --project-parallax-y: 0%;
     position: relative;
@@ -219,6 +220,7 @@
     transform: translateY(0);
 }
 
+/* --- Hero e definição de Designólogo --- */
 .home-hero {
     position: relative;
 
@@ -242,7 +244,9 @@
     height: auto;
     z-index: 0;
     top: 40px;
-    left: 16px;
+    margin: 0 auto;
+    left: 25%;
+    right: 25%;
 }
 
 .home_hero__logo_bg img {
@@ -468,6 +472,7 @@
     margin-top: 64px;
 }
 
+/* --- Ajustes de composição da abertura em telas compactas --- */
 @media (max-width: 64rem) {
     .home-hero__layout {
         grid-template-columns: minmax(0, 1fr);

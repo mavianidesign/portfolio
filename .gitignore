@@ -4,6 +4,9 @@ dist/
 .cache/
 docs/*
 !docs/english-portfolio-plan.md
+!docs/portfolio-next-steps-plan.md
+!docs/code-commentation-plan.md
+!docs/code-commentation-review.md
 !docs/audits/
 docs/audits/*
 !docs/audits/english-browser-check.mjs

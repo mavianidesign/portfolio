@@ -1,3 +1,4 @@
+/* Composição do case Design System PT/EN; recortes e ilustrações permanecem locais. */
 .ds-hero {
     --case-cover-background-image: url('../assets/images/design-system/background-image.png');
 }
@@ -37,6 +38,7 @@
     padding-block: var(--section-space);
 }
 
+/* --- Atuação e desafios --- */
 .ds-acting-layout {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -181,6 +183,7 @@
     font: var(--weight-medium) 1rem / var(--leading-body) var(--font-body);
 }
 
+/* --- Fundamentos: cores e tipografia --- */
 .ds-palette-stack {
     display: grid;
     width: 100%;
@@ -356,6 +359,7 @@
     font: var(--weight-regular) 0.75rem / 1.3333333333 Roboto, Arial, sans-serif;
 }
 
+/* --- Documentação e resultados --- */
 .ds-documentation-content {
     display: grid;
     gap: 120px;
@@ -462,6 +466,7 @@
     position: relative;
 }
 
+/* --- Biblioteca e colagem de mídia --- */
 .ds-library {
     padding-top: 0;
 }

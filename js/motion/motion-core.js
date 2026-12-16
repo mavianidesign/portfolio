@@ -1,3 +1,4 @@
+// Fundação GSAP compartilhada; expõe window.portfolioMotion aos módulos carregados depois.
 (function initializeMotionFoundation() {
   const { gsap, ScrollTrigger, SplitText } = window;
 
@@ -9,6 +10,7 @@
   gsap.registerPlugin(ScrollTrigger);
   if (SplitText) gsap.registerPlugin(SplitText);
 
+  // --- Parâmetros e condições compartilhados ---
   const defaults = Object.freeze({
     duration: 0.7,
     ease: "power2.out",

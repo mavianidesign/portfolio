@@ -1,3 +1,4 @@
+﻿// Auditoria visual PT/EN com Chrome local; AUDIT_NO_JS e AUDIT_SCREENSHOTS_DIR alteram o cenário.
 import { spawn } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -86,7 +87,7 @@ try {
       }
       if (normalMotion) await delay(2400);
       const result = await send('Runtime.evaluate', {
-        expression: `(async () => { if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true })); await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); const hero=document.querySelector('h1'); const switcherElement=document.querySelector('.language-switcher'); const switcher=switcherElement.getBoundingClientRect(); const flag=document.querySelector('.language-switcher summary img').getBoundingClientRect(); const inset={ left:flag.left-switcher.left-1, right:switcher.right-flag.right-1, top:flag.top-switcher.top-1, bottom:switcher.bottom-flag.bottom-1 }; return { title: document.title, width: document.documentElement.scrollWidth, client: document.documentElement.clientWidth, lang: document.documentElement.lang, links: document.querySelectorAll('.language-switcher a').length, images: [...document.images].filter(i => i.complete && !i.naturalWidth).length, heroVisible: !!hero && getComputedStyle(hero).visibility !== 'hidden' && getComputedStyle(hero).opacity !== '0', flagSize:[flag.width,flag.height], flagInset:inset, loaderActive:document.documentElement.classList.contains('home-loader-active'), switcherVisible:getComputedStyle(switcherElement).visibility === 'visible', loaderImageReady:!!document.querySelector('.home-loader__image')?.naturalWidth }; })()`,
+        expression: `(async () => { if (document.readyState !== 'complete') await new Promise(r => window.addEventListener('load', r, { once: true })); await Promise.race([document.fonts.ready, new Promise(r => setTimeout(r, 2500))]); const hero=document.querySelector('h1'); const switcherElement=document.querySelector('.language-switcher'); const switcher=switcherElement.getBoundingClientRect(); const flag=document.querySelector('.language-switcher summary img').getBoundingClientRect(); const inset={ left:flag.left-switcher.left-1, right:switcher.right-flag.right-1, top:flag.top-switcher.top-1, bottom:switcher.bottom-flag.bottom-1 }; return { title: document.title, width: document.documentElement.scrollWidth, client: document.documentElement.clientWidth, lang: document.documentElement.lang, links: document.querySelectorAll('.language-switcher a').length, images: [...document.images].filter(i => i.currentSrc && i.complete && !i.naturalWidth).length, heroVisible: !!hero && getComputedStyle(hero).visibility !== 'hidden' && getComputedStyle(hero).opacity !== '0', flagSize:[flag.width,flag.height], flagInset:inset, loaderActive:document.documentElement.classList.contains('home-loader-active'), switcherVisible:getComputedStyle(switcherElement).visibility === 'visible', loaderImageReady:!!document.querySelector('.home-loader__image')?.naturalWidth }; })()`,
         awaitPromise: true, returnByValue: true,
       });
       const value = result.result.value;
@@ -105,6 +106,33 @@ try {
         if (state.height + 1 < state.minimum || !state.contentFits || !state.controlsClear) failures++;
         console.log(`  cover ${JSON.stringify(state)}`);
       }
+      if (page.endsWith('/web-design.html') && (width === 1366 || width === 390) && !normalMotion) {
+        const reveal = await send('Runtime.evaluate', {
+          expression: `(async () => { const sections=[...document.querySelectorAll('.web-design-personality')]; return Promise.all(sections.map(async section => { section.querySelector('.web-design-personality__reveal').click(); const card=section.querySelector('.web-design-personality__card.is-face-up'); const art=card?.querySelector('.web-design-personality__art'); const character=card?.querySelector('.web-design-personality__character'); const glass=card?.querySelector('.web-design-personality__glass'); const images=[art,character,glass].filter(Boolean); await Promise.all(images.map(image=>Promise.race([image.decode().catch(()=>{}),new Promise(r=>setTimeout(r,3000))]))); return { project:section.dataset.project, layered:!!card?.classList.contains('is-layered'), artReady:images.every(image=>!!image.naturalWidth), alt:!!(character||art)?.alt, ornament:card?.querySelectorAll('.web-design-personality__ornament img').length === 2, shadow:!!card?.querySelector('.web-design-personality__ornament-shadow')&&(!character||!!card?.querySelector('.web-design-personality__character-shadow')), depth:card?.querySelectorAll('.web-design-personality__depth-face').length === 5 }; })); })()`,
+          awaitPromise: true, returnByValue: true,
+        });
+        const cards = reveal.result.value;
+        if (cards.length !== 6 || cards.some((card) => !card.layered || !card.artReady || !card.alt || !card.ornament || !card.shadow || !card.depth)) failures++;
+        console.log(`  archetype reveal ${JSON.stringify(cards)}`);
+      }
+      if (normalMotion && page === 'projetos/web-design.html' && width === 1366) {
+        const flip = await send('Runtime.evaluate', {
+          expression: `(async () => { const section=document.querySelector('.web-design-personality'); const card=section.querySelectorAll('.web-design-personality__card')[2]; const waitFor=className=>new Promise(resolve=>{ if(card.classList.contains(className)) return resolve(true); const observer=new MutationObserver(()=>{ if(card.classList.contains(className)){observer.disconnect();resolve(true);} }); observer.observe(card,{attributes:true,attributeFilter:['class']}); setTimeout(()=>{observer.disconnect();resolve(false);},4000); }); const turning=waitFor('is-flipping'); section.querySelector('.web-design-personality__reveal').click(); const started=await turning; const side=card.querySelector('.web-design-personality__depth-face--right'); const tilt=card.querySelector('.web-design-personality__tilt'); const flip=card.querySelector('.web-design-personality__flip'); await new Promise(r=>setTimeout(r,250)); const during={started,sideVisible:getComputedStyle(side).visibility==='visible',preserve3d:getComputedStyle(card.querySelector('.web-design-personality__float')).transformStyle==='preserve-3d',perspective:getComputedStyle(tilt).perspective==='700px',angled:Math.abs(parseFloat(gsap.getProperty(flip,'rotationX')))>1.5,drifting:Math.abs(parseFloat(gsap.getProperty(flip,'x')))>1.5}; const finished=await waitFor('is-face-up'); return {...during,finished,sideAfter:getComputedStyle(side).visibility==='visible',flippingCleared:!card.classList.contains('is-flipping'),angleReset:Math.abs(parseFloat(gsap.getProperty(flip,'rotationX')))<.01}; })()`,
+          awaitPromise: true, returnByValue: true,
+        });
+        const state = flip.result.value;
+        if (Object.values(state).some((value) => !value)) failures++;
+        console.log(`  archetype flip ${JSON.stringify(state)}`);
+        const edge = await send('Runtime.evaluate', { expression: `(() => { const card=document.querySelector('.web-design-personality__card.is-face-up'); const side=card.querySelector('.web-design-personality__depth-face--right'); return {thickness:getComputedStyle(card).getPropertyValue('--card-thickness').trim(),radius:getComputedStyle(side).borderTopLeftRadius,color:getComputedStyle(side).backgroundImage}; })()`, returnByValue: true });
+        if (edge.result.value.thickness !== '4px' || parseFloat(edge.result.value.radius) <= 0 || !edge.result.value.color.includes('rgb(78, 87, 90)')) failures++;
+        console.log(`  archetype edge ${JSON.stringify(edge.result.value)}`);
+        if (process.env.AUDIT_SCREENSHOTS_DIR) {
+          await send('Runtime.evaluate', { expression: `(() => { const section=document.querySelector('.web-design-personality'); section.querySelector('.web-design-personality__result').scrollIntoView({block:'center'}); const target=section.querySelector('.web-design-personality__card-destination').getBoundingClientRect(); section.querySelector('.web-design-personality__reveal').dispatchEvent(new PointerEvent('pointermove',{clientX:target.right-20,clientY:target.top+target.height*.35})); })()` });
+          await delay(350);
+          const image = await send('Page.captureScreenshot', { format: 'png', captureBeyondViewport: false });
+          fs.writeFileSync(path.join(screenshots, 'archetype-tilted-1366.png'), Buffer.from(image.data, 'base64'));
+        }
+      }
       if (normalMotion && (page === 'index.html' || page === 'en/index.html')) {
         const hiddenDuringLoader = value.loaderActive && !value.switcherVisible && value.loaderImageReady;
         if (!hiddenDuringLoader) failures++;
@@ -115,7 +143,7 @@ try {
       }
       if (overflow > 1 || value.images) {
         const details = await send('Runtime.evaluate', {
-          expression: `JSON.stringify({ offenders: [...document.querySelectorAll('*')].filter(e => { const r=e.getBoundingClientRect(); return (r.right > innerWidth + 1 && r.left < innerWidth && r.right < innerWidth + 160) || (r.left < -1 && r.right > 0); }).slice(-30).map(e => ({ tag:e.tagName, class:e.className?.baseVal ?? e.className, right:Math.round(e.getBoundingClientRect().right), left:Math.round(e.getBoundingClientRect().left) })), scrollContainers:[...document.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).slice(0, 20).map(e => ({ tag:e.tagName, class:e.className?.baseVal ?? e.className, sw:e.scrollWidth, cw:e.clientWidth })), broken:[...document.images].filter(i => i.complete && !i.naturalWidth).map(i => i.currentSrc) })`,
+          expression: `JSON.stringify({ offenders: [...document.querySelectorAll('*')].filter(e => { const r=e.getBoundingClientRect(); return (r.right > innerWidth + 1 && r.left < innerWidth && r.right < innerWidth + 160) || (r.left < -1 && r.right > 0); }).slice(-30).map(e => ({ tag:e.tagName, class:e.className?.baseVal ?? e.className, right:Math.round(e.getBoundingClientRect().right), left:Math.round(e.getBoundingClientRect().left) })), scrollContainers:[...document.querySelectorAll('*')].filter(e => e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0).slice(0, 20).map(e => ({ tag:e.tagName, class:e.className?.baseVal ?? e.className, sw:e.scrollWidth, cw:e.clientWidth })), broken:[...document.images].filter(i => i.currentSrc && i.complete && !i.naturalWidth).map(i => i.currentSrc) })`,
           returnByValue: true,
         });
         console.log(`  ${details.result.value}`);

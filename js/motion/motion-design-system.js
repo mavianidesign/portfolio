@@ -1,3 +1,4 @@
+// Timelines próprias do Design System; carregado antes dos reveals compartilhados.
 (function initializeDesignSystemMotion() {
   const motion = window.portfolioMotion;
   const page = document.querySelector(".design-system-page");
@@ -12,6 +13,7 @@
   } = motion;
   const media = createMatchMedia(page);
   const animatedProperties = "opacity,visibility,transform";
+  // Os hooks do HTML separam esta composição das entradas genéricas em motion-reveals.js.
   const challengeSection = page.querySelector(
     '[data-motion-section="ds-challenges-solutions"]',
   );
@@ -65,6 +67,7 @@
   ].filter(Boolean);
 
   media.add(conditions, ({ conditions: state }) => {
+    // A classe do visual acompanha o pin somente no desktop com movimento permitido.
     documentationVisual?.classList.toggle(
       "is-parallax-pinned",
       Boolean(state.desktop && !state.reduceMotion),
@@ -75,6 +78,7 @@
       return;
     }
 
+    // --- Desafios e soluções ---
     challengeColumns.forEach((column, columnIndex) => {
       const title = column.querySelector(".case-title");
       const illustration = column.querySelector(".ds-challenge-illustration");
@@ -120,6 +124,7 @@
         }, 0.34);
     });
 
+    // --- Paleta e amostras tipográficas ---
     paletteGroups.forEach((group) => {
       const items = Array.from(group.querySelectorAll(".ds-swatch"));
       const title = group.parentElement?.querySelector('[data-motion="ds-secondary-title"]');

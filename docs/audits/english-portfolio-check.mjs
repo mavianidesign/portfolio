@@ -1,3 +1,4 @@
+// Uso: node docs/audits/english-portfolio-check.mjs. Confere pares PT/EN, links e currículo em inglês.
 import fs from 'node:fs';
 import path from 'node:path';
 

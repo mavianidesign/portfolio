@@ -1,3 +1,4 @@
+// Marca as áreas da imagem de atuação do Design System após sua entrada na viewport.
 (function initializeActingCircles() {
   const figure = document.querySelector(".ds-acting-visual");
   const image = figure?.querySelector("img");

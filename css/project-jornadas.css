@@ -1,3 +1,4 @@
+/* Geometria e mídia do case Jornadas Guiadas PT/EN; componentes comuns vêm de components.css. */
 .project-hero {
     --case-cover-background-image: url('../assets/images/jornadas-guiadas/descoberta/Banner.jpg');
 }
@@ -8,6 +9,7 @@
     text-align: center; 
 }
 
+/* --- Desafios e atuação --- */
 .challenge-section {
     padding: 80px 0 160px 0;
 }
@@ -133,6 +135,7 @@
 }
 
 
+/* --- Descoberta, evidências e insights --- */
 .discovery-container {
     display: grid;
     gap: 80px;
@@ -345,6 +348,7 @@
     max-width: 720px;
 }
 
+/* --- Soluções e prototipação --- */
 .solutions-section {
     position: relative;
 }
@@ -475,6 +479,7 @@
     text-align: center;
 }
 
+/* --- Handoff e resultados --- */
 .handoff-section {
     padding: 48px 0 120px 0;
 }

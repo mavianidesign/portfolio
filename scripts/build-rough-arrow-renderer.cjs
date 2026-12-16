@@ -1,3 +1,4 @@
+// Uso: npm run build:rough-arrow-renderer. Atualiza a cópia local do gerador após mudar a dependência.
 const fs = require("node:fs");
 const path = require("node:path");
 const esbuild = require("esbuild");

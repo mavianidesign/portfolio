@@ -1,4 +1,5 @@
-/* TESTE HOME LOADER: altere apenas esta chave para ligar ou desligar. */
+// Abertura opcional da home; sinaliza portfolio:home-revealed para os demais efeitos.
+/* Altere apenas esta chave para ligar ou desligar a abertura. */
 const ENABLE_HOME_LOADER = true;
 
 (function initializeHomeLoader() {

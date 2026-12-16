@@ -1,3 +1,4 @@
+// Timelines dos projetos de Inovações; interage com o carrossel e a seção fixa do produto final.
 (function initializeInovacoesMotion() {
   const motion = window.portfolioMotion;
   const page = document.querySelector(".inovacoes-page");
@@ -9,6 +10,7 @@
   } = motion;
   const media = createMatchMedia(page);
   const animatedProperties = "opacity,visibility,transform";
+  // Cada data-motion-section delimita uma timeline local; os reveals comuns vêm depois.
   const lab = page.querySelector('[data-motion-section="inovacoes-lab-intro"]');
   const events = page.querySelector('[data-motion-section="inovacoes-events-parallax"]');
   const opening = page.querySelector('[data-motion-section="financas-opening"]');
@@ -93,6 +95,7 @@
   const roleBriefCardColumns = roleBriefColumns.map((column) => Array.from(
     column.querySelectorAll('[data-motion="role-brief-cards"] > li'),
   ));
+  // Intercala as colunas por linha para que a entrada siga a leitura horizontal.
   const roleBriefCards = Array.from({
     length: Math.max(0, ...roleBriefCardColumns.map((cards) => cards.length)),
   }, (_, rowIndex) => roleBriefCardColumns
@@ -141,6 +144,7 @@
 
   media.add(conditions, ({ conditions: state }) => {
     if (state.reduceMotion) {
+      // As setas escutam estes eventos também quando as timelines são dispensadas.
       gsap.set(customTargets, { clearProps: animatedProperties });
       if (actingCardsGroup) {
         actingCardsGroup.dataset.secondCardRevealed = "true";
@@ -153,6 +157,7 @@
       return;
     }
 
+    // --- Aberturas dos projetos ---
     const animateProjectOpening = ({
       section, title, copy, tags, cover, awards = [], start = "top 68%",
     }) => {
@@ -223,6 +228,7 @@
       start: "top 76%",
     });
 
+    // --- Conteúdo de Dungeons & Data ---
     dungeonsContentSections.forEach((section) => {
       const titles = Array.from(section.querySelectorAll(
         '[data-motion="dungeons-section-title"]',
@@ -355,6 +361,7 @@
       }
     });
 
+    // --- Briefing e atuação em Role ---
     if (roleBrief && roleBriefTitles.length && roleBriefCards.length && roleBriefImages.length) {
       gsap.set(roleBriefTitles, { autoAlpha: 0, y: state.compact ? 20 : 28 });
       roleBriefCards.forEach((card) => {
@@ -463,6 +470,7 @@
       });
     }
 
+    // --- Laboratório e eventos ---
     if (lab && labMark && labTitle) {
       const distance = state.compact ? 20 : 28;
 
@@ -555,6 +563,7 @@
       });
     }
 
+    // --- Minhas Finanças XR ---
     if (opening && openingTitle) {
       const openingTargets = [openingTitle, openingCopy, openingTags, ...openingTagItems, openingHeadset]
         .filter(Boolean);

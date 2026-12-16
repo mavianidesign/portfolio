@@ -1,3 +1,4 @@
+// Desenha as setas da Formação; posições de exibição ficam em css/index.css.
 const svgNamespace = "http://www.w3.org/2000/svg";
 const RoughGenerator = window.RoughArrowRenderer?.RoughGenerator;
 const roughGenerator = RoughGenerator ? new RoughGenerator() : null;

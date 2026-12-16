@@ -1,3 +1,4 @@
+// Configuração e sequência do marca texto de Designólogo, compartilhadas com hero-highlight.js.
 const { annotate } = window.RoughNotation;
 
 // Ajuste aqui o traço usado nos marca textos da hero e de Designólogo.

@@ -1,7 +1,9 @@
+/* Composições dos três projetos de Inovações Disruptivas PT/EN; motion fica em js/motion/. */
 .inovacoes-hero {
     --case-cover-background-image: url("../assets/images/inovacoes-disruptivas/hero-event-background.jpg");
 }
 
+/* --- Laboratório, eventos e resultados --- */
 .inovacoes-lab {
     padding: 120px 0;
 }
@@ -285,6 +287,7 @@
     color: var(--color-text-soft);
 }
 
+/* --- Minhas Finanças XR --- */
 .financas-opening {
     display: grid;
     grid-template-columns: minmax(0, 650px) minmax(0, 455.7216px);
@@ -445,6 +448,7 @@
     z-index: 5;
 }
 
+/* O carrossel é controlado por project-inovacoes-disruptivas.js; manter rolagem horizontal. */
 .financas-carousel {
     --financas-carousel-gutter: max(24px, calc((100vw - var(--content-max-width)) / 2));
     padding-block: var(--space-16);
@@ -584,6 +588,7 @@
     box-shadow: var(--shadow-floating);
 }
 
+/* A seção fixa é medida por motion-inovacoes-disruptivas.js para sincronizar o deslocamento. */
 .financas-final-product {
     min-height: calc(100vh + 400px);
     padding-block: var(--space-16);
@@ -843,6 +848,7 @@
     height: auto;
 }
 
+/* --- Role --- */
 .role-opening {
     display: grid;
     align-items: center;
@@ -1252,6 +1258,7 @@ img.role-acting__icon {
     object-fit: cover;
 }
 
+/* --- Dungeons & Data --- */
 .dungeons-opening {
     display: flex;
     flex-wrap: wrap;
@@ -2066,7 +2073,7 @@ img.role-acting__icon {
 
 }
 
-/* Node 3833:781 — resultados, feedbacks e evento. */
+/* --- Resultados, feedbacks e evento de Dungeons & Data --- */
 .dungeons-results {
     padding-top: 80px;
 }
@@ -2291,7 +2298,7 @@ img.role-acting__icon {
     margin: 0;
 }
 
-/* Node 3572:2237 — dois agrupamentos verticais de feedback. */
+/* As colunas de feedback se dividem em dois agrupamentos verticais. */
 .dungeons-feedback__grid {
     grid-template-columns: repeat(2, minmax(0, 539px));
     grid-template-rows: 48px repeat(3, 146px);

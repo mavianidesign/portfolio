@@ -1,3 +1,4 @@
+// Timelines exclusivas da home; combina alvos data-motion com estados de abertura e scroll.
 window.portfolioMotion?.whenReady(function initializeHomeMotion() {
   // MAPA DOS GATILHOS DA HOME:
   // Em start: "top 68%", o topo do elemento chega a 68% da altura da janela.
@@ -265,6 +266,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       gsap.set(scratches, { clearProps: "clipPath" });
     }
 
+    // --- Definição de Designólogo ---
     if (designologist && designologistTitle && designologistExplanations.length) {
       const designologistTargets = [
         designologistTitle,
@@ -384,6 +386,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       });
     }
 
+    // --- Cards de projetos ---
     projectCards.forEach((card, index) => {
       // Na volta de um case, os cards ja percorridos mantem o estado visivel.
       // Assim a restauracao do scroll nao os coloca novamente antes do gatilho.
@@ -474,6 +477,7 @@ window.portfolioMotion?.whenReady(function initializeHomeMotion() {
       });
     });
 
+    // --- Experiência, formação e Sobre mim ---
     timelineItems.forEach((item, index) => {
       const dot = item.querySelector(".timeline-dot");
       const node = dot?.querySelector("img");

@@ -1,3 +1,4 @@
+// Reprodução dos vídeos do produto final conforme a mídia visível no case.
 (() => {
   const section = document.querySelector(".financas-final-product");
   if (!section) return;

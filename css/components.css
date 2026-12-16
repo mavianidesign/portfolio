@@ -1,3 +1,5 @@
+/* Componentes compartilhados pela home e pelos cases; carregado antes do CSS local. */
+/* --- Capa e tipografia dos cases --- */
 .case-title {
     color: var(--color-text);
     letter-spacing: -0.0220588235em;
@@ -28,6 +30,7 @@
     pointer-events: none;
 }
 
+/* --- Textura decorativa injetada por chalk-textures.js --- */
 .chalk-page {
     position: relative;
     isolation: isolate;
@@ -192,6 +195,7 @@
     letter-spacing: -0.014em;
 }
 
+/* --- Avisos e retorno de navegação --- */
 .notice {
     margin: 24px auto;
     width: min(830px, calc(100% - 48px));
@@ -297,6 +301,7 @@
     border-radius: var(--radius-lg);
 }
 
+/* --- Leituras de heurísticas e superfícies --- */
 .designology-notes {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(100%, 28rem), 1fr));
@@ -455,6 +460,7 @@
     }
 }
 
+/* --- Cabeçalho, menu mobile e seletor de idioma --- */
 .site-header {
     position: fixed;
     width: 100%;
@@ -655,6 +661,7 @@
     .language-switcher { right: 24px; }
 }
 
+/* --- Contato e rodapé --- */
 .contact {
     min-height: 680px;
     position: relative;
@@ -776,7 +783,8 @@
     font: 500 0.75rem/1 var(--font-interface)
 }
 
-/* Evita a primeira pintura dos alvos antes de o GSAP aplicar seus estados iniciais. */
+/* --- Estado inicial de motion --- */
+/* Evita a primeira pintura dos alvos; motion-ready.js libera a exibição após o GSAP. */
 .motion-preload [data-motion],
 .motion-preload [data-motion-item],
 .motion-preload [data-motion-group="logo-grid"]>li,
@@ -1064,7 +1072,9 @@
     background: var(--color-border);
 }
 
-.case-pin-indicator a span {
+/* A tooltip do radar usa a mesma superfície e tipografia dos pins laterais. */
+.case-pin-indicator a span,
+.web-design-radar-tooltip {
     position: absolute;
     right: 42px;
     width: max-content;
@@ -1085,10 +1095,19 @@
 }
 
 .case-pin-indicator a:hover span,
-.case-pin-indicator a:focus-visible span {
+.case-pin-indicator a:focus-visible span,
+.web-design-radar-tooltip.is-open {
     opacity: 1;
     visibility: visible;
     transform: translateX(0);
+}
+
+.web-design-radar-tooltip {
+    position: fixed;
+    z-index: 1000;
+    right: auto;
+    max-width: min(220px, calc(100vw - 16px));
+    pointer-events: auto;
 }
 
 .case-pin-indicator a:focus-visible {

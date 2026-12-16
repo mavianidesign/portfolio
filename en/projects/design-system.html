@@ -26,6 +26,7 @@
   <link rel="icon" href="../../assets/icons/logo_white.svg" type="image/svg+xml" media="(prefers-color-scheme: dark)">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- O pré-carregamento prepara os estados de motion antes dos estilos. -->
   <script src="../../js/motion/motion-preload.js"></script>
   <link rel="stylesheet" href="../../css/tokens.css">
   <link rel="stylesheet" href="../../css/base.css">
@@ -350,6 +351,7 @@
       </div>
     </div>
   </footer>
+  <!-- GSAP e motion-core antecedem os módulos; motion-design-system precede os reveals compartilhados. -->
   <script src="../../vendor/gsap/gsap.min.js"></script>
   <script src="../../vendor/gsap/ScrollTrigger.min.js"></script>
   <script src="../../vendor/gsap/SplitText.min.js"></script>
