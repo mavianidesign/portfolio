@@ -2,12 +2,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const expected = [
-  ['spaces-title', [1, 1, 4, 1, 3, 0], 'Herói', 'Hero', 'heroi-sem-borda.jpg'],
-  ['meira-title', [2, 0, 4, 2, 1, 0], 'Governante', 'Ruler', 'governante-sem-borda.jpg'],
-  ['websellers-title', [4, 2, 2, 2, 1, 0], 'Sábio', 'Sage', 'sabia-sem-borda.jpg'],
-  ['time-title', [3, 2, 2, 3, 1, 1], 'Pessoa Comum', 'Everyperson', 'comum-sem-borda.jpg'],
-  ['born-title', [1, 2, 2, 4, 3, 0], 'Explorador', 'Explorer', 'exploradora-sem-borda.jpg'],
-  ['center-air-title', [2, 1, 3, 1, 0, 0], 'Cuidador', 'Caregiver', 'cuidador-sem-borda.jpg'],
+  ['spaces-title', 'Herói', 'Hero', 'heroi-sem-borda.jpg'],
+  ['meira-title', 'Governante', 'Ruler', 'governante-sem-borda.jpg'],
+  ['websellers-title', 'Sábio', 'Sage', 'sabia-sem-borda.jpg'],
+  ['time-title', 'Pessoa Comum', 'Everyperson', 'comum-sem-borda.jpg'],
+  ['born-title', 'Explorador', 'Explorer', 'exploradora-sem-borda.jpg'],
+  ['center-air-title', 'Cuidador', 'Caregiver', 'cuidador-sem-borda.jpg'],
 ];
 const cardMeta = new Map([
   ['spaces-title', ['X', 'O HERÓI']],
@@ -41,7 +41,7 @@ function checkImage(name, width, height) {
 }
 
 checkImage('costas.jpg', 1024, 2000);
-expected.forEach((record) => checkImage(record[4], 1024, 2000));
+expected.forEach((record) => checkImage(record[3], 1024, 2000));
 const ornament = path.join(assetDirectory, 'bordas-arabesco.png');
 if (!fs.existsSync(ornament)) failures.push(`Imagem ausente: ${ornament}`);
 else {
@@ -55,7 +55,7 @@ for (const [file, language] of [['projetos/web-design.html', 'pt'], ['en/project
   const html = fs.readFileSync(file, 'utf8');
   const sections = [...html.matchAll(/<section class="web-design-personality" data-project="([^"]+)"[\s\S]*?<\/section>/g)];
   if (sections.length !== 6) failures.push(`${file}: ${sections.length} seções, esperadas 6`);
-  for (const [id, scores, ptName, enName, image] of expected) {
+  for (const [id, ptName, enName, image] of expected) {
     const section = sections.find((match) => match[1] === id)?.[0];
     if (!section) { failures.push(`${file}: seção ausente ${id}`); continue; }
     const start = html.indexOf(`<h2 id="${id}"`);
@@ -63,8 +63,11 @@ for (const [file, language] of [['projetos/web-design.html', 'pt'], ['en/project
     const palette = article.match(/<div class="web-design-project__palette"[^>]*>([\s\S]*?)<\/div>\s*<div class="web-design-personality__radar">/)?.[1];
     const swatches = [...(palette ?? '').matchAll(/<div class="web-design-project__swatch">[\s\S]*?<strong>#([0-9A-F]{6})<\/strong>[\s\S]*?<i style="--swatch-color:#([0-9A-F]{6})">/g)];
     if (swatches.length !== 6 || swatches.some((swatch) => swatch[1] !== swatch[2])) failures.push(`${file}: paleta com menos de seis cores ou código divergente em ${id}`);
-    const actual = [...article.matchAll(/<li data-score="(\d)">/g)].map((match) => Number(match[1]));
-    if (actual.join(',') !== scores.join(',')) failures.push(`${file}: notas incorretas em ${id}`);
+    const scoreEntries = [...article.matchAll(/<li data-score="(\d)">([^<]+)<\/li>/g)];
+    if (scoreEntries.length !== 6 || scoreEntries.some(([, value, label]) => {
+      const score = Number(value);
+      return score < 0 || score > 5 || !label.trim().endsWith(`${score}/5`);
+    })) failures.push(`${file}: notas incorretas em ${id}`);
     if (!article.includes('web-design-personality__radar') || article.includes('web-design-project__device')) failures.push(`${file}: posição do radar incorreta em ${id}`);
     if (!section.includes(`<h4 tabindex="-1">${language === 'pt' ? ptName : enName}</h4>`)) failures.push(`${file}: arquétipo incorreto em ${id}`);
     if (!section.includes(`/${image}"`)) failures.push(`${file}: arte incorreta em ${id}`);

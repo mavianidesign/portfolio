@@ -165,6 +165,7 @@ window.portfolioMotion?.whenReady(function initializeSharedIntros() {
     projectMetaGroups.forEach((group) => {
       const metaItems = getProjectMetaItems(group);
       const { palette, paletteHeading, radarHeading, mockup } = getProjectFollowupTargets(group);
+      const radar = radarHeading?.closest('.web-design-personality__radar');
       const followupTargets = [palette, mockup].filter(Boolean);
       const swatches = palette ? Array.from(palette.querySelectorAll('.web-design-project__swatch')) : [];
 
@@ -173,54 +174,27 @@ window.portfolioMotion?.whenReady(function initializeSharedIntros() {
       const metaContent = getMetaContent(metaItems);
       gsap.set(metaItems, { [metaLineProperty]: 0 });
       gsap.set(metaContent, { autoAlpha: 0, y: 10 });
-      const reached = new Set();
-      let nextIndex = 0;
-      const playNext = () => {
-        if (reached.has(nextIndex)) timelines[nextIndex].play();
-      };
-      const timelines = [];
-      metaItems.forEach((item, index) => {
+      const metaTimeline = gsap.timeline({
+        defaults: { ease: defaults.ease },
+        scrollTrigger: { trigger: group, start: 'top 80%', once: true },
+        onComplete() {
+          gsap.set(metaItems, { clearProps: metaLineProperty });
+          gsap.set(metaContent, { clearProps: animatedProperties });
+          gsap.set([paletteHeading, radarHeading].filter(Boolean), { clearProps: animatedProperties });
+        },
+      });
+      metaItems.forEach((item) => {
         const content = item.querySelectorAll('dt, dd');
-        const timeline = gsap.timeline({
-          paused: true,
-          defaults: { ease: defaults.ease },
-          onComplete() {
-            gsap.set(item, { clearProps: metaLineProperty });
-            gsap.set(content, { clearProps: animatedProperties });
-            nextIndex += 1;
-            playNext();
-          },
-        });
-        timeline.to(item, { [metaLineProperty]: 1, duration: 0.45, ease: 'power2.inOut' }, 0);
-        timeline.to(content, {
+        metaTimeline.to(item, { [metaLineProperty]: 1, duration: 0.3, ease: 'power2.inOut' });
+        metaTimeline.to(content, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.4,
-          stagger: 0.03,
-        }, 0.18);
-        timelines.push(timeline);
-        motion.ScrollTrigger.create({
-          trigger: item,
-          start: 'top 80%',
-          once: true,
-          onEnter() {
-            reached.add(index);
-            if (index === nextIndex) playNext();
-          },
-        });
+          duration: 0.28,
+          stagger: 0.02,
+        }, '<+0.1');
       });
 
-      [paletteHeading, radarHeading].filter(Boolean).forEach((heading) => {
-        gsap.set(heading, { autoAlpha: 0, y: 12 });
-        gsap.to(heading, {
-          autoAlpha: 1,
-          y: 0,
-          duration: 0.48,
-          ease: defaults.ease,
-          scrollTrigger: { trigger: heading, start: 'top 78%', once: true },
-          onComplete() { gsap.set(heading, { clearProps: animatedProperties }); },
-        });
-      });
+      gsap.set([paletteHeading, radarHeading].filter(Boolean), { autoAlpha: 0, y: 12 });
 
       gsap.set(followupTargets, {
         autoAlpha: 0,
@@ -228,15 +202,10 @@ window.portfolioMotion?.whenReady(function initializeSharedIntros() {
       });
       gsap.set(swatches, { autoAlpha: 0, y: 12 });
 
-      if (!followupTargets.length) return;
+      if (paletteHeading) metaTimeline.to(paletteHeading, { autoAlpha: 1, y: 0, duration: .32 });
 
       const followupTimeline = gsap.timeline({
         defaults: { ease: defaults.ease },
-        scrollTrigger: {
-          trigger: palette || mockup,
-          start: 'top 75%',
-          once: true,
-        },
         onComplete() {
           gsap.set([...followupTargets, ...swatches], { clearProps: animatedProperties });
         },
@@ -246,22 +215,28 @@ window.portfolioMotion?.whenReady(function initializeSharedIntros() {
         followupTimeline.to(palette, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.5,
+          duration: 0.34,
         }, 0);
         followupTimeline.to(swatches, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.42,
-          stagger: 0.07,
-        }, 0.14);
+          duration: 0.3,
+          stagger: 0.04,
+        }, 0.08);
       }
       if (mockup) {
         followupTimeline.to(mockup, {
           autoAlpha: 1,
           y: 0,
-          duration: 0.62,
-        }, palette ? 0.22 : 0);
+          duration: 0.42,
+        }, palette ? 0.14 : 0);
       }
+      if (followupTargets.length) metaTimeline.add(followupTimeline);
+      if (radarHeading) metaTimeline.to(radarHeading, { autoAlpha: 1, y: 0, duration: .32 });
+      if (radar) metaTimeline.call(() => {
+        radar.dataset.motionReady = 'true';
+        radar.dispatchEvent(new Event('portfolio:radar-ready'));
+      });
     });
 
   });
